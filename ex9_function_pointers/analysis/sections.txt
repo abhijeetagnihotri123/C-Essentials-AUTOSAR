@@ -1,0 +1,29 @@
+
+build/ex7_function_pointers.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000008c0  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000011  20000000  000008c0  00020000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000057  20000014  000008d1  00020014  2**2
+                  ALLOC
+  3 .debug_info   00000d82  00000000  00000000  00020011  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  4 .debug_abbrev 0000035e  00000000  00000000  00020d93  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_aranges 00000060  00000000  00000000  000210f1  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_macro  00000f31  00000000  00000000  00021151  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_line   000004a3  00000000  00000000  00022082  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_str    00003f91  00000000  00000000  00022525  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .comment      00000033  00000000  00000000  000264b6  2**0
+                  CONTENTS, READONLY
+ 10 .ARM.attributes 0000002d  00000000  00000000  000264e9  2**0
+                  CONTENTS, READONLY
+ 11 .debug_frame  00000514  00000000  00000000  00026518  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

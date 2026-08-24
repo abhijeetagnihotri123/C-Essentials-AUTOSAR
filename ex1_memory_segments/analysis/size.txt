@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    356	      0	     12	    368	    170	build/ex1_memory_segments.elf

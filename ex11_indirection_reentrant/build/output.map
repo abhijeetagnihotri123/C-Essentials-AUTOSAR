@@ -1,0 +1,205 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/indirection_demo.o
+ .group         0x0000000000000000        0xc build/src/indirection_demo.o
+ .group         0x0000000000000000        0xc build/src/indirection_demo.o
+ .group         0x0000000000000000        0xc build/src/indirection_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/indirection_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000       0x3a build/src/main.o
+ .debug_macro   0x0000000000000000       0x29 build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+SRAM             0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/indirection_demo.o
+LOAD build/src/main.o
+
+.text           0x0000000000000000      0x744
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010       0x5c build/startup.o
+                0x0000000000000010                HardFault_Handler
+                0x0000000000000010                NMI_Handler
+                0x0000000000000010                Default_Handler
+                0x0000000000000016                Reset_Handler
+ .text          0x000000000000006c      0x698 build/src/indirection_demo.o
+                0x00000000000003c2                indirection_demo_run
+ .text          0x0000000000000704       0x1c build/src/main.o
+                0x0000000000000704                demo_complete
+                0x0000000000000712                main
+ *(.text*)
+ *(.rodata)
+ .rodata        0x0000000000000720       0x24 build/src/indirection_demo.o
+                0x0000000000000720                demo_route_table
+ *(.rodata*)
+
+.glue_7         0x0000000000000744        0x0
+ .glue_7        0x0000000000000744        0x0 linker stubs
+
+.glue_7t        0x0000000000000744        0x0
+ .glue_7t       0x0000000000000744        0x0 linker stubs
+
+.vfp11_veneer   0x0000000000000744        0x0
+ .vfp11_veneer  0x0000000000000744        0x0 linker stubs
+
+.v4_bx          0x0000000000000744        0x0
+ .v4_bx         0x0000000000000744        0x0 linker stubs
+
+.iplt           0x0000000000000744        0x0
+ .iplt          0x0000000000000744        0x0 build/startup.o
+
+.rel.dyn        0x0000000000000744        0x0
+ .rel.iplt      0x0000000000000744        0x0 build/startup.o
+
+.data           0x0000000020000000       0x49 load address 0x0000000000000744
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000       0x49 build/src/indirection_demo.o
+                0x0000000020000000                ref_uint8
+                0x0000000020000002                ref_uint16
+                0x0000000020000004                ref_uint32
+                0x0000000020000008                ref_sint8
+                0x000000002000000a                ref_sint16
+                0x000000002000000c                ref_sint32
+                0x0000000020000010                ref_boolean
+                0x0000000020000012                demo_value_a
+                0x0000000020000014                demo_value_b
+                0x0000000020000018                demo_frame_a
+                0x0000000020000024                demo_frame_b
+                0x0000000020000030                demo_reentrant_ctx_1
+                0x000000002000003c                demo_reentrant_ctx_2
+                0x0000000020000048                demo_reentrant_no_collision
+ .data          0x0000000020000049        0x0 build/src/main.o
+ *(.data*)
+                0x0000000020000049                _edata = .
+
+.igot.plt       0x000000002000004c        0x0 load address 0x000000000000078d
+ .igot.plt      0x000000002000004c        0x0 build/startup.o
+
+.bss            0x000000002000004c       0xa1 load address 0x000000000000078d
+                0x000000002000004c                _sbss = .
+ *(.bss)
+ .bss           0x000000002000004c        0x0 build/startup.o
+ .bss           0x000000002000004c       0xa1 build/src/indirection_demo.o
+                0x000000002000004c                demo_ptr1
+                0x0000000020000050                demo_ptr2
+                0x0000000020000054                demo_ptr3
+                0x0000000020000058                demo_deref1
+                0x000000002000005a                demo_deref2
+                0x000000002000005c                demo_deref3
+                0x000000002000005e                demo_written_via_ptr1
+                0x0000000020000060                demo_written_via_ptr2
+                0x0000000020000062                demo_written_via_ptr3
+                0x0000000020000064                demo_frame_ptr
+                0x0000000020000068                demo_frame_ptr_ptr
+                0x000000002000006c                demo_id_via_ptrptr
+                0x0000000020000070                demo_active_fn
+                0x0000000020000074                demo_fn_array
+                0x000000002000007c                demo_fn_ptr_ptr
+                0x0000000020000080                demo_fn_call_count
+                0x0000000020000081                demo_fn_switched
+                0x0000000020000084                demo_route_ptr
+                0x0000000020000088                demo_route_ptr_ptr
+                0x000000002000008c                demo_matched_id
+                0x000000002000008e                demo_route_match_count
+                0x0000000020000090                demo_channels
+                0x00000000200000cc                demo_obs_voltage_1_count
+                0x00000000200000cd                demo_obs_voltage_2_count
+                0x00000000200000ce                demo_obs_temp_1_count
+                0x00000000200000cf                demo_obs_pressure_1_count
+                0x00000000200000d0                demo_obs_last_voltage
+                0x00000000200000d2                demo_obs_last_temp
+                0x00000000200000d4                demo_notify_count_voltage
+                0x00000000200000d5                demo_notify_count_temp
+                0x00000000200000d6                g_isr_triggered
+                0x00000000200000d8                demo_shared_accum
+                0x00000000200000e4                demo_nonreentrant_result_1
+                0x00000000200000e8                demo_nonreentrant_result_2
+                0x00000000200000ec                demo_nonreentrant_collision_detected
+ .bss           0x00000000200000ed        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x00000000200000ed                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex9_indirection_reentrant.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0xd2e
+ .debug_info    0x0000000000000000      0x131 build/startup.o
+ .debug_info    0x0000000000000131      0xb65 build/src/indirection_demo.o
+ .debug_info    0x0000000000000c96       0x98 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x33c
+ .debug_abbrev  0x0000000000000000       0xcb build/startup.o
+ .debug_abbrev  0x00000000000000cb      0x20e build/src/indirection_demo.o
+ .debug_abbrev  0x00000000000002d9       0x63 build/src/main.o
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/indirection_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000      0xeff
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x32 build/src/indirection_demo.o
+ .debug_macro   0x0000000000000dee       0x3a build/src/indirection_demo.o
+ .debug_macro   0x0000000000000e28       0x3a build/src/indirection_demo.o
+ .debug_macro   0x0000000000000e62       0x29 build/src/indirection_demo.o
+ .debug_macro   0x0000000000000e8b       0x40 build/src/main.o
+ .debug_macro   0x0000000000000ecb       0x34 build/src/main.o
+
+.debug_line     0x0000000000000000      0x4b7
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac      0x383 build/src/indirection_demo.o
+ .debug_line    0x000000000000042f       0x88 build/src/main.o
+
+.debug_str      0x0000000000000000     0x3da9
+ .debug_str     0x0000000000000000     0x35a7 build/startup.o
+                                       0x370a (size before relaxing)
+ .debug_str     0x00000000000035a7      0x7e4 build/src/indirection_demo.o
+                                       0x3488 (size before relaxing)
+ .debug_str     0x0000000000003d8b       0x1e build/src/main.o
+                                       0x2e62 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/indirection_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/indirection_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/main.o
+
+.debug_frame    0x0000000000000000      0x2cc
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048      0x238 build/src/indirection_demo.o
+ .debug_frame   0x0000000000000280       0x4c build/src/main.o

@@ -1,0 +1,31 @@
+
+build/ex2_stack_analysis.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000b6c  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000000  20000000  00000b6c  00020000  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000000  20000000  00000b6c  00020000  2**0
+                  ALLOC
+  3 .stack        00000000  20000000  20000000  00020000  2**0
+                  CONTENTS
+  4 .debug_info   00000746  00000000  00000000  00020000  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_abbrev 0000039c  00000000  00000000  00020746  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_line   000003e4  00000000  00000000  00020ae2  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_str    00003879  00000000  00000000  00020ec6  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_frame  0000028c  00000000  00000000  00024740  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_aranges 00000060  00000000  00000000  000249cc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_macro  00000e24  00000000  00000000  00024a2c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .comment      00000033  00000000  00000000  00025850  2**0
+                  CONTENTS, READONLY
+ 12 .ARM.attributes 0000002d  00000000  00000000  00025883  2**0
+                  CONTENTS, READONLY

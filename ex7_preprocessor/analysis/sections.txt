@@ -1,0 +1,29 @@
+
+build/ex5_preprocessor.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000002b3  00000000  00000000  00001000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000011  20000000  000002b3  00002000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          000000e4  20000014  000002c4  00002014  2**2
+                  ALLOC
+  3 .debug_info   0000065d  00000000  00000000  00002011  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  4 .debug_abbrev 00000276  00000000  00000000  0000266e  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_aranges 00000060  00000000  00000000  000028e4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_macro  00000fd2  00000000  00000000  00002944  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_line   0000023f  00000000  00000000  00003916  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_str    000040d4  00000000  00000000  00003b55  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .comment      00000026  00000000  00000000  00007c29  2**0
+                  CONTENTS, READONLY
+ 10 .ARM.attributes 0000002d  00000000  00000000  00007c4f  2**0
+                  CONTENTS, READONLY
+ 11 .debug_frame  00000118  00000000  00000000  00007c7c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

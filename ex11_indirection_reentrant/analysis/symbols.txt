@@ -1,0 +1,97 @@
+
+build/ex9_indirection_reentrant.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+2000004c l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 indirection_demo.c
+0000006c l     F .text	00000014 Route_HandleEngine
+00000080 l     F .text	00000014 Route_HandleBrake
+00000094 l     F .text	00000014 Route_HandleDiag
+000000a8 l     F .text	00000034 BatteryMgr_OnVoltage
+000000dc l     F .text	0000002c Logger_OnVoltage
+00000108 l     F .text	00000034 FaultMgr_OnTemp
+0000013c l     F .text	0000002c Diag_OnPressure
+00000168 l     F .text	00000046 ObsCh_Init
+000001ae l     F .text	0000004c ObsCh_Subscribe
+000001fa l     F .text	00000092 ObsCh_Unsubscribe
+0000028c l     F .text	00000058 ObsCh_Notify
+000002e4 l     F .text	00000084 Accum_AddSample_NonReentrant
+00000368 l     F .text	0000005a Accum_AddSample_Reentrant
+00000000 l    df *ABS*	00000000 main.c
+20000014 g     O .data	00000002 demo_value_b
+200000d2 g     O .bss	00000002 demo_obs_last_temp
+20000070 g     O .bss	00000004 demo_active_fn
+2000006c g     O .bss	00000002 demo_id_via_ptrptr
+00000010  w    F .text	00000006 HardFault_Handler
+2000000a g     O .data	00000002 ref_sint16
+200000e8 g     O .bss	00000004 demo_nonreentrant_result_2
+20000002 g     O .data	00000002 ref_uint16
+20000088 g     O .bss	00000004 demo_route_ptr_ptr
+200000cc g     O .bss	00000001 demo_obs_voltage_1_count
+00000010  w    F .text	00000006 NMI_Handler
+00000720 g     O .text	00000018 demo_route_table
+2000005e g     O .bss	00000002 demo_written_via_ptr1
+2000004c g       .bss	00000000 _sbss
+20000074 g     O .bss	00000008 demo_fn_array
+00000704 g     F .text	0000000e demo_complete
+20000048 g     O .data	00000001 demo_reentrant_no_collision
+20000060 g     O .bss	00000002 demo_written_via_ptr2
+20000000 g       .data	00000000 _sdata
+2000003c g     O .data	0000000c demo_reentrant_ctx_2
+200000cf g     O .bss	00000001 demo_obs_pressure_1_count
+20000050 g     O .bss	00000004 demo_ptr2
+200000ed g       .bss	00000000 _ebss
+200000ec g     O .bss	00000001 demo_nonreentrant_collision_detected
+00000016 g     F .text	00000056 Reset_Handler
+20000080 g     O .bss	00000001 demo_fn_call_count
+00000000 g     O .text	00000010 vector_table
+20000081 g     O .bss	00000001 demo_fn_switched
+20000004 g     O .data	00000004 ref_uint32
+20000084 g     O .bss	00000004 demo_route_ptr
+200000d8 g     O .bss	0000000c demo_shared_accum
+20000018 g     O .data	0000000c demo_frame_a
+20000068 g     O .bss	00000004 demo_frame_ptr_ptr
+2000005c g     O .bss	00000002 demo_deref3
+00000010 g     F .text	00000006 Default_Handler
+2000007c g     O .bss	00000004 demo_fn_ptr_ptr
+2000000c g     O .data	00000004 ref_sint32
+2000008e g     O .bss	00000001 demo_route_match_count
+200000d0 g     O .bss	00000002 demo_obs_last_voltage
+200000ce g     O .bss	00000001 demo_obs_temp_1_count
+20000024 g     O .data	0000000c demo_frame_b
+20000008 g     O .data	00000001 ref_sint8
+20000030 g     O .data	0000000c demo_reentrant_ctx_1
+200000d6 g     O .bss	00000001 g_isr_triggered
+20000064 g     O .bss	00000004 demo_frame_ptr
+00000712 g     F .text	0000000e main
+20000010 g     O .data	00000001 ref_boolean
+20000000 g     O .data	00000001 ref_uint8
+20000012 g     O .data	00000002 demo_value_a
+2000005a g     O .bss	00000002 demo_deref2
+2000008c g     O .bss	00000002 demo_matched_id
+20000054 g     O .bss	00000004 demo_ptr3
+200000d4 g     O .bss	00000001 demo_notify_count_voltage
+20010000 g       .bss	00000000 _estack
+20000049 g       .data	00000000 _edata
+2000004c g     O .bss	00000004 demo_ptr1
+20000090 g     O .bss	0000003c demo_channels
+000003c2 g     F .text	00000342 indirection_demo_run
+200000d5 g     O .bss	00000001 demo_notify_count_temp
+20000058 g     O .bss	00000002 demo_deref1
+200000e4 g     O .bss	00000004 demo_nonreentrant_result_1
+200000cd g     O .bss	00000001 demo_obs_voltage_2_count
+20000062 g     O .bss	00000002 demo_written_via_ptr3
+
+

@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    691	     17	    228	    936	    3a8	build/ex5_preprocessor.elf

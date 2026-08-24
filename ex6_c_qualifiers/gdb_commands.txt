@@ -1,0 +1,135 @@
+# GDB Commands for Exercise 4: typedef, static/extern, const/volatile
+#
+# This file lives at the PROJECT ROOT (not in analysis/) so that
+# 'make clean' never deletes it.
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb   (this file loads automatically)
+
+# Turn off pagination so output flows without "Type <RET> for more" prompts
+set pagination off
+set print pretty on
+
+# Connect to QEMU GDB server
+target remote :1234
+
+# Load the ELF
+file build/ex4_c_qualifiers.elf
+
+echo \n============================================\n
+echo ===  C Qualifiers Demo - Analysis        ===\n
+echo ============================================\n
+
+# Break at marker - all demo variables are populated at this point
+break demo_complete
+continue
+
+# ===============================================================
+# SECTION 1: typedef
+# ===============================================================
+echo \n--- 1. typedef: primitive aliases ---\n
+ptype tdef_can_id
+ptype tdef_can_dlc
+
+echo \n--- 2. typedef: struct ---\n
+ptype tdef_can_pdu
+print tdef_can_pdu
+
+echo \n--- 3. typedef: enum (GDB shows NAMES) ---\n
+ptype tdef_can_state
+print tdef_can_state
+
+echo \n--- 4. typedef: function pointer ---\n
+ptype tdef_rx_callback
+print tdef_rx_callback
+
+echo \n--- 5. typedef: fixed-size array ---\n
+ptype tdef_can_buf
+print tdef_can_buf
+
+echo \n--- 6. typedef: nested (struct containing typedefs) ---\n
+ptype tdef_can_ctrl
+print tdef_can_ctrl
+
+# ===============================================================
+# SECTION 2: static
+# ===============================================================
+echo \n--- static local: value persists across calls ---\n
+print demo_static_call1
+print demo_static_call2
+print demo_static_call3
+echo (should be 1, 2, 3)\n
+
+echo \n--- static file-scope: private counter in qualifier_demo.c ---\n
+print module_private_counter
+echo (should be 2 after two increments)\n
+
+# ===============================================================
+# SECTION 3: extern
+# ===============================================================
+echo \n--- extern: variables defined in module_a.c ---\n
+print module_a_shared_counter
+print /x module_a_version
+print demo_extern_counter
+print demo_extern_state
+print /x demo_version
+
+# ===============================================================
+# SECTION 4: const - placed in Flash (.rodata)
+# ===============================================================
+echo \n--- const: addresses should be in Flash (0x0000xxxx) ---\n
+print /x &const_flash_magic
+print /x &const_temp_lookup
+print /x &const_can_config
+
+echo \n--- Compare: non-const is in RAM (0x2000xxxx) ---\n
+print /x &ram_can_config
+
+echo \n--- const values ---\n
+print /x const_flash_magic
+print const_temp_lookup[5]
+print const_can_config[0]
+print const_can_config[1]
+
+# ===============================================================
+# SECTION 5: volatile
+# ===============================================================
+echo \n--- volatile: final written value ---\n
+print /x volatile_status_reg
+print /x demo_volatile_after_writes
+echo (both should be 0x3)\n
+
+echo \n--- const volatile: read-only hardware register pattern ---\n
+ptype const_volatile_id_reg
+print /x const_volatile_id_reg
+
+echo \n--- pointer to volatile: points at a hardware register ---\n
+ptype hw_reg_ptr
+print hw_reg_ptr
+
+# ===============================================================
+# SECTION 6: Pointer qualifier variations
+# ===============================================================
+echo \n--- Three distinct pointer types ---\n
+ptype ptr_to_const
+ptype const_ptr
+ptype const_ptr_to_const
+
+echo \n--- Values after demo ran ---\n
+print /x data_a
+echo (was 0x55, modified to 0x77 via const_ptr - pointer is const, data is not)\n
+print demo_val_via_ptr_to_const
+print demo_val_via_const_ptr
+
+# ===============================================================
+# Summary
+# ===============================================================
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Type 'quit' to exit GDB, or explore: ===\n
+echo ===   ptype <variable>                   ===\n
+echo ===   print <variable>                   ===\n
+echo ===   info variables                     ===\n
+echo ===   info functions ModuleA             ===\n
+echo ============================================\n

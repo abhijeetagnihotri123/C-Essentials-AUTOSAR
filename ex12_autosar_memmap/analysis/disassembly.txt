@@ -1,0 +1,128 @@
+
+build/memmap_demo.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000008 <Reset_Handler>:
+   8:	b580      	push	{r7, lr}
+   a:	af00      	add	r7, sp, #0
+   c:	f000 f82f 	bl	6e <main>
+  10:	e7fe      	b.n	10 <Reset_Handler+0x8>
+	...
+
+00000014 <uart_send_char>:
+  14:	b480      	push	{r7}
+  16:	b083      	sub	sp, #12
+  18:	af00      	add	r7, sp, #0
+  1a:	4603      	mov	r3, r0
+  1c:	71fb      	strb	r3, [r7, #7]
+  1e:	bf00      	nop
+  20:	4b06      	ldr	r3, [pc, #24]	; (3c <uart_send_char+0x28>)
+  22:	681b      	ldr	r3, [r3, #0]
+  24:	f003 0320 	and.w	r3, r3, #32
+  28:	2b00      	cmp	r3, #0
+  2a:	d1f9      	bne.n	20 <uart_send_char+0xc>
+  2c:	4a04      	ldr	r2, [pc, #16]	; (40 <uart_send_char+0x2c>)
+  2e:	79fb      	ldrb	r3, [r7, #7]
+  30:	6013      	str	r3, [r2, #0]
+  32:	bf00      	nop
+  34:	370c      	adds	r7, #12
+  36:	46bd      	mov	sp, r7
+  38:	bc80      	pop	{r7}
+  3a:	4770      	bx	lr
+  3c:	4000c018 	.word	0x4000c018
+  40:	4000c000 	.word	0x4000c000
+
+00000044 <uart_print>:
+  44:	b580      	push	{r7, lr}
+  46:	b082      	sub	sp, #8
+  48:	af00      	add	r7, sp, #0
+  4a:	6078      	str	r0, [r7, #4]
+  4c:	e006      	b.n	5c <uart_print+0x18>
+  4e:	687b      	ldr	r3, [r7, #4]
+  50:	1c5a      	adds	r2, r3, #1
+  52:	607a      	str	r2, [r7, #4]
+  54:	781b      	ldrb	r3, [r3, #0]
+  56:	4618      	mov	r0, r3
+  58:	f7ff ffdc 	bl	14 <uart_send_char>
+  5c:	687b      	ldr	r3, [r7, #4]
+  5e:	781b      	ldrb	r3, [r3, #0]
+  60:	2b00      	cmp	r3, #0
+  62:	d1f4      	bne.n	4e <uart_print+0xa>
+  64:	bf00      	nop
+  66:	bf00      	nop
+  68:	3708      	adds	r7, #8
+  6a:	46bd      	mov	sp, r7
+  6c:	bd80      	pop	{r7, pc}
+
+0000006e <main>:
+  6e:	b580      	push	{r7, lr}
+  70:	af00      	add	r7, sp, #0
+  72:	4806      	ldr	r0, [pc, #24]	; (8c <main+0x1e>)
+  74:	f7ff ffe6 	bl	44 <uart_print>
+  78:	f000 f83c 	bl	f4 <normal_function>
+  7c:	f000 f80c 	bl	98 <__fast_function_veneer>
+  80:	4b03      	ldr	r3, [pc, #12]	; (90 <main+0x22>)
+  82:	681b      	ldr	r3, [r3, #0]
+  84:	3301      	adds	r3, #1
+  86:	4a02      	ldr	r2, [pc, #8]	; (90 <main+0x22>)
+  88:	6013      	str	r3, [r2, #0]
+  8a:	e7fe      	b.n	8a <main+0x1c>
+  8c:	000000d4 	.word	0x000000d4
+  90:	20000020 	.word	0x20000020
+  94:	00000000 	.word	0x00000000
+
+00000098 <__fast_function_veneer>:
+  98:	f85f f000 	ldr.w	pc, [pc]	; 9c <__fast_function_veneer+0x4>
+  9c:	20000001 	.word	0x20000001
+  a0:	6d726f4e 	.word	0x6d726f4e
+  a4:	66206c61 	.word	0x66206c61
+  a8:	74636e75 	.word	0x74636e75
+  ac:	206e6f69 	.word	0x206e6f69
+  b0:	46206e69 	.word	0x46206e69
+  b4:	4853414c 	.word	0x4853414c
+  b8:	00000a0d 	.word	0x00000a0d
+  bc:	74736146 	.word	0x74736146
+  c0:	6e756620 	.word	0x6e756620
+  c4:	6f697463 	.word	0x6f697463
+  c8:	6e69206e 	.word	0x6e69206e
+  cc:	4d415220 	.word	0x4d415220
+  d0:	00000a0d 	.word	0x00000a0d
+  d4:	55410a0d 	.word	0x55410a0d
+  d8:	41534f54 	.word	0x41534f54
+  dc:	654d2052 	.word	0x654d2052
+  e0:	70614d6d 	.word	0x70614d6d
+  e4:	6d654420 	.word	0x6d654420
+  e8:	7552206f 	.word	0x7552206f
+  ec:	6e696e6e 	.word	0x6e696e6e
+  f0:	000a0d67 	.word	0x000a0d67
+
+Disassembly of section .appl_code:
+
+000000f4 <normal_function>:
+  f4:	b580      	push	{r7, lr}
+  f6:	af00      	add	r7, sp, #0
+  f8:	4802      	ldr	r0, [pc, #8]	; (104 <normal_function+0x10>)
+  fa:	f7ff ffa3 	bl	44 <uart_print>
+  fe:	bf00      	nop
+ 100:	bd80      	pop	{r7, pc}
+ 102:	bf00      	nop
+ 104:	000000a0 	.word	0x000000a0
+
+Disassembly of section .appl_code_fast:
+
+20000000 <fast_function>:
+20000000:	b580      	push	{r7, lr}
+20000002:	af00      	add	r7, sp, #0
+20000004:	4802      	ldr	r0, [pc, #8]	; (20000010 <fast_function+0x10>)
+20000006:	f000 f807 	bl	20000018 <__uart_print_veneer>
+2000000a:	bf00      	nop
+2000000c:	bd80      	pop	{r7, pc}
+2000000e:	bf00      	nop
+20000010:	000000bc 	.word	0x000000bc
+20000014:	00000000 	.word	0x00000000
+
+20000018 <__uart_print_veneer>:
+20000018:	f85f f000 	ldr.w	pc, [pc]	; 2000001c <__uart_print_veneer+0x4>
+2000001c:	00000045 	.word	0x00000045

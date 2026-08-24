@@ -1,0 +1,86 @@
+
+build/ex4_c_qualifiers.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+20000058 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 qualifier_demo.c
+00000070 l     F .text	0000001a demo_rx_handler
+20000078 l       .bss	00000004 module_private_counter
+0000008a l     F .text	0000001a increment_private_counter
+2000009c l       .bss	00000004 call_count.0
+2000004c l     O .data	00000001 data_a
+2000004d l     O .data	00000001 data_b
+00000000 l    df *ABS*	00000000 module_a.c
+200000a4 l       .bss	00000004 module_a_internal_state
+200000a8 l       .bss	00000001 module_a_private_flag
+000001d4 l     F .text	00000030 ModuleA_UpdateState
+00000204 l     F .text	00000020 ModuleA_CountCalls
+200000ac l       .bss	00000004 call_count.0
+00000000 l    df *ABS*	00000000 main.c
+00000010  w    F .text	00000008 HardFault_Handler
+20000024 g     O .data	00000001 tdef_can_state
+2000000a g     O .data	00000002 ref_sint16
+00000224 g     F .text	00000020 ModuleA_IncrementCounter
+20000002 g     O .data	00000002 ref_uint16
+00000290 g     O .text	00000020 const_temp_lookup
+00000010  w    F .text	00000008 NMI_Handler
+20000058 g       .bss	00000000 _sbss
+0000028c g     O .text	00000004 const_flash_magic
+0000026c g     F .text	0000000e demo_complete
+20000018 g     O .data	0000000c tdef_can_pdu
+20000048 g     O .data	00000004 hw_reg_ptr
+20000098 g     O .bss	00000004 demo_volatile_after_writes
+20000000 g       .data	00000000 _sdata
+20000074 g     O .bss	00000004 tdef_read_ptr
+20000050 g     O .data	00000004 ptr_to_const
+20000088 g     O .bss	00000004 demo_static_call3
+20000012 g     O .data	00000002 tdef_can_id
+20000054 g     O .data	00000001 module_a_version
+200000b0 g       .bss	00000000 _ebss
+00000018 g     F .text	00000058 Reset_Handler
+2000008c g     O .bss	00000004 demo_extern_counter
+000000a4 g     F .text	00000020 StaticLocal_CountCalls
+00000244 g     F .text	00000014 ModuleA_GetCounter
+00000000 g     O .text	00000010 vector_table
+20000004 g     O .data	00000004 ref_uint32
+20000034 g     O .data	00000012 ram_can_config
+000002cc g     O .text	00000004 const_ptr_to_const
+00000010 g     F .text	00000008 Default_Handler
+2000000c g     O .data	00000004 ref_sint32
+20000094 g     O .bss	00000001 demo_version
+2000007c g     O .bss	00000004 volatile_status_reg
+000002c8 g     O .text	00000004 const_ptr
+20000008 g     O .data	00000001 ref_sint8
+20000014 g     O .data	00000001 tdef_can_dlc
+000000c4 g     F .text	00000110 qualifier_demo_run
+200000a0 g     O .bss	00000004 module_a_shared_counter
+20000084 g     O .bss	00000004 demo_static_call2
+0000027a g     F .text	00000010 main
+20000030 g     O .data	00000004 tdef_rx_callback
+20000010 g     O .data	00000001 ref_boolean
+20000000 g     O .data	00000001 ref_uint8
+20000058 g     O .bss	0000001c tdef_can_ctrl
+00000258 g     F .text	00000014 ModuleA_GetInternalState
+20000096 g     O .bss	00000001 demo_val_via_const_ptr
+20010000 g       .bss	00000000 _estack
+20000055 g       .data	00000000 _edata
+20000095 g     O .bss	00000001 demo_val_via_ptr_to_const
+20000028 g     O .data	00000008 tdef_can_buf
+20000080 g     O .bss	00000004 demo_static_call1
+000002b0 g     O .text	00000012 const_can_config
+000002c4 g     O .text	00000004 const_volatile_id_reg
+20000090 g     O .bss	00000004 demo_extern_state
+
+

@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   2240	     17	     87	   2344	    928	build/ex7_function_pointers.elf

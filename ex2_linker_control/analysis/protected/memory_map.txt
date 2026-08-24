@@ -1,0 +1,230 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/protected/main.o
+ .group         0x0000000000000000        0xc build/protected/main.o
+ .group         0x0000000000000000        0xc build/protected/main.o
+ .group         0x0000000000000000        0xc build/protected/memory_demo.o
+ .group         0x0000000000000000        0xc build/protected/memory_demo.o
+ .group         0x0000000000000000        0xc build/protected/memory_demo.o
+ .group         0x0000000000000000        0xc build/protected/memory_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/protected/memory_demo.o
+ .debug_macro   0x0000000000000000      0x34e build/protected/memory_demo.o
+ .debug_macro   0x0000000000000000       0x22 build/protected/memory_demo.o
+ .group         0x0000000000000000        0xc build/protected/startup.o
+ .group         0x0000000000000000        0xc build/protected/startup.o
+ .group         0x0000000000000000        0xc build/protected/startup.o
+ .debug_macro   0x0000000000000000      0xa54 build/protected/startup.o
+ .debug_macro   0x0000000000000000      0x34e build/protected/startup.o
+ .debug_macro   0x0000000000000000      0x16d build/protected/startup.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+PROTECTED_RAM    0x0000000020000000 0x0000000000002000 rw
+NORMAL_RAM       0x0000000020002000 0x000000000000c000 xrw
+STACK_RAM        0x000000002000e000 0x0000000000002000 rw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/protected/main.o
+LOAD build/protected/memory_demo.o
+LOAD build/protected/startup.o
+
+.text           0x0000000000000000      0x1dc
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/protected/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010        0x0 build/protected/main.o
+ .text          0x0000000000000010        0x0 build/protected/memory_demo.o
+ .text          0x0000000000000010        0x0 build/protected/startup.o
+ *(.text*)
+ .text.main     0x0000000000000010       0x2c build/protected/main.o
+                0x0000000000000010                main
+ .text.safety_init
+                0x000000000000003c       0x50 build/protected/memory_demo.o
+                0x000000000000003c                safety_init
+ .text.normal_processing
+                0x000000000000008c       0x50 build/protected/memory_demo.o
+                0x000000000000008c                normal_processing
+ .text.safety_event_handler
+                0x00000000000000dc       0x28 build/protected/memory_demo.o
+                0x00000000000000dc                safety_event_handler
+ .text.demonstrate_overflow_risk
+                0x0000000000000104       0x1c build/protected/memory_demo.o
+                0x0000000000000104                demonstrate_overflow_risk
+ .text.Default_Handler
+                0x0000000000000120        0x6 build/protected/startup.o
+                0x0000000000000120                HardFault_Handler
+                0x0000000000000120                NMI_Handler
+                0x0000000000000120                Default_Handler
+ *fill*         0x0000000000000126        0x2 
+ .text.Reset_Handler
+                0x0000000000000128       0xa4 build/protected/startup.o
+                0x0000000000000128                Reset_Handler
+ *(.rodata)
+ *(.rodata*)
+ .rodata.config_values
+                0x00000000000001cc       0x10 build/protected/memory_demo.o
+                0x00000000000001cc                config_values
+
+.glue_7         0x00000000000001dc        0x0
+ .glue_7        0x00000000000001dc        0x0 linker stubs
+
+.glue_7t        0x00000000000001dc        0x0
+ .glue_7t       0x00000000000001dc        0x0 linker stubs
+
+.vfp11_veneer   0x00000000000001dc        0x0
+ .vfp11_veneer  0x00000000000001dc        0x0 linker stubs
+
+.v4_bx          0x00000000000001dc        0x0
+ .v4_bx         0x00000000000001dc        0x0 linker stubs
+
+.iplt           0x00000000000001dc        0x0
+ .iplt          0x00000000000001dc        0x0 build/protected/main.o
+
+.rel.dyn        0x00000000000001dc        0x0
+ .rel.iplt      0x00000000000001dc        0x0 build/protected/main.o
+
+.protected_data
+                0x0000000020000000       0x10 load address 0x00000000000001dc
+                0x0000000020000000                _sprotected = .
+ *(.data.protected)
+ *(.data.safety*)
+ .data.safety_state
+                0x0000000020000000        0x4 build/protected/memory_demo.o
+                0x0000000020000000                safety_state
+ .data.safety_region_crc
+                0x0000000020000004        0x4 build/protected/memory_demo.o
+                0x0000000020000004                safety_region_crc
+ *(.data.*_protected)
+ .data.watchdog_timeout_protected
+                0x0000000020000008        0x4 build/protected/memory_demo.o
+                0x0000000020000008                watchdog_timeout_protected
+ *(.data.calibration*)
+ .data.calibration_sensor_offset
+                0x000000002000000c        0x4 build/protected/memory_demo.o
+                0x000000002000000c                calibration_sensor_offset
+                0x0000000020000010                _eprotected = .
+
+.protected_bss  0x0000000020000010        0x5 load address 0x00000000000001ec
+                0x0000000020000010                _sprotected_bss = .
+ *(.bss.protected)
+ *(.bss.safety*)
+ .bss.safety_event_count
+                0x0000000020000010        0x4 build/protected/memory_demo.o
+                0x0000000020000010                safety_event_count
+ *(.bss.*_protected)
+ .bss.system_initialized_protected
+                0x0000000020000014        0x1 build/protected/memory_demo.o
+                0x0000000020000014                system_initialized_protected
+                0x0000000020000015                _eprotected_bss = .
+
+.data           0x0000000020002000        0x8 load address 0x00000000000001ec
+                0x0000000020002000                _sdata = .
+ *(.data)
+ .data          0x0000000020002000        0x0 build/protected/main.o
+ .data          0x0000000020002000        0x0 build/protected/memory_demo.o
+ .data          0x0000000020002000        0x0 build/protected/startup.o
+ *(.data*)
+ .data.temp_buffer
+                0x0000000020002000        0x4 build/protected/memory_demo.o
+                0x0000000020002000                temp_buffer
+ .data.error_count
+                0x0000000020002004        0x4 build/protected/memory_demo.o
+                0x0000000020002004                error_count
+                0x0000000020002008                _edata = .
+
+.igot.plt       0x0000000020002008        0x0 load address 0x00000000000001f4
+ .igot.plt      0x0000000020002008        0x0 build/protected/main.o
+
+.bss            0x0000000020002008        0xc load address 0x00000000000001f4
+                0x0000000020002008                _sbss = .
+ *(.bss)
+ .bss           0x0000000020002008        0x0 build/protected/main.o
+ .bss           0x0000000020002008        0x0 build/protected/memory_demo.o
+ .bss           0x0000000020002008        0x0 build/protected/startup.o
+ *(.bss*)
+ .bss.loop_counter
+                0x0000000020002008        0x4 build/protected/memory_demo.o
+                0x0000000020002008                loop_counter
+ .bss.processing_active
+                0x000000002000200c        0x1 build/protected/memory_demo.o
+                0x000000002000200c                processing_active
+ *fill*         0x000000002000200d        0x3 
+ .bss.calculation_result
+                0x0000000020002010        0x4 build/protected/memory_demo.o
+                0x0000000020002010                calculation_result
+ *(COMMON)
+                0x0000000020002014                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (STACK_RAM) + LENGTH (STACK_RAM))
+OUTPUT(build/protected/memory_demo.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x3e0
+ .debug_info    0x0000000000000000       0xb1 build/protected/main.o
+ .debug_info    0x00000000000000b1      0x1dd build/protected/memory_demo.o
+ .debug_info    0x000000000000028e      0x152 build/protected/startup.o
+
+.debug_abbrev   0x0000000000000000      0x1ec
+ .debug_abbrev  0x0000000000000000       0x72 build/protected/main.o
+ .debug_abbrev  0x0000000000000072       0xaf build/protected/memory_demo.o
+ .debug_abbrev  0x0000000000000121       0xcb build/protected/startup.o
+
+.debug_aranges  0x0000000000000000       0x80
+ .debug_aranges
+                0x0000000000000000       0x20 build/protected/main.o
+ .debug_aranges
+                0x0000000000000020       0x38 build/protected/memory_demo.o
+ .debug_aranges
+                0x0000000000000058       0x28 build/protected/startup.o
+
+.debug_ranges   0x0000000000000000       0x50
+ .debug_ranges  0x0000000000000000       0x10 build/protected/main.o
+ .debug_ranges  0x0000000000000010       0x28 build/protected/memory_demo.o
+ .debug_ranges  0x0000000000000038       0x18 build/protected/startup.o
+
+.debug_macro    0x0000000000000000      0xfa3
+ .debug_macro   0x0000000000000000       0x23 build/protected/main.o
+ .debug_macro   0x0000000000000023      0xa54 build/protected/main.o
+ .debug_macro   0x0000000000000a77      0x34e build/protected/main.o
+ .debug_macro   0x0000000000000dc5       0x22 build/protected/main.o
+ .debug_macro   0x0000000000000de7       0x2c build/protected/memory_demo.o
+ .debug_macro   0x0000000000000e13      0x16d build/protected/memory_demo.o
+ .debug_macro   0x0000000000000f80       0x23 build/protected/startup.o
+
+.debug_line     0x0000000000000000      0x2ad
+ .debug_line    0x0000000000000000       0xa8 build/protected/main.o
+ .debug_line    0x00000000000000a8      0x112 build/protected/memory_demo.o
+ .debug_line    0x00000000000001ba       0xf3 build/protected/startup.o
+
+.debug_str      0x0000000000000000     0x3a25
+ .debug_str     0x0000000000000000     0x35c2 build/protected/main.o
+                                       0x372b (size before relaxing)
+ .debug_str     0x00000000000035c2      0x3d4 build/protected/memory_demo.o
+                                       0x3b66 (size before relaxing)
+ .debug_str     0x0000000000003996       0x8f build/protected/startup.o
+                                       0x3a58 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/protected/main.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/protected/memory_demo.o
+ .comment       0x0000000000000033       0x34 build/protected/startup.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/protected/main.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/protected/memory_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/protected/startup.o
+
+.debug_frame    0x0000000000000000      0x110
+ .debug_frame   0x0000000000000000       0x30 build/protected/main.o
+ .debug_frame   0x0000000000000030       0x98 build/protected/memory_demo.o
+ .debug_frame   0x00000000000000c8       0x48 build/protected/startup.o

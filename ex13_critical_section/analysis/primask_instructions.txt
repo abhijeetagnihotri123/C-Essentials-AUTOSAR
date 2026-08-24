@@ -1,0 +1,7 @@
+  72:	f3ef 8310 	mrs	r3, PRIMASK
+  8e:	f383 8810 	msr	PRIMASK, r3
+  a8:	b672      	cpsid	i
+ 5c0:	b672      	cpsid	i
+ 5c2:	b662      	cpsie	i
+ 5dc:	b672      	cpsid	i
+ 5f0:	b662      	cpsie	i

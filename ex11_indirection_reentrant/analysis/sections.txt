@@ -1,0 +1,29 @@
+
+build/ex9_indirection_reentrant.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000744  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000049  20000000  00000744  00020000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          000000a1  2000004c  0000078d  0002004c  2**2
+                  ALLOC
+  3 .debug_info   00000d2e  00000000  00000000  00020049  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  4 .debug_abbrev 0000033c  00000000  00000000  00020d77  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_aranges 00000060  00000000  00000000  000210b3  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_macro  00000eff  00000000  00000000  00021113  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_line   000004b7  00000000  00000000  00022012  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_str    00003da9  00000000  00000000  000224c9  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .comment      00000033  00000000  00000000  00026272  2**0
+                  CONTENTS, READONLY
+ 10 .ARM.attributes 0000002d  00000000  00000000  000262a5  2**0
+                  CONTENTS, READONLY
+ 11 .debug_frame  000002cc  00000000  00000000  000262d4  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

@@ -1,0 +1,619 @@
+
+build/ex8_linkage_pointers.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <vector_table>:
+   0:	00 00 01 20 17 00 00 00 11 00 00 00 11 00 00 00     ... ............
+
+00000010 <Default_Handler>:
+  10:	b480      	push	{r7}
+  12:	af00      	add	r7, sp, #0
+  14:	e7fe      	b.n	14 <Default_Handler+0x4>
+
+00000016 <Reset_Handler>:
+  16:	b580      	push	{r7, lr}
+  18:	b082      	sub	sp, #8
+  1a:	af00      	add	r7, sp, #0
+  1c:	4b0f      	ldr	r3, [pc, #60]	; (5c <Reset_Handler+0x46>)
+  1e:	607b      	str	r3, [r7, #4]
+  20:	4b0f      	ldr	r3, [pc, #60]	; (60 <Reset_Handler+0x4a>)
+  22:	603b      	str	r3, [r7, #0]
+  24:	e007      	b.n	36 <Reset_Handler+0x20>
+  26:	687a      	ldr	r2, [r7, #4]
+  28:	1d13      	adds	r3, r2, #4
+  2a:	607b      	str	r3, [r7, #4]
+  2c:	683b      	ldr	r3, [r7, #0]
+  2e:	1d19      	adds	r1, r3, #4
+  30:	6039      	str	r1, [r7, #0]
+  32:	6812      	ldr	r2, [r2, #0]
+  34:	601a      	str	r2, [r3, #0]
+  36:	683b      	ldr	r3, [r7, #0]
+  38:	4a08      	ldr	r2, [pc, #32]	; (5c <Reset_Handler+0x46>)
+  3a:	4293      	cmp	r3, r2
+  3c:	d3f3      	bcc.n	26 <Reset_Handler+0x10>
+  3e:	4b09      	ldr	r3, [pc, #36]	; (64 <Reset_Handler+0x4e>)
+  40:	603b      	str	r3, [r7, #0]
+  42:	e004      	b.n	4e <Reset_Handler+0x38>
+  44:	683b      	ldr	r3, [r7, #0]
+  46:	1d1a      	adds	r2, r3, #4
+  48:	603a      	str	r2, [r7, #0]
+  4a:	2200      	movs	r2, #0
+  4c:	601a      	str	r2, [r3, #0]
+  4e:	683b      	ldr	r3, [r7, #0]
+  50:	4a05      	ldr	r2, [pc, #20]	; (68 <Reset_Handler+0x52>)
+  52:	4293      	cmp	r3, r2
+  54:	d3f6      	bcc.n	44 <Reset_Handler+0x2e>
+  56:	f000 fa6e 	bl	536 <main>
+  5a:	e7fe      	b.n	5a <Reset_Handler+0x44>
+  5c:	20000020 	.word	0x20000020
+  60:	20000000 	.word	0x20000000
+  64:	20000020 	.word	0x20000020
+  68:	20000084 	.word	0x20000084
+
+0000006c <Sensor_ApplyFilter>:
+  6c:	b480      	push	{r7}
+  6e:	b083      	sub	sp, #12
+  70:	af00      	add	r7, sp, #0
+  72:	4603      	mov	r3, r0
+  74:	80fb      	strh	r3, [r7, #6]
+  76:	4b09      	ldr	r3, [pc, #36]	; (9c <Sensor_ApplyFilter+0x30>)
+  78:	681a      	ldr	r2, [r3, #0]
+  7a:	4613      	mov	r3, r2
+  7c:	005b      	lsls	r3, r3, #1
+  7e:	441a      	add	r2, r3
+  80:	88fb      	ldrh	r3, [r7, #6]
+  82:	4413      	add	r3, r2
+  84:	089b      	lsrs	r3, r3, #2
+  86:	4a05      	ldr	r2, [pc, #20]	; (9c <Sensor_ApplyFilter+0x30>)
+  88:	6013      	str	r3, [r2, #0]
+  8a:	4b04      	ldr	r3, [pc, #16]	; (9c <Sensor_ApplyFilter+0x30>)
+  8c:	681b      	ldr	r3, [r3, #0]
+  8e:	b29b      	uxth	r3, r3
+  90:	4618      	mov	r0, r3
+  92:	370c      	adds	r7, #12
+  94:	46bd      	mov	sp, r7
+  96:	bc80      	pop	{r7}
+  98:	4770      	bx	lr
+  9a:	bf00      	nop
+  9c:	2000002c 	.word	0x2000002c
+
+000000a0 <Sensor_CheckThresholds>:
+  a0:	b480      	push	{r7}
+  a2:	af00      	add	r7, sp, #0
+  a4:	4b0d      	ldr	r3, [pc, #52]	; (dc <Sensor_CheckThresholds+0x3c>)
+  a6:	881a      	ldrh	r2, [r3, #0]
+  a8:	4b0d      	ldr	r3, [pc, #52]	; (e0 <Sensor_CheckThresholds+0x40>)
+  aa:	881b      	ldrh	r3, [r3, #0]
+  ac:	429a      	cmp	r2, r3
+  ae:	d903      	bls.n	b8 <Sensor_CheckThresholds+0x18>
+  b0:	4b0c      	ldr	r3, [pc, #48]	; (e4 <Sensor_CheckThresholds+0x44>)
+  b2:	2201      	movs	r2, #1
+  b4:	701a      	strb	r2, [r3, #0]
+  b6:	e00c      	b.n	d2 <Sensor_CheckThresholds+0x32>
+  b8:	4b08      	ldr	r3, [pc, #32]	; (dc <Sensor_CheckThresholds+0x3c>)
+  ba:	881a      	ldrh	r2, [r3, #0]
+  bc:	4b0a      	ldr	r3, [pc, #40]	; (e8 <Sensor_CheckThresholds+0x48>)
+  be:	881b      	ldrh	r3, [r3, #0]
+  c0:	429a      	cmp	r2, r3
+  c2:	d203      	bcs.n	cc <Sensor_CheckThresholds+0x2c>
+  c4:	4b07      	ldr	r3, [pc, #28]	; (e4 <Sensor_CheckThresholds+0x44>)
+  c6:	2202      	movs	r2, #2
+  c8:	701a      	strb	r2, [r3, #0]
+  ca:	e002      	b.n	d2 <Sensor_CheckThresholds+0x32>
+  cc:	4b05      	ldr	r3, [pc, #20]	; (e4 <Sensor_CheckThresholds+0x44>)
+  ce:	2200      	movs	r2, #0
+  d0:	701a      	strb	r2, [r3, #0]
+  d2:	bf00      	nop
+  d4:	46bd      	mov	sp, r7
+  d6:	bc80      	pop	{r7}
+  d8:	4770      	bx	lr
+  da:	bf00      	nop
+  dc:	20000022 	.word	0x20000022
+  e0:	20000000 	.word	0x20000000
+  e4:	20000024 	.word	0x20000024
+  e8:	20000002 	.word	0x20000002
+
+000000ec <Sensor_Init>:
+  ec:	b480      	push	{r7}
+  ee:	af00      	add	r7, sp, #0
+  f0:	4b0b      	ldr	r3, [pc, #44]	; (120 <Sensor_Init+0x34>)
+  f2:	2200      	movs	r2, #0
+  f4:	801a      	strh	r2, [r3, #0]
+  f6:	4b0b      	ldr	r3, [pc, #44]	; (124 <Sensor_Init+0x38>)
+  f8:	2200      	movs	r2, #0
+  fa:	801a      	strh	r2, [r3, #0]
+  fc:	4b0a      	ldr	r3, [pc, #40]	; (128 <Sensor_Init+0x3c>)
+  fe:	2200      	movs	r2, #0
+ 100:	701a      	strb	r2, [r3, #0]
+ 102:	4b0a      	ldr	r3, [pc, #40]	; (12c <Sensor_Init+0x40>)
+ 104:	2200      	movs	r2, #0
+ 106:	601a      	str	r2, [r3, #0]
+ 108:	4b09      	ldr	r3, [pc, #36]	; (130 <Sensor_Init+0x44>)
+ 10a:	2200      	movs	r2, #0
+ 10c:	601a      	str	r2, [r3, #0]
+ 10e:	4b09      	ldr	r3, [pc, #36]	; (134 <Sensor_Init+0x48>)
+ 110:	2201      	movs	r2, #1
+ 112:	701a      	strb	r2, [r3, #0]
+ 114:	2300      	movs	r3, #0
+ 116:	4618      	mov	r0, r3
+ 118:	46bd      	mov	sp, r7
+ 11a:	bc80      	pop	{r7}
+ 11c:	4770      	bx	lr
+ 11e:	bf00      	nop
+ 120:	20000020 	.word	0x20000020
+ 124:	20000022 	.word	0x20000022
+ 128:	20000024 	.word	0x20000024
+ 12c:	20000028 	.word	0x20000028
+ 130:	2000002c 	.word	0x2000002c
+ 134:	20000030 	.word	0x20000030
+
+00000138 <Sensor_GetValue>:
+ 138:	b480      	push	{r7}
+ 13a:	af00      	add	r7, sp, #0
+ 13c:	4b05      	ldr	r3, [pc, #20]	; (154 <Sensor_GetValue+0x1c>)
+ 13e:	781b      	ldrb	r3, [r3, #0]
+ 140:	2b00      	cmp	r3, #0
+ 142:	d101      	bne.n	148 <Sensor_GetValue+0x10>
+ 144:	2300      	movs	r3, #0
+ 146:	e001      	b.n	14c <Sensor_GetValue+0x14>
+ 148:	4b03      	ldr	r3, [pc, #12]	; (158 <Sensor_GetValue+0x20>)
+ 14a:	881b      	ldrh	r3, [r3, #0]
+ 14c:	4618      	mov	r0, r3
+ 14e:	46bd      	mov	sp, r7
+ 150:	bc80      	pop	{r7}
+ 152:	4770      	bx	lr
+ 154:	20000030 	.word	0x20000030
+ 158:	20000022 	.word	0x20000022
+
+0000015c <Sensor_SetThreshold>:
+ 15c:	b480      	push	{r7}
+ 15e:	b083      	sub	sp, #12
+ 160:	af00      	add	r7, sp, #0
+ 162:	4603      	mov	r3, r0
+ 164:	460a      	mov	r2, r1
+ 166:	80fb      	strh	r3, [r7, #6]
+ 168:	4613      	mov	r3, r2
+ 16a:	80bb      	strh	r3, [r7, #4]
+ 16c:	88fa      	ldrh	r2, [r7, #6]
+ 16e:	88bb      	ldrh	r3, [r7, #4]
+ 170:	429a      	cmp	r2, r3
+ 172:	d801      	bhi.n	178 <Sensor_SetThreshold+0x1c>
+ 174:	2301      	movs	r3, #1
+ 176:	e006      	b.n	186 <Sensor_SetThreshold+0x2a>
+ 178:	4a05      	ldr	r2, [pc, #20]	; (190 <Sensor_SetThreshold+0x34>)
+ 17a:	88fb      	ldrh	r3, [r7, #6]
+ 17c:	8013      	strh	r3, [r2, #0]
+ 17e:	4a05      	ldr	r2, [pc, #20]	; (194 <Sensor_SetThreshold+0x38>)
+ 180:	88bb      	ldrh	r3, [r7, #4]
+ 182:	8013      	strh	r3, [r2, #0]
+ 184:	2300      	movs	r3, #0
+ 186:	4618      	mov	r0, r3
+ 188:	370c      	adds	r7, #12
+ 18a:	46bd      	mov	sp, r7
+ 18c:	bc80      	pop	{r7}
+ 18e:	4770      	bx	lr
+ 190:	20000000 	.word	0x20000000
+ 194:	20000002 	.word	0x20000002
+
+00000198 <Sensor_MainFunction>:
+ 198:	b580      	push	{r7, lr}
+ 19a:	af00      	add	r7, sp, #0
+ 19c:	4b18      	ldr	r3, [pc, #96]	; (200 <Sensor_MainFunction+0x68>)
+ 19e:	781b      	ldrb	r3, [r3, #0]
+ 1a0:	3301      	adds	r3, #1
+ 1a2:	b2da      	uxtb	r2, r3
+ 1a4:	4b16      	ldr	r3, [pc, #88]	; (200 <Sensor_MainFunction+0x68>)
+ 1a6:	701a      	strb	r2, [r3, #0]
+ 1a8:	4b15      	ldr	r3, [pc, #84]	; (200 <Sensor_MainFunction+0x68>)
+ 1aa:	781b      	ldrb	r3, [r3, #0]
+ 1ac:	b29b      	uxth	r3, r3
+ 1ae:	461a      	mov	r2, r3
+ 1b0:	0092      	lsls	r2, r2, #2
+ 1b2:	4413      	add	r3, r2
+ 1b4:	461a      	mov	r2, r3
+ 1b6:	0112      	lsls	r2, r2, #4
+ 1b8:	1ad3      	subs	r3, r2, r3
+ 1ba:	009b      	lsls	r3, r3, #2
+ 1bc:	b29b      	uxth	r3, r3
+ 1be:	f503 73fa 	add.w	r3, r3, #500	; 0x1f4
+ 1c2:	b29a      	uxth	r2, r3
+ 1c4:	4b0f      	ldr	r3, [pc, #60]	; (204 <Sensor_MainFunction+0x6c>)
+ 1c6:	801a      	strh	r2, [r3, #0]
+ 1c8:	4b0e      	ldr	r3, [pc, #56]	; (204 <Sensor_MainFunction+0x6c>)
+ 1ca:	881b      	ldrh	r3, [r3, #0]
+ 1cc:	f5b3 5f80 	cmp.w	r3, #4096	; 0x1000
+ 1d0:	d303      	bcc.n	1da <Sensor_MainFunction+0x42>
+ 1d2:	4b0c      	ldr	r3, [pc, #48]	; (204 <Sensor_MainFunction+0x6c>)
+ 1d4:	f640 72ff 	movw	r2, #4095	; 0xfff
+ 1d8:	801a      	strh	r2, [r3, #0]
+ 1da:	4b0a      	ldr	r3, [pc, #40]	; (204 <Sensor_MainFunction+0x6c>)
+ 1dc:	881b      	ldrh	r3, [r3, #0]
+ 1de:	4618      	mov	r0, r3
+ 1e0:	f7ff ff44 	bl	6c <Sensor_ApplyFilter>
+ 1e4:	4603      	mov	r3, r0
+ 1e6:	461a      	mov	r2, r3
+ 1e8:	4b07      	ldr	r3, [pc, #28]	; (208 <Sensor_MainFunction+0x70>)
+ 1ea:	801a      	strh	r2, [r3, #0]
+ 1ec:	f7ff ff58 	bl	a0 <Sensor_CheckThresholds>
+ 1f0:	4b06      	ldr	r3, [pc, #24]	; (20c <Sensor_MainFunction+0x74>)
+ 1f2:	681b      	ldr	r3, [r3, #0]
+ 1f4:	3301      	adds	r3, #1
+ 1f6:	4a05      	ldr	r2, [pc, #20]	; (20c <Sensor_MainFunction+0x74>)
+ 1f8:	6013      	str	r3, [r2, #0]
+ 1fa:	bf00      	nop
+ 1fc:	bd80      	pop	{r7, pc}
+ 1fe:	bf00      	nop
+ 200:	20000031 	.word	0x20000031
+ 204:	20000020 	.word	0x20000020
+ 208:	20000022 	.word	0x20000022
+ 20c:	20000028 	.word	0x20000028
+
+00000210 <Actuator_RecordHistory>:
+ 210:	b480      	push	{r7}
+ 212:	b083      	sub	sp, #12
+ 214:	af00      	add	r7, sp, #0
+ 216:	4603      	mov	r3, r0
+ 218:	80fb      	strh	r3, [r7, #6]
+ 21a:	4b0c      	ldr	r3, [pc, #48]	; (24c <Actuator_RecordHistory+0x3c>)
+ 21c:	781b      	ldrb	r3, [r3, #0]
+ 21e:	f003 0303 	and.w	r3, r3, #3
+ 222:	88fa      	ldrh	r2, [r7, #6]
+ 224:	490a      	ldr	r1, [pc, #40]	; (250 <Actuator_RecordHistory+0x40>)
+ 226:	f841 2023 	str.w	r2, [r1, r3, lsl #2]
+ 22a:	4b08      	ldr	r3, [pc, #32]	; (24c <Actuator_RecordHistory+0x3c>)
+ 22c:	781b      	ldrb	r3, [r3, #0]
+ 22e:	3301      	adds	r3, #1
+ 230:	b2da      	uxtb	r2, r3
+ 232:	4b06      	ldr	r3, [pc, #24]	; (24c <Actuator_RecordHistory+0x3c>)
+ 234:	701a      	strb	r2, [r3, #0]
+ 236:	4b07      	ldr	r3, [pc, #28]	; (254 <Actuator_RecordHistory+0x44>)
+ 238:	681b      	ldr	r3, [r3, #0]
+ 23a:	3301      	adds	r3, #1
+ 23c:	4a05      	ldr	r2, [pc, #20]	; (254 <Actuator_RecordHistory+0x44>)
+ 23e:	6013      	str	r3, [r2, #0]
+ 240:	bf00      	nop
+ 242:	370c      	adds	r7, #12
+ 244:	46bd      	mov	sp, r7
+ 246:	bc80      	pop	{r7}
+ 248:	4770      	bx	lr
+ 24a:	bf00      	nop
+ 24c:	20000048 	.word	0x20000048
+ 250:	20000038 	.word	0x20000038
+ 254:	2000004c 	.word	0x2000004c
+
+00000258 <Actuator_Init>:
+ 258:	b480      	push	{r7}
+ 25a:	b083      	sub	sp, #12
+ 25c:	af00      	add	r7, sp, #0
+ 25e:	4b11      	ldr	r3, [pc, #68]	; (2a4 <Actuator_Init+0x4c>)
+ 260:	2200      	movs	r2, #0
+ 262:	801a      	strh	r2, [r3, #0]
+ 264:	4b10      	ldr	r3, [pc, #64]	; (2a8 <Actuator_Init+0x50>)
+ 266:	2200      	movs	r2, #0
+ 268:	701a      	strb	r2, [r3, #0]
+ 26a:	4b10      	ldr	r3, [pc, #64]	; (2ac <Actuator_Init+0x54>)
+ 26c:	2200      	movs	r2, #0
+ 26e:	701a      	strb	r2, [r3, #0]
+ 270:	4b0f      	ldr	r3, [pc, #60]	; (2b0 <Actuator_Init+0x58>)
+ 272:	2200      	movs	r2, #0
+ 274:	601a      	str	r2, [r3, #0]
+ 276:	4b0f      	ldr	r3, [pc, #60]	; (2b4 <Actuator_Init+0x5c>)
+ 278:	2201      	movs	r2, #1
+ 27a:	701a      	strb	r2, [r3, #0]
+ 27c:	2300      	movs	r3, #0
+ 27e:	71fb      	strb	r3, [r7, #7]
+ 280:	e007      	b.n	292 <Actuator_Init+0x3a>
+ 282:	79fb      	ldrb	r3, [r7, #7]
+ 284:	4a0c      	ldr	r2, [pc, #48]	; (2b8 <Actuator_Init+0x60>)
+ 286:	2100      	movs	r1, #0
+ 288:	f842 1023 	str.w	r1, [r2, r3, lsl #2]
+ 28c:	79fb      	ldrb	r3, [r7, #7]
+ 28e:	3301      	adds	r3, #1
+ 290:	71fb      	strb	r3, [r7, #7]
+ 292:	79fb      	ldrb	r3, [r7, #7]
+ 294:	2b03      	cmp	r3, #3
+ 296:	d9f4      	bls.n	282 <Actuator_Init+0x2a>
+ 298:	2300      	movs	r3, #0
+ 29a:	4618      	mov	r0, r3
+ 29c:	370c      	adds	r7, #12
+ 29e:	46bd      	mov	sp, r7
+ 2a0:	bc80      	pop	{r7}
+ 2a2:	4770      	bx	lr
+ 2a4:	20000034 	.word	0x20000034
+ 2a8:	20000036 	.word	0x20000036
+ 2ac:	20000048 	.word	0x20000048
+ 2b0:	2000004c 	.word	0x2000004c
+ 2b4:	20000050 	.word	0x20000050
+ 2b8:	20000038 	.word	0x20000038
+
+000002bc <Actuator_SetCommand>:
+ 2bc:	b580      	push	{r7, lr}
+ 2be:	b082      	sub	sp, #8
+ 2c0:	af00      	add	r7, sp, #0
+ 2c2:	4603      	mov	r3, r0
+ 2c4:	80fb      	strh	r3, [r7, #6]
+ 2c6:	4b11      	ldr	r3, [pc, #68]	; (30c <Actuator_SetCommand+0x50>)
+ 2c8:	781b      	ldrb	r3, [r3, #0]
+ 2ca:	2b00      	cmp	r3, #0
+ 2cc:	d101      	bne.n	2d2 <Actuator_SetCommand+0x16>
+ 2ce:	2301      	movs	r3, #1
+ 2d0:	e018      	b.n	304 <Actuator_SetCommand+0x48>
+ 2d2:	88fb      	ldrh	r3, [r7, #6]
+ 2d4:	f5b3 7f7a 	cmp.w	r3, #1000	; 0x3e8
+ 2d8:	d904      	bls.n	2e4 <Actuator_SetCommand+0x28>
+ 2da:	4b0d      	ldr	r3, [pc, #52]	; (310 <Actuator_SetCommand+0x54>)
+ 2dc:	2202      	movs	r2, #2
+ 2de:	701a      	strb	r2, [r3, #0]
+ 2e0:	2301      	movs	r3, #1
+ 2e2:	e00f      	b.n	304 <Actuator_SetCommand+0x48>
+ 2e4:	4a0b      	ldr	r2, [pc, #44]	; (314 <Actuator_SetCommand+0x58>)
+ 2e6:	88fb      	ldrh	r3, [r7, #6]
+ 2e8:	8013      	strh	r3, [r2, #0]
+ 2ea:	88fb      	ldrh	r3, [r7, #6]
+ 2ec:	2b00      	cmp	r3, #0
+ 2ee:	d001      	beq.n	2f4 <Actuator_SetCommand+0x38>
+ 2f0:	2201      	movs	r2, #1
+ 2f2:	e000      	b.n	2f6 <Actuator_SetCommand+0x3a>
+ 2f4:	2200      	movs	r2, #0
+ 2f6:	4b06      	ldr	r3, [pc, #24]	; (310 <Actuator_SetCommand+0x54>)
+ 2f8:	701a      	strb	r2, [r3, #0]
+ 2fa:	88fb      	ldrh	r3, [r7, #6]
+ 2fc:	4618      	mov	r0, r3
+ 2fe:	f7ff ff87 	bl	210 <Actuator_RecordHistory>
+ 302:	2300      	movs	r3, #0
+ 304:	4618      	mov	r0, r3
+ 306:	3708      	adds	r7, #8
+ 308:	46bd      	mov	sp, r7
+ 30a:	bd80      	pop	{r7, pc}
+ 30c:	20000050 	.word	0x20000050
+ 310:	20000036 	.word	0x20000036
+ 314:	20000034 	.word	0x20000034
+
+00000318 <Actuator_MainFunction>:
+ 318:	b580      	push	{r7, lr}
+ 31a:	af00      	add	r7, sp, #0
+ 31c:	4b0d      	ldr	r3, [pc, #52]	; (354 <Actuator_MainFunction+0x3c>)
+ 31e:	881b      	ldrh	r3, [r3, #0]
+ 320:	f640 32b8 	movw	r2, #3000	; 0xbb8
+ 324:	4293      	cmp	r3, r2
+ 326:	d903      	bls.n	330 <Actuator_MainFunction+0x18>
+ 328:	20c8      	movs	r0, #200	; 0xc8
+ 32a:	f7ff ffc7 	bl	2bc <Actuator_SetCommand>
+ 32e:	e00e      	b.n	34e <Actuator_MainFunction+0x36>
+ 330:	4b08      	ldr	r3, [pc, #32]	; (354 <Actuator_MainFunction+0x3c>)
+ 332:	881b      	ldrh	r3, [r3, #0]
+ 334:	f240 52dc 	movw	r2, #1500	; 0x5dc
+ 338:	4293      	cmp	r3, r2
+ 33a:	d904      	bls.n	346 <Actuator_MainFunction+0x2e>
+ 33c:	f44f 70fa 	mov.w	r0, #500	; 0x1f4
+ 340:	f7ff ffbc 	bl	2bc <Actuator_SetCommand>
+ 344:	e003      	b.n	34e <Actuator_MainFunction+0x36>
+ 346:	f44f 7048 	mov.w	r0, #800	; 0x320
+ 34a:	f7ff ffb7 	bl	2bc <Actuator_SetCommand>
+ 34e:	bf00      	nop
+ 350:	bd80      	pop	{r7, pc}
+ 352:	bf00      	nop
+ 354:	20000020 	.word	0x20000020
+
+00000358 <linkage_and_ptr_demo_run>:
+ 358:	b580      	push	{r7, lr}
+ 35a:	b08a      	sub	sp, #40	; 0x28
+ 35c:	af00      	add	r7, sp, #0
+ 35e:	f7ff fec5 	bl	ec <Sensor_Init>
+ 362:	4603      	mov	r3, r0
+ 364:	461a      	mov	r2, r3
+ 366:	4b58      	ldr	r3, [pc, #352]	; (4c8 <linkage_and_ptr_demo_run+0x170>)
+ 368:	701a      	strb	r2, [r3, #0]
+ 36a:	f7ff ff75 	bl	258 <Actuator_Init>
+ 36e:	4603      	mov	r3, r0
+ 370:	461a      	mov	r2, r3
+ 372:	4b56      	ldr	r3, [pc, #344]	; (4cc <linkage_and_ptr_demo_run+0x174>)
+ 374:	701a      	strb	r2, [r3, #0]
+ 376:	f7ff ff0f 	bl	198 <Sensor_MainFunction>
+ 37a:	f7ff ff0d 	bl	198 <Sensor_MainFunction>
+ 37e:	f7ff ff0b 	bl	198 <Sensor_MainFunction>
+ 382:	4b53      	ldr	r3, [pc, #332]	; (4d0 <linkage_and_ptr_demo_run+0x178>)
+ 384:	2203      	movs	r2, #3
+ 386:	701a      	strb	r2, [r3, #0]
+ 388:	f7ff fed6 	bl	138 <Sensor_GetValue>
+ 38c:	4603      	mov	r3, r0
+ 38e:	461a      	mov	r2, r3
+ 390:	4b50      	ldr	r3, [pc, #320]	; (4d4 <linkage_and_ptr_demo_run+0x17c>)
+ 392:	801a      	strh	r2, [r3, #0]
+ 394:	f7ff ffc0 	bl	318 <Actuator_MainFunction>
+ 398:	4b4f      	ldr	r3, [pc, #316]	; (4d8 <linkage_and_ptr_demo_run+0x180>)
+ 39a:	2201      	movs	r2, #1
+ 39c:	701a      	strb	r2, [r3, #0]
+ 39e:	4b4f      	ldr	r3, [pc, #316]	; (4dc <linkage_and_ptr_demo_run+0x184>)
+ 3a0:	881a      	ldrh	r2, [r3, #0]
+ 3a2:	4b4f      	ldr	r3, [pc, #316]	; (4e0 <linkage_and_ptr_demo_run+0x188>)
+ 3a4:	801a      	strh	r2, [r3, #0]
+ 3a6:	f240 20ee 	movw	r0, #750	; 0x2ee
+ 3aa:	f7ff ff87 	bl	2bc <Actuator_SetCommand>
+ 3ae:	4b4d      	ldr	r3, [pc, #308]	; (4e4 <linkage_and_ptr_demo_run+0x18c>)
+ 3b0:	2201      	movs	r2, #1
+ 3b2:	701a      	strb	r2, [r3, #0]
+ 3b4:	4b4b      	ldr	r3, [pc, #300]	; (4e4 <linkage_and_ptr_demo_run+0x18c>)
+ 3b6:	2210      	movs	r2, #16
+ 3b8:	705a      	strb	r2, [r3, #1]
+ 3ba:	f7ff febd 	bl	138 <Sensor_GetValue>
+ 3be:	4603      	mov	r3, r0
+ 3c0:	461a      	mov	r2, r3
+ 3c2:	4b48      	ldr	r3, [pc, #288]	; (4e4 <linkage_and_ptr_demo_run+0x18c>)
+ 3c4:	805a      	strh	r2, [r3, #2]
+ 3c6:	4b48      	ldr	r3, [pc, #288]	; (4e8 <linkage_and_ptr_demo_run+0x190>)
+ 3c8:	2201      	movs	r2, #1
+ 3ca:	701a      	strb	r2, [r3, #0]
+ 3cc:	4b46      	ldr	r3, [pc, #280]	; (4e8 <linkage_and_ptr_demo_run+0x190>)
+ 3ce:	2211      	movs	r2, #17
+ 3d0:	705a      	strb	r2, [r3, #1]
+ 3d2:	4b42      	ldr	r3, [pc, #264]	; (4dc <linkage_and_ptr_demo_run+0x184>)
+ 3d4:	881a      	ldrh	r2, [r3, #0]
+ 3d6:	4b44      	ldr	r3, [pc, #272]	; (4e8 <linkage_and_ptr_demo_run+0x190>)
+ 3d8:	805a      	strh	r2, [r3, #2]
+ 3da:	4b44      	ldr	r3, [pc, #272]	; (4ec <linkage_and_ptr_demo_run+0x194>)
+ 3dc:	2208      	movs	r2, #8
+ 3de:	601a      	str	r2, [r3, #0]
+ 3e0:	4b43      	ldr	r3, [pc, #268]	; (4f0 <linkage_and_ptr_demo_run+0x198>)
+ 3e2:	220c      	movs	r2, #12
+ 3e4:	601a      	str	r2, [r3, #0]
+ 3e6:	4b43      	ldr	r3, [pc, #268]	; (4f4 <linkage_and_ptr_demo_run+0x19c>)
+ 3e8:	617b      	str	r3, [r7, #20]
+ 3ea:	4b43      	ldr	r3, [pc, #268]	; (4f8 <linkage_and_ptr_demo_run+0x1a0>)
+ 3ec:	613b      	str	r3, [r7, #16]
+ 3ee:	693a      	ldr	r2, [r7, #16]
+ 3f0:	697b      	ldr	r3, [r7, #20]
+ 3f2:	1ad3      	subs	r3, r2, r3
+ 3f4:	461a      	mov	r2, r3
+ 3f6:	4b41      	ldr	r3, [pc, #260]	; (4fc <linkage_and_ptr_demo_run+0x1a4>)
+ 3f8:	601a      	str	r2, [r3, #0]
+ 3fa:	4b3e      	ldr	r3, [pc, #248]	; (4f4 <linkage_and_ptr_demo_run+0x19c>)
+ 3fc:	60fb      	str	r3, [r7, #12]
+ 3fe:	68fb      	ldr	r3, [r7, #12]
+ 400:	781b      	ldrb	r3, [r3, #0]
+ 402:	b29a      	uxth	r2, r3
+ 404:	4b3e      	ldr	r3, [pc, #248]	; (500 <linkage_and_ptr_demo_run+0x1a8>)
+ 406:	801a      	strh	r2, [r3, #0]
+ 408:	68fb      	ldr	r3, [r7, #12]
+ 40a:	3310      	adds	r3, #16
+ 40c:	781b      	ldrb	r3, [r3, #0]
+ 40e:	b29a      	uxth	r2, r3
+ 410:	4b3c      	ldr	r3, [pc, #240]	; (504 <linkage_and_ptr_demo_run+0x1ac>)
+ 412:	801a      	strh	r2, [r3, #0]
+ 414:	4b37      	ldr	r3, [pc, #220]	; (4f4 <linkage_and_ptr_demo_run+0x19c>)
+ 416:	627b      	str	r3, [r7, #36]	; 0x24
+ 418:	4b3b      	ldr	r3, [pc, #236]	; (508 <linkage_and_ptr_demo_run+0x1b0>)
+ 41a:	2200      	movs	r2, #0
+ 41c:	601a      	str	r2, [r3, #0]
+ 41e:	4b3b      	ldr	r3, [pc, #236]	; (50c <linkage_and_ptr_demo_run+0x1b4>)
+ 420:	2200      	movs	r2, #0
+ 422:	801a      	strh	r2, [r3, #0]
+ 424:	2300      	movs	r3, #0
+ 426:	f887 3023 	strb.w	r3, [r7, #35]	; 0x23
+ 42a:	e019      	b.n	460 <linkage_and_ptr_demo_run+0x108>
+ 42c:	6a7b      	ldr	r3, [r7, #36]	; 0x24
+ 42e:	885b      	ldrh	r3, [r3, #2]
+ 430:	461a      	mov	r2, r3
+ 432:	4b35      	ldr	r3, [pc, #212]	; (508 <linkage_and_ptr_demo_run+0x1b0>)
+ 434:	681b      	ldr	r3, [r3, #0]
+ 436:	4413      	add	r3, r2
+ 438:	4a33      	ldr	r2, [pc, #204]	; (508 <linkage_and_ptr_demo_run+0x1b0>)
+ 43a:	6013      	str	r3, [r2, #0]
+ 43c:	6a7b      	ldr	r3, [r7, #36]	; 0x24
+ 43e:	889a      	ldrh	r2, [r3, #4]
+ 440:	4b32      	ldr	r3, [pc, #200]	; (50c <linkage_and_ptr_demo_run+0x1b4>)
+ 442:	881b      	ldrh	r3, [r3, #0]
+ 444:	429a      	cmp	r2, r3
+ 446:	d903      	bls.n	450 <linkage_and_ptr_demo_run+0xf8>
+ 448:	6a7b      	ldr	r3, [r7, #36]	; 0x24
+ 44a:	889a      	ldrh	r2, [r3, #4]
+ 44c:	4b2f      	ldr	r3, [pc, #188]	; (50c <linkage_and_ptr_demo_run+0x1b4>)
+ 44e:	801a      	strh	r2, [r3, #0]
+ 450:	6a7b      	ldr	r3, [r7, #36]	; 0x24
+ 452:	3308      	adds	r3, #8
+ 454:	627b      	str	r3, [r7, #36]	; 0x24
+ 456:	f897 3023 	ldrb.w	r3, [r7, #35]	; 0x23
+ 45a:	3301      	adds	r3, #1
+ 45c:	f887 3023 	strb.w	r3, [r7, #35]	; 0x23
+ 460:	f897 3023 	ldrb.w	r3, [r7, #35]	; 0x23
+ 464:	2b03      	cmp	r3, #3
+ 466:	d9e1      	bls.n	42c <linkage_and_ptr_demo_run+0xd4>
+ 468:	4b29      	ldr	r3, [pc, #164]	; (510 <linkage_and_ptr_demo_run+0x1b8>)
+ 46a:	61fb      	str	r3, [r7, #28]
+ 46c:	4b29      	ldr	r3, [pc, #164]	; (514 <linkage_and_ptr_demo_run+0x1bc>)
+ 46e:	2200      	movs	r2, #0
+ 470:	701a      	strb	r2, [r3, #0]
+ 472:	2300      	movs	r3, #0
+ 474:	76fb      	strb	r3, [r7, #27]
+ 476:	e00f      	b.n	498 <linkage_and_ptr_demo_run+0x140>
+ 478:	69fb      	ldr	r3, [r7, #28]
+ 47a:	7adb      	ldrb	r3, [r3, #11]
+ 47c:	2b04      	cmp	r3, #4
+ 47e:	d905      	bls.n	48c <linkage_and_ptr_demo_run+0x134>
+ 480:	4b24      	ldr	r3, [pc, #144]	; (514 <linkage_and_ptr_demo_run+0x1bc>)
+ 482:	781b      	ldrb	r3, [r3, #0]
+ 484:	3301      	adds	r3, #1
+ 486:	b2da      	uxtb	r2, r3
+ 488:	4b22      	ldr	r3, [pc, #136]	; (514 <linkage_and_ptr_demo_run+0x1bc>)
+ 48a:	701a      	strb	r2, [r3, #0]
+ 48c:	69fb      	ldr	r3, [r7, #28]
+ 48e:	330c      	adds	r3, #12
+ 490:	61fb      	str	r3, [r7, #28]
+ 492:	7efb      	ldrb	r3, [r7, #27]
+ 494:	3301      	adds	r3, #1
+ 496:	76fb      	strb	r3, [r7, #27]
+ 498:	7efb      	ldrb	r3, [r7, #27]
+ 49a:	2b04      	cmp	r3, #4
+ 49c:	d9ec      	bls.n	478 <linkage_and_ptr_demo_run+0x120>
+ 49e:	f44f 7240 	mov.w	r2, #768	; 0x300
+ 4a2:	4b1d      	ldr	r3, [pc, #116]	; (518 <linkage_and_ptr_demo_run+0x1c0>)
+ 4a4:	801a      	strh	r2, [r3, #0]
+ 4a6:	4b13      	ldr	r3, [pc, #76]	; (4f4 <linkage_and_ptr_demo_run+0x19c>)
+ 4a8:	60bb      	str	r3, [r7, #8]
+ 4aa:	4b1c      	ldr	r3, [pc, #112]	; (51c <linkage_and_ptr_demo_run+0x1c4>)
+ 4ac:	2204      	movs	r2, #4
+ 4ae:	601a      	str	r2, [r3, #0]
+ 4b0:	4b1b      	ldr	r3, [pc, #108]	; (520 <linkage_and_ptr_demo_run+0x1c8>)
+ 4b2:	2206      	movs	r2, #6
+ 4b4:	601a      	str	r2, [r3, #0]
+ 4b6:	4b16      	ldr	r3, [pc, #88]	; (510 <linkage_and_ptr_demo_run+0x1b8>)
+ 4b8:	607b      	str	r3, [r7, #4]
+ 4ba:	4b1a      	ldr	r3, [pc, #104]	; (524 <linkage_and_ptr_demo_run+0x1cc>)
+ 4bc:	220b      	movs	r2, #11
+ 4be:	601a      	str	r2, [r3, #0]
+ 4c0:	bf00      	nop
+ 4c2:	3728      	adds	r7, #40	; 0x28
+ 4c4:	46bd      	mov	sp, r7
+ 4c6:	bd80      	pop	{r7, pc}
+ 4c8:	20000054 	.word	0x20000054
+ 4cc:	20000055 	.word	0x20000055
+ 4d0:	2000005a 	.word	0x2000005a
+ 4d4:	20000056 	.word	0x20000056
+ 4d8:	2000005b 	.word	0x2000005b
+ 4dc:	20000034 	.word	0x20000034
+ 4e0:	20000058 	.word	0x20000058
+ 4e4:	20000018 	.word	0x20000018
+ 4e8:	2000001c 	.word	0x2000001c
+ 4ec:	2000005c 	.word	0x2000005c
+ 4f0:	20000060 	.word	0x20000060
+ 4f4:	00000544 	.word	0x00000544
+ 4f8:	0000054c 	.word	0x0000054c
+ 4fc:	20000064 	.word	0x20000064
+ 500:	20000068 	.word	0x20000068
+ 504:	2000006a 	.word	0x2000006a
+ 508:	2000006c 	.word	0x2000006c
+ 50c:	20000070 	.word	0x20000070
+ 510:	00000564 	.word	0x00000564
+ 514:	20000072 	.word	0x20000072
+ 518:	20000074 	.word	0x20000074
+ 51c:	20000078 	.word	0x20000078
+ 520:	2000007c 	.word	0x2000007c
+ 524:	20000080 	.word	0x20000080
+
+00000528 <demo_complete>:
+ 528:	b480      	push	{r7}
+ 52a:	af00      	add	r7, sp, #0
+ 52c:	bf00      	nop
+ 52e:	bf00      	nop
+ 530:	46bd      	mov	sp, r7
+ 532:	bc80      	pop	{r7}
+ 534:	4770      	bx	lr
+
+00000536 <main>:
+ 536:	b580      	push	{r7, lr}
+ 538:	af00      	add	r7, sp, #0
+ 53a:	f7ff ff0d 	bl	358 <linkage_and_ptr_demo_run>
+ 53e:	f7ff fff3 	bl	528 <demo_complete>
+ 542:	e7fe      	b.n	542 <main+0xc>
+
+00000544 <demo_ecu_nodes>:
+ 544:	0000 1000 04b0 0190 0001 2000 09c4 0258     ........... ..X.
+ 554:	0102 3000 0320 00c8 0203 4000 0f3c 0384     ...0 ......@<...
+
+00000564 <demo_can_pdus>:
+ 564:	0100 1108 3322 0044 0000 0700 0200 aa04     ...."3D.........
+ 574:	00bb 0000 0000 0300 0300 5502 0066 0000     ...........Uf...
+ 584:	0000 0500 07df 0208 0001 0000 0000 0600     ................
+ 594:	07e0 1008 0003 0000 0000 0400               ............

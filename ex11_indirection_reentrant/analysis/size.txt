@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   1860	     73	    161	   2094	    82e	build/ex9_indirection_reentrant.elf

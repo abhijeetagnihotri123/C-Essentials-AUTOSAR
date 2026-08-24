@@ -1,0 +1,129 @@
+# GDB Commands for Exercise 7: Function Pointer Patterns
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex7_function_pointers.elf
+
+echo \n============================================\n
+echo ===  Function Pointer Patterns Analysis  ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. Callback pattern - types and registered pointers
+# ===============================================================
+echo \n--- 1. Callback pattern ---\n
+
+echo \nFunction pointer types:\n
+ptype Can_RxIndicationFnType
+ptype Can_TxConfirmFnType
+ptype Adc_ConvCompleteFnType
+
+echo \nCallback registry (which slots are filled):\n
+print demo_registry.RxRegistered
+print demo_registry.TxRegistered
+print demo_registry.ErrorRegistered
+print demo_registry.AdcRegistered
+
+echo \nCallback function addresses (should be non-NULL):\n
+print /x demo_registry.RxCallback
+print /x demo_registry.TxCallback
+print /x demo_registry.ErrorCallback
+print /x demo_registry.AdcCallback
+
+echo \nCallback invocation results:\n
+print demo_rx_callback_count
+print demo_tx_callback_count
+print demo_rx_frame
+print demo_tx_confirmed_id
+print /x demo_error_notified
+print demo_adc_ch_notified
+print /x demo_adc_val_notified
+
+# ===============================================================
+# 2. State machine lookup table
+# ===============================================================
+echo \n--- 2. State machine lookup table ---\n
+
+echo \nHandler table - function addresses per state:\n
+print /x demo_state_table[0]
+print /x demo_state_table[1]
+print /x demo_state_table[2]
+print /x demo_state_table[3]
+print /x demo_state_table[4]
+
+echo \nState transitions (verified by running the machine):\n
+print demo_current_state
+print demo_state_after_init
+print demo_state_after_rx
+print demo_state_after_error
+print demo_state_after_reset
+echo (UNINIT->IDLE->RECEIVING, IDLE->ERROR, ERROR->IDLE)\n
+
+# ===============================================================
+# 3. Strategy pattern
+# ===============================================================
+echo \n--- 3. Strategy pattern ---\n
+
+echo \nActive strategy function pointer:\n
+print /x demo_active_strategy
+ptype demo_active_strategy
+
+echo \nLast selected strategy ID:\n
+print demo_strategy_id
+
+echo \nFilter results per strategy:\n
+print demo_passthrough_result
+print demo_moving_avg_result
+print demo_iir_result
+print demo_clamp_result
+echo (passthrough=2048, avg=2500, iir~=910, clamp=4095)\n
+
+# ===============================================================
+# 4. Dispatch table
+# ===============================================================
+echo \n--- 4. Dispatch table ---\n
+
+echo \nDispatch table entries (const - in Flash):\n
+print /x &demo_dispatch_table
+print demo_dispatch_table[0]
+print demo_dispatch_table[1]
+print demo_dispatch_table[4]
+
+echo \nHandler function addresses in the table:\n
+print /x demo_dispatch_table[0].Handler
+print /x demo_dispatch_table[1].Handler
+print /x demo_dispatch_table[3].Handler
+
+echo \nDispatch results after running test frames:\n
+print demo_dispatch_matched_count
+print /x demo_dispatch_last_matched_id
+print demo_dispatch_no_handler_count
+echo (3 matched: 0x100, 0x200, 0x7DF  |  1 unmatched: 0x555)\n
+
+echo \nTable is const - address is in Flash (0x0000xxxx):\n
+print /x &demo_dispatch_table
+
+# ===============================================================
+# Summary
+# ===============================================================
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Useful commands to explore further:  ===\n
+echo ===   print /x demo_registry.RxCallback  ===\n
+echo ===   info symbol <address>              ===\n
+echo ===   print demo_state_table[0]          ===\n
+echo ===   info functions Handle_             ===\n
+echo ===   info functions Filter_             ===\n
+echo ===   info functions State_              ===\n
+echo ============================================\n

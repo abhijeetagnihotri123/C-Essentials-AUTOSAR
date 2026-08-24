@@ -1,0 +1,140 @@
+# GDB Commands for Exercise 8: Linkage, Circular Deps, Pointer Arithmetic
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex8_linkage_pointers.elf
+
+echo \n============================================\n
+echo === Linkage, Circ.Dep, Pointer Arithmetic ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. External linkage - accessible from any module
+# ===============================================================
+echo \n--- 1. External linkage variables (public state) ---\n
+echo (Defined in Sensor_Module.c, declared extern in Sensor_Module.h)\n
+print Sensor_RawValue
+print Sensor_FilteredValue
+print Sensor_FaultFlag
+print /x &Sensor_RawValue
+echo (address accessible from any file that includes Sensor_Module.h)\n
+
+echo \nActuator external linkage:\n
+print Actuator_CurrentCmd
+print Actuator_State
+print /x &Actuator_CurrentCmd
+
+# ===============================================================
+# 2. Internal linkage - GDB can see them, but C code in other
+#    files cannot. The linker does not export these symbols.
+# ===============================================================
+echo \n--- 2. Internal linkage variables (private/static state) ---\n
+echo (static in Sensor_Module.c - C code in other files cannot access)\n
+echo (GDB can still inspect them via DWARF debug info)\n
+info variables Sensor_HiThreshold
+info variables Sensor_LoThreshold
+info variables Sensor_SampleCount
+
+echo \nAttempt to print them from GDB (works here - but C extern would fail):\n
+print 'Sensor_Module.c'::Sensor_HiThreshold
+print 'Sensor_Module.c'::Sensor_SampleCount
+print 'Sensor_Module.c'::Sensor_Initialized
+
+echo \n--- Static local variable (lives in Sensor_MainFunction) ---\n
+print 'Sensor_Module.c'::Sensor_MainFunction::call_count
+echo (persists across function calls - not re-initialized each time)\n
+
+# ===============================================================
+# 3. Cross-module access proof
+# ===============================================================
+echo \n--- 3. Cross-module extern access ---\n
+echo (Actuator_Module.c reads Sensor_RawValue directly via extern)\n
+print demo_sensor_reading
+print demo_actuator_command
+print demo_sensor_call_count
+print demo_actuator_call_count
+
+# ===============================================================
+# 4. Circular dependency fix
+# ===============================================================
+echo \n--- 4. Circular dependency fix via Circ_CommonTypes.h ---\n
+ptype SharedEventType
+print demo_event_from_sensor
+print demo_event_to_actuator
+echo (Both Sensor and Actuator headers use Circ_CommonTypes.h)\n
+echo (Neither includes the other - no circular dependency)\n
+
+# ===============================================================
+# 5. Pointer arithmetic - sizeof and step size
+# ===============================================================
+echo \n--- 5. Struct pointer arithmetic ---\n
+
+echo \nStep sizes (bytes per ptr++):\n
+print demo_sizeof_ecu_node
+print demo_sizeof_can_pdu
+print demo_ptr_step_bytes
+echo (ptr_step_bytes should equal sizeof_ecu_node)\n
+
+echo \nPointer access vs index access (identical results):\n
+print demo_node_id_via_ptr
+print demo_node_id_via_arith
+echo (ptr->NodeId  [node 0] and (ptr+2)->NodeId [node 2])\n
+
+# ===============================================================
+# 6. Walking array with ptr++ - accumulation
+# ===============================================================
+echo \n--- 6. Walking array with ptr++ ---\n
+print /x demo_total_base_addr_sum
+echo (0x1000 + 0x2000 + 0x3000 + 0x4000 = 0xA000)\n
+print demo_highest_reading
+echo (3900 - highest LastReading across all nodes)\n
+
+echo \nHigh-priority CAN PDU count:\n
+print demo_high_priority_count
+echo (PDUs with Priority >= 5: entries [0]=7, [2]=5, [3]=6 -> 3)\n
+
+print /x demo_pdu_id_at_offset2
+echo (Id of 3rd PDU via (ptr+2)->Id -> 0x300)\n
+
+# ===============================================================
+# 7. Manual offsetof - member byte positions
+# ===============================================================
+echo \n--- 7. Manual offsetof results ---\n
+print demo_offset_of_LastReading
+print demo_offset_of_LastCommand
+echo (Ecu_NodeDescType: NodeId@0, BusType@1, BaseAddress@2,)\n
+echo (                  LastReading@4, LastCommand@6)\n
+
+print demo_offset_of_Priority_in_pdu
+echo (Can_PduDescType: Id@0, Dlc@2, Data[8]@3, Priority@11)\n
+
+# ===============================================================
+# 8. Live pointer walk in GDB
+# ===============================================================
+echo \n--- 8. Live pointer walk - examine nodes directly ---\n
+print demo_ecu_nodes[0]
+print demo_ecu_nodes[3]
+print /x &demo_ecu_nodes
+print /x &demo_can_pdus
+echo (Both const arrays should be at Flash addresses 0x0000xxxx)\n
+
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Explore further:                     ===\n
+echo ===  print 'Sensor_Module.c'::Sensor_HiThreshold ===\n
+echo ===  info variables Sensor_              ===\n
+echo ===  info variables Actuator_            ===\n
+echo ===  x/8xb &demo_ecu_nodes[0] (raw bytes)===\n
+echo ===  x/8xb &demo_ecu_nodes[1] (next node)===\n
+echo ============================================\n

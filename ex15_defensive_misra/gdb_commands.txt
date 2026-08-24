@@ -1,0 +1,159 @@
+# GDB Commands for Exercise 12: Defensive Coding and MISRA C
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex12_defensive_misra.elf
+
+echo \n============================================\n
+echo ===  Defensive Coding & MISRA C         ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. NULL pointer checks
+# ===============================================================
+echo \n--- 1. NULL pointer defensive checks ---\n
+print demo_null_ptr_caught
+print demo_valid_ptr_result
+print demo_null_det_triggered
+echo (null caught: E_NOT_OK=1, valid: E_OK=0, det_triggered=1)\n
+print demo_sensor_good
+
+# ===============================================================
+# 2. Parameter range validation
+# ===============================================================
+echo \n--- 2. Parameter range validation ---\n
+print demo_range_bad_low
+print demo_range_bad_high
+print demo_range_good
+print demo_range_det_count
+print demo_accepted_value
+echo (bad_low/high=E_NOT_OK, good=E_OK, det_count=2, accepted=2048)\n
+
+# ===============================================================
+# 3. Integer overflow prevention
+# ===============================================================
+echo \n--- 3a. uint8 saturating addition (200+100) ---\n
+print demo_u8_add_overflow.unsafe_result
+print demo_u8_add_overflow.safe_result
+print demo_u8_add_overflow.overflow_prevented
+echo (unsafe=44 wraps, safe=255 saturates, prevented=1)\n
+
+echo \n--- 3b. uint16 multiply overflow (0x200 * 0x200) ---\n
+print /x demo_u16_mul_overflow.unsafe_result
+print /x demo_u16_mul_overflow.safe_result
+print demo_u16_mul_overflow.overflow_prevented
+echo (unsafe=0x0 wraps to 0, safe=0xFFFF saturates, prevented=1)\n
+
+echo \n--- 3c. uint32 subtraction underflow (100 - 200) ---\n
+print /x demo_s16_sub_underflow.unsafe_result
+print demo_s16_sub_underflow.safe_result
+print demo_s16_sub_underflow.overflow_prevented
+echo (unsafe=0xFFFFFF9C wraps, safe=0 clamped, prevented=1)\n
+
+echo \n--- 3d. uint32 accumulation (4 x 0xF000) ---\n
+print /x demo_u32_accumulate.safe_result
+print /x demo_u32_accumulate.unsafe_result
+print demo_u32_accumulate.overflow_prevented
+echo (safe=0x3C000 correct, unsafe=0xC000 truncated, prevented=1)\n
+
+# ===============================================================
+# 4. MISRA type conversion rules
+# ===============================================================
+echo \n--- 4a. Rule 10.3: narrowing conversion ---\n
+print /x demo_narrow_bad_result
+print /x demo_narrow_good_result
+echo (bad=0xFF00 loses upper bits, good=0xFFFF saturated safely)\n
+
+echo \n--- 4b. Rule 10.4: mixed sign comparison ---\n
+print demo_mixed_sign_bad
+print demo_mixed_sign_safe
+echo (both show risk: (uint32)-1 > 1 is TRUE due to wrap)\n
+
+echo \n--- 4c. Rule 14.4: boolean controlling expression ---\n
+print demo_controlling_expr_ok
+echo (1 = compliant boolean used in if())\n
+
+echo \n--- 4d. Rule 10.6: composite expression widening ---\n
+print /x demo_composite_bad
+print /x demo_composite_good
+echo (bad=0x1000 overflowed in uint16, good=0x11000 correct in uint32)\n
+
+# ===============================================================
+# 5. Switch statement completeness (Rule 16.4)
+# ===============================================================
+echo \n--- 5. Switch statement completeness ---\n
+print demo_fsm_state_in
+print demo_switch_missing_default
+print demo_switch_with_default
+echo (both return 2 for FSM_RUNNING - same for known states)\n
+print demo_switch_det_on_default
+echo (DET records added when bad_state=99 hit the default clause)\n
+print demo_switch_all_enums
+
+# ===============================================================
+# 6. Boolean expressions (Rule 14.4)
+# ===============================================================
+echo \n--- 6. Boolean controlling expressions ---\n
+print demo_bool_check_if
+print demo_bool_check_while
+print demo_non_bool_control_risk
+print demo_bool_control_safe
+echo (all 1 = compliant boolean expressions used)\n
+
+# ===============================================================
+# 7. Array bounds protection
+# ===============================================================
+echo \n--- 7. Array bounds protection ---\n
+print demo_bounds_normal
+echo (normal access index 3: safe_value=400, out_of_bounds_caught=0)\n
+print demo_bounds_edge
+echo (edge access index 7: safe_value=800, out_of_bounds_caught=0)\n
+print demo_bounds_overflow
+echo (out-of-bounds index 8: safe_value=0, out_of_bounds_caught=1)\n
+
+# ===============================================================
+# 8. Defensive API - DET log inspection
+# ===============================================================
+echo \n--- 8. Complete defensive API results ---\n
+print demo_can_send_null_ptr
+print demo_can_send_bad_dlc
+print demo_can_send_bad_id
+print demo_can_send_good
+print demo_api_det_total
+echo (null/bad_dlc/bad_id = E_NOT_OK, good = E_OK)\n
+
+echo \n--- Full DET error log ---\n
+print g_det_record_count
+echo (total DET records across ALL sections)\n
+
+echo \nFirst 8 DET records:\n
+print g_det_records[0]
+print g_det_records[1]
+print g_det_records[2]
+print g_det_records[3]
+print g_det_records[4]
+print g_det_records[5]
+print g_det_records[6]
+print g_det_records[7]
+
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Explore DET records:                 ===\n
+echo ===  print g_det_records[N].ErrorId      ===\n
+echo ===  print g_det_records[N].ModuleId     ===\n
+echo ===  DET_E_PARAM_POINTER = 0x01          ===\n
+echo ===  DET_E_PARAM_VALUE   = 0x02          ===\n
+echo ===  DET_E_OVERFLOW      = 0x05          ===\n
+echo ===  DET_E_BOUNDS        = 0x06          ===\n
+echo ============================================\n

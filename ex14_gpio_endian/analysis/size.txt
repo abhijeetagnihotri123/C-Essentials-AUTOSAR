@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   1508	     17	    145	   1670	    686	build/ex11_gpio_endian.elf

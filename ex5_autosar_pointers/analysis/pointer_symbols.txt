@@ -1,0 +1,7 @@
+000000a4 l     F .text	0000004c record_demo_data
+20000010 g     O .bss	00000028 demo_addresses
+20000000 g     O .data	00000001 global_level
+20000038 g     O .bss	00000028 demo_values
+20000004 g     O .data	00000008 channel_array
+0000015c g     F .text	0000007c demonstrate_null_ptr
+20000060 g     O .bss	00000004 demo_index

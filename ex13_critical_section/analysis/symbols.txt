@@ -1,0 +1,87 @@
+
+build/ex10_critical_section.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+20000014 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 critical_section_demo.c
+0000006c l     F .text	00000018 SchM_ReadPrimask
+00000084 l     F .text	00000018 SchM_WritePrimask
+0000009c l     F .text	00000018 SchM_EnterCritical
+000000b4 l     F .text	00000016 SchM_ExitCritical
+000000ca l     F .text	00000024 Simulated_ISR_IncrementCounter
+000000ee l     F .text	0000002e Simulated_ISR_WriteAdcResult
+0000011c l     F .text	00000044 Demo_PrimaskInspection
+00000160 l     F .text	00000070 Demo_RaceCondition
+000001d0 l     F .text	00000088 Demo_ProtectedAccess
+00000258 l     F .text	000000e8 Can_TxBuf_Enqueue
+00000340 l     F .text	0000008c Can_TxBuf_Dequeue
+000003cc l     F .text	000000b4 Demo_CanTxBuffer
+00000480 l     F .text	00000080 Demo_AdcResult
+00000500 l     F .text	00000048 Inner_CriticalOperation
+00000548 l     F .text	00000074 Demo_NestedCriticalSections
+000005bc l     F .text	0000001c Wrong_InnerCritical
+000005d8 l     F .text	00000028 Demo_WrongNesting
+00000000 l    df *ABS*	00000000 main.c
+200000d0 g     O .bss	0000000a demo_adc_buf
+20000054 g     O .bss	0000000c demo_protected_counter
+20000018 g     O .bss	00000004 can_rx_saved_primask
+00000010  w    F .text	00000006 HardFault_Handler
+2000000a g     O .data	00000002 ref_sint16
+20000002 g     O .data	00000002 ref_uint16
+00000010  w    F .text	00000006 NMI_Handler
+2000002c g     O .bss	00000004 demo_primask_after_restore
+20000014 g       .bss	00000000 _sbss
+200000cc g     O .bss	00000001 demo_can_enqueue_count
+00000624 g     F .text	0000000e demo_complete
+20000040 g     O .bss	0000000c demo_unprotected_counter
+20000030 g     O .bss	00000004 demo_primask_nested_outer_save
+200000e0 g     O .bss	00000010 demo_nested_primask_log
+200000cd g     O .bss	00000001 demo_can_dequeue_count
+20000000 g       .data	00000000 _sdata
+200000ce g     O .bss	00000001 demo_can_no_overflow
+200000f9 g       .bss	00000000 _ebss
+00000016 g     F .text	00000056 Reset_Handler
+20000020 g     O .bss	00000004 demo_saved_primask
+20000064 g     O .bss	00000001 demo_protected_no_corruption
+20000034 g     O .bss	00000004 demo_primask_nested_inner_save
+00000000 g     O .text	00000010 vector_table
+20000004 g     O .data	00000004 ref_uint32
+00000010 g     F .text	00000006 Default_Handler
+2000000c g     O .data	00000004 ref_sint32
+200000dc g     O .bss	00000001 demo_adc_no_torn_read
+2000001c g     O .bss	00000004 adc_saved_primask
+2000004c g     O .bss	00000004 demo_race_increment_count
+20000050 g     O .bss	00000001 demo_race_corruption_flag
+20000008 g     O .data	00000001 ref_sint8
+20000038 g     O .bss	00000004 demo_primask_after_inner_exit
+00000632 g     F .text	0000000e main
+20000068 g     O .bss	00000064 demo_can_tx_buf
+200000dd g     O .bss	00000001 demo_nested_depth_reached
+20000010 g     O .data	00000001 ref_boolean
+20000000 g     O .data	00000001 ref_uint8
+20000060 g     O .bss	00000004 demo_protected_increment_count
+20000024 g     O .bss	00000004 demo_primask_before_disable
+20010000 g       .bss	00000000 _estack
+20000014 g     O .bss	00000004 can_tx_saved_primask
+20000028 g     O .bss	00000004 demo_primask_after_disable
+00000600 g     F .text	00000024 critical_section_demo_run
+20000011 g       .data	00000000 _edata
+200000f4 g     O .bss	00000004 demo_wrong_primask_after_inner_cpsie
+200000f8 g     O .bss	00000001 demo_wrong_nesting_broken
+2000003c g     O .bss	00000004 demo_primask_after_outer_exit
+200000f0 g     O .bss	00000001 demo_nested_correctly_restored
+200000da g     O .bss	00000002 demo_adc_last_safe_read
+
+

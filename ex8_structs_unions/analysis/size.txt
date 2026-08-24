@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    944	     17	    109	   1070	    42e	build/ex6_structs_unions.elf

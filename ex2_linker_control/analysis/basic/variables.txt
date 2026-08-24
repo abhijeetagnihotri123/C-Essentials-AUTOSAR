@@ -1,0 +1,8 @@
+20000004 g     O .data	00000004 calibration_sensor_offset
+20000020 g     O .bss	00000004 loop_counter
+20000018 g     O .bss	00000004 safety_event_count
+2000000c g     O .data	00000004 safety_region_crc
+0000003c g     F .text	00000050 safety_init
+000000dc g     F .text	00000028 safety_event_handler
+20000010 g     O .data	00000004 temp_buffer
+20000000 g     O .data	00000004 safety_state

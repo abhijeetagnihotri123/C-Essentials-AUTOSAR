@@ -1,0 +1,211 @@
+
+Discarded input sections
+
+ .group         0x00000000        0xc build/startup.o
+ .group         0x00000000        0xc build/startup.o
+ .group         0x00000000        0xc build/src/qualifier_demo.o
+ .group         0x00000000        0xc build/src/qualifier_demo.o
+ .group         0x00000000        0xc build/src/qualifier_demo.o
+ .debug_macro   0x00000000      0xab4 build/src/qualifier_demo.o
+ .group         0x00000000        0xc build/src/module_a.o
+ .group         0x00000000        0xc build/src/module_a.o
+ .group         0x00000000        0xc build/src/module_a.o
+ .debug_macro   0x00000000      0xab4 build/src/module_a.o
+ .debug_macro   0x00000000       0x3a build/src/module_a.o
+ .debug_macro   0x00000000       0x34 build/src/module_a.o
+ .group         0x00000000        0xc build/src/main.o
+ .group         0x00000000        0xc build/src/main.o
+ .group         0x00000000        0xc build/src/main.o
+ .debug_macro   0x00000000      0xab4 build/src/main.o
+ .debug_macro   0x00000000       0x3a build/src/main.o
+ .debug_macro   0x00000000       0x34 build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+SRAM             0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/qualifier_demo.o
+LOAD build/src/module_a.o
+LOAD build/src/main.o
+
+.text           0x00000000      0x2d0
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x10 build/startup.o
+                0x00000000                vector_table
+ *(.text)
+ .text          0x00000010       0x60 build/startup.o
+                0x00000010                HardFault_Handler
+                0x00000010                NMI_Handler
+                0x00000010                Default_Handler
+                0x00000018                Reset_Handler
+ .text          0x00000070      0x164 build/src/qualifier_demo.o
+                0x000000a4                StaticLocal_CountCalls
+                0x000000c4                qualifier_demo_run
+ .text          0x000001d4       0x98 build/src/module_a.o
+                0x00000224                ModuleA_IncrementCounter
+                0x00000244                ModuleA_GetCounter
+                0x00000258                ModuleA_GetInternalState
+ .text          0x0000026c       0x1e build/src/main.o
+                0x0000026c                demo_complete
+                0x0000027a                main
+ *(.text*)
+ *(.rodata)
+ *fill*         0x0000028a        0x2 
+ .rodata        0x0000028c       0x44 build/src/qualifier_demo.o
+                0x0000028c                const_flash_magic
+                0x00000290                const_temp_lookup
+                0x000002b0                const_can_config
+                0x000002c4                const_volatile_id_reg
+                0x000002c8                const_ptr
+                0x000002cc                const_ptr_to_const
+ *(.rodata*)
+
+.glue_7         0x000002d0        0x0
+ .glue_7        0x000002d0        0x0 linker stubs
+
+.glue_7t        0x000002d0        0x0
+ .glue_7t       0x000002d0        0x0 linker stubs
+
+.vfp11_veneer   0x000002d0        0x0
+ .vfp11_veneer  0x000002d0        0x0 linker stubs
+
+.v4_bx          0x000002d0        0x0
+ .v4_bx         0x000002d0        0x0 linker stubs
+
+.iplt           0x000002d0        0x0
+ .iplt          0x000002d0        0x0 build/startup.o
+
+.rel.dyn        0x000002d0        0x0
+ .rel.iplt      0x000002d0        0x0 build/startup.o
+
+.data           0x20000000       0x55 load address 0x000002d0
+                0x20000000                        _sdata = .
+ *(.data)
+ .data          0x20000000        0x0 build/startup.o
+ .data          0x20000000       0x54 build/src/qualifier_demo.o
+                0x20000000                ref_uint8
+                0x20000002                ref_uint16
+                0x20000004                ref_uint32
+                0x20000008                ref_sint8
+                0x2000000a                ref_sint16
+                0x2000000c                ref_sint32
+                0x20000010                ref_boolean
+                0x20000012                tdef_can_id
+                0x20000014                tdef_can_dlc
+                0x20000018                tdef_can_pdu
+                0x20000024                tdef_can_state
+                0x20000028                tdef_can_buf
+                0x20000030                tdef_rx_callback
+                0x20000034                ram_can_config
+                0x20000048                hw_reg_ptr
+                0x20000050                ptr_to_const
+ .data          0x20000054        0x1 build/src/module_a.o
+                0x20000054                module_a_version
+ .data          0x20000055        0x0 build/src/main.o
+ *(.data*)
+                0x20000055                        _edata = .
+
+.igot.plt       0x20000058        0x0 load address 0x00000325
+ .igot.plt      0x20000058        0x0 build/startup.o
+
+.bss            0x20000058       0x58 load address 0x00000325
+                0x20000058                        _sbss = .
+ *(.bss)
+ .bss           0x20000058        0x0 build/startup.o
+ .bss           0x20000058       0x48 build/src/qualifier_demo.o
+                0x20000058                tdef_can_ctrl
+                0x20000074                tdef_read_ptr
+                0x2000007c                volatile_status_reg
+                0x20000080                demo_static_call1
+                0x20000084                demo_static_call2
+                0x20000088                demo_static_call3
+                0x2000008c                demo_extern_counter
+                0x20000090                demo_extern_state
+                0x20000094                demo_version
+                0x20000095                demo_val_via_ptr_to_const
+                0x20000096                demo_val_via_const_ptr
+                0x20000098                demo_volatile_after_writes
+ .bss           0x200000a0       0x10 build/src/module_a.o
+                0x200000a0                module_a_shared_counter
+ .bss           0x200000b0        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x200000b0                        _ebss = .
+                0x20010000                        _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex4_c_qualifiers.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x8b8
+ .debug_info    0x00000000      0x130 build/startup.o
+ .debug_info    0x00000130      0x5b3 build/src/qualifier_demo.o
+ .debug_info    0x000006e3      0x13b build/src/module_a.o
+ .debug_info    0x0000081e       0x9a build/src/main.o
+
+.debug_abbrev   0x00000000      0x3dd
+ .debug_abbrev  0x00000000       0xe1 build/startup.o
+ .debug_abbrev  0x000000e1      0x1b9 build/src/qualifier_demo.o
+ .debug_abbrev  0x0000029a       0xd0 build/src/module_a.o
+ .debug_abbrev  0x0000036a       0x73 build/src/main.o
+
+.debug_aranges  0x00000000       0x80
+ .debug_aranges
+                0x00000000       0x20 build/startup.o
+ .debug_aranges
+                0x00000020       0x20 build/src/qualifier_demo.o
+ .debug_aranges
+                0x00000040       0x20 build/src/module_a.o
+ .debug_aranges
+                0x00000060       0x20 build/src/main.o
+
+.debug_macro    0x00000000      0xf25
+ .debug_macro   0x00000000       0x1a build/startup.o
+ .debug_macro   0x0000001a      0xab4 build/startup.o
+ .debug_macro   0x00000ace      0x34e build/startup.o
+ .debug_macro   0x00000e1c       0x37 build/src/qualifier_demo.o
+ .debug_macro   0x00000e53       0x3a build/src/qualifier_demo.o
+ .debug_macro   0x00000e8d       0x34 build/src/qualifier_demo.o
+ .debug_macro   0x00000ec1       0x37 build/src/module_a.o
+ .debug_macro   0x00000ef8       0x2d build/src/main.o
+
+.debug_line     0x00000000      0x2c3
+ .debug_line    0x00000000       0xa0 build/startup.o
+ .debug_line    0x000000a0      0x102 build/src/qualifier_demo.o
+ .debug_line    0x000001a2       0xad build/src/module_a.o
+ .debug_line    0x0000024f       0x74 build/src/main.o
+
+.debug_str      0x00000000     0x3d10
+ .debug_str     0x00000000     0x3d10 build/startup.o
+                               0x388d (size before relaxing)
+ .debug_str     0x00003d10     0x3387 build/src/qualifier_demo.o
+ .debug_str     0x00003d10     0x3025 build/src/module_a.o
+ .debug_str     0x00003d10     0x2f60 build/src/main.o
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/startup.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/src/qualifier_demo.o
+ .comment       0x00000026       0x27 build/src/module_a.o
+ .comment       0x00000026       0x27 build/src/main.o
+
+.ARM.attributes
+                0x00000000       0x2d
+ .ARM.attributes
+                0x00000000       0x2d build/startup.o
+ .ARM.attributes
+                0x0000002d       0x2d build/src/qualifier_demo.o
+ .ARM.attributes
+                0x0000005a       0x2d build/src/module_a.o
+ .ARM.attributes
+                0x00000087       0x2d build/src/main.o
+
+.debug_frame    0x00000000      0x1d8
+ .debug_frame   0x00000000       0x48 build/startup.o
+ .debug_frame   0x00000048       0x98 build/src/qualifier_demo.o
+ .debug_frame   0x000000e0       0xac build/src/module_a.o
+ .debug_frame   0x0000018c       0x4c build/src/main.o

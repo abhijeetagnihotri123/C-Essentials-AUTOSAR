@@ -1,0 +1,155 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/port_demo.o
+ .group         0x0000000000000000        0xc build/src/port_demo.o
+ .group         0x0000000000000000        0xc build/src/port_demo.o
+ .group         0x0000000000000000        0xc build/src/port_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/port_demo.o
+ .debug_macro   0x0000000000000000      0x34e build/src/port_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000      0x34e build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+SRAM             0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/port_demo.o
+LOAD build/src/main.o
+
+.text           0x0000000000000000      0x164
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010       0x5c build/startup.o
+                0x0000000000000010                HardFault_Handler
+                0x0000000000000010                NMI_Handler
+                0x0000000000000010                Default_Handler
+                0x0000000000000016                Reset_Handler
+ .text          0x000000000000006c       0xc4 build/src/port_demo.o
+                0x000000000000006c                port_init
+                0x00000000000000e8                port_get_status
+                0x000000000000011c                port_get_errors
+ .text          0x0000000000000130       0x1c build/src/main.o
+                0x0000000000000130                main
+ *(.text*)
+ *(.rodata)
+ .rodata        0x000000000000014c       0x18 build/src/port_demo.o
+                0x000000000000014c                pin_modes
+                0x0000000000000158                port_config
+ *(.rodata*)
+
+.glue_7         0x0000000000000164        0x0
+ .glue_7        0x0000000000000164        0x0 linker stubs
+
+.glue_7t        0x0000000000000164        0x0
+ .glue_7t       0x0000000000000164        0x0 linker stubs
+
+.vfp11_veneer   0x0000000000000164        0x0
+ .vfp11_veneer  0x0000000000000164        0x0 linker stubs
+
+.v4_bx          0x0000000000000164        0x0
+ .v4_bx         0x0000000000000164        0x0 linker stubs
+
+.iplt           0x0000000000000164        0x0
+ .iplt          0x0000000000000164        0x0 build/startup.o
+
+.rel.dyn        0x0000000000000164        0x0
+ .rel.iplt      0x0000000000000164        0x0 build/startup.o
+
+.data           0x0000000020000000        0x0 load address 0x0000000000000164
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000        0x0 build/src/port_demo.o
+ .data          0x0000000020000000        0x0 build/src/main.o
+ *(.data*)
+                0x0000000020000000                _edata = .
+
+.igot.plt       0x0000000020000000        0x0 load address 0x0000000000000164
+ .igot.plt      0x0000000020000000        0x0 build/startup.o
+
+.bss            0x0000000020000000        0xc load address 0x0000000000000164
+                0x0000000020000000                _sbss = .
+ *(.bss)
+ .bss           0x0000000020000000        0x0 build/startup.o
+ .bss           0x0000000020000000        0xc build/src/port_demo.o
+                0x0000000020000000                error_count
+ .bss           0x000000002000000c        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x000000002000000c                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex1_memory_segments.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x401
+ .debug_info    0x0000000000000000      0x131 build/startup.o
+ .debug_info    0x0000000000000131      0x1c9 build/src/port_demo.o
+ .debug_info    0x00000000000002fa      0x107 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x27c
+ .debug_abbrev  0x0000000000000000       0xcb build/startup.o
+ .debug_abbrev  0x00000000000000cb      0x105 build/src/port_demo.o
+ .debug_abbrev  0x00000000000001d0       0xac build/src/main.o
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/port_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000      0xf91
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x2c build/src/port_demo.o
+ .debug_macro   0x0000000000000de8       0x22 build/src/port_demo.o
+ .debug_macro   0x0000000000000e0a      0x16d build/src/port_demo.o
+ .debug_macro   0x0000000000000f77       0x1a build/src/main.o
+
+.debug_line     0x0000000000000000      0x22e
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac       0xff build/src/port_demo.o
+ .debug_line    0x00000000000001ab       0x83 build/src/main.o
+
+.debug_str      0x0000000000000000     0x3933
+ .debug_str     0x0000000000000000     0x35a0 build/startup.o
+                                       0x3703 (size before relaxing)
+ .debug_str     0x00000000000035a0      0x383 build/src/port_demo.o
+                                       0x3aab (size before relaxing)
+ .debug_str     0x0000000000003923       0x10 build/src/main.o
+                                       0x3707 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/port_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/port_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/main.o
+
+.debug_frame    0x0000000000000000       0xf0
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048       0x78 build/src/port_demo.o
+ .debug_frame   0x00000000000000c0       0x30 build/src/main.o

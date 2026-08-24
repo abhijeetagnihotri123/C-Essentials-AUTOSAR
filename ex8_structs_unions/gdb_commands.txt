@@ -1,0 +1,136 @@
+# GDB Commands for Exercise 6: Structs, Unions, Bitfields, Alignment
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex6_structs_unions.elf
+
+echo \n============================================\n
+echo ===  Structs, Unions, Bitfields Analysis ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. Basic struct - size and member values
+# ===============================================================
+echo \n--- 1. Basic struct: Can_PduType ---\n
+print sizeof(Can_PduType)
+ptype Can_PduType
+print demo_pdu
+
+# ===============================================================
+# 2. Nested struct
+# ===============================================================
+echo \n--- 2. Nested struct: Can_ConfigType ---\n
+print sizeof(Can_ConfigType)
+ptype Can_ConfigType
+print demo_can_config.NumControllers
+print demo_can_config.Controllers[0].Timing.BaudRateKbps
+print demo_can_config.Controllers[0].Timing.SamplePoint
+print demo_can_config.Controllers[1].Timing.BaudRateKbps
+
+# ===============================================================
+# 3. Alignment and padding
+# ===============================================================
+echo \n--- 3. Struct sizes (padding effect) ---\n
+print demo_sizeof_bad
+print demo_sizeof_good
+print demo_sizeof_packed
+echo (Bad=12 bytes, Good=8 bytes, Packed=8 bytes)\n
+echo (Bad layout wastes 4 bytes through padding)\n
+
+echo \n--- Timestamp offsets (where padding lands) ---\n
+print demo_offsetof_timestamp_bad
+print demo_offsetof_timestamp_good
+echo (Bad:  timestamp at offset 8 - skipped 4 padding bytes)\n
+echo (Good: timestamp at offset 0 - no padding before it)\n
+
+echo \n--- Member addresses confirm padding locations ---\n
+print /x &demo_bad.flag_a
+print /x &demo_bad.sensor_value
+print /x &demo_bad.flag_b
+print /x &demo_bad.timestamp
+echo (notice gaps between member addresses in bad layout)\n
+
+print /x &demo_good.timestamp
+print /x &demo_good.sensor_value
+print /x &demo_good.flag_a
+print /x &demo_good.flag_b
+echo (no gaps in good layout)\n
+
+# ===============================================================
+# 4. Bitfields
+# ===============================================================
+echo \n--- 4. Bitfield: Can_StatusBitsType ---\n
+print sizeof(Can_StatusBitsType)
+ptype Can_StatusBitsType
+print demo_can_status_bits
+echo (ErrorWarning=1, TxPending=1, TxErrorCount=12, rest=0)\n
+
+echo \n--- Bitfield: Port_PinConfigBitsType (packed into 1 byte) ---\n
+print sizeof(Port_PinConfigBitsType)
+ptype Port_PinConfigBitsType
+print demo_pin_cfg_bits
+echo (Direction=1 output, DriveStr=2 for 8mA, InitLevel=1 high)\n
+
+# ===============================================================
+# 5. Union with bitfield
+# ===============================================================
+echo \n--- 5. Union: Can_StatusRegType ---\n
+print sizeof(Can_StatusRegType)
+ptype Can_StatusRegType
+
+echo \n--- Write via bits, read back as raw value ---\n
+print /x demo_raw_after_bit_write
+echo (ErrorWarning bit2=1, TxPending bit3=1, TxErrCnt bits16-23=12)\n
+
+echo \n--- Write raw value, read back individual fields ---\n
+print demo_rx_err_after_raw_write
+echo (RxErrorCount extracted from raw register write)\n
+
+echo \n--- Hardware register simulation ---\n
+print hw_can_status_reg.value
+print hw_can_status_reg.bits.TxErrorCount
+print hw_can_status_reg.bits.RxErrorCount
+
+# ===============================================================
+# 6. Array of structures
+# ===============================================================
+echo \n--- 6. Array of structs: Port_PinConfig[8] ---\n
+print sizeof(Port_PinConfig)
+print sizeof(Port_PinConfig[0])
+print Port_PinConfig[0]
+print Port_PinConfig[4]
+
+echo \n--- Traversal results ---\n
+print demo_output_pin_count
+print demo_input_pin_count
+echo (5 output pins, 3 input pins from Port_PinConfig table)\n
+
+echo \n--- CAN RX message table search ---\n
+print /x demo_found_obd_id
+print demo_can_rx_dlc_sum
+echo (OBD-II ID 0x7DF found in table, total DLC sum across all entries)\n
+
+echo \n--- const array in Flash vs RAM ---\n
+print /x &Port_PinConfig
+print /x &Can_RxMsgTable
+echo (both should be at Flash addresses: 0x0000xxxx)\n
+
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Type 'quit' to exit GDB, or try:     ===\n
+echo ===   print demo_<TAB>                   ===\n
+echo ===   ptype Can_StatusRegType            ===\n
+echo ===   x/12xb &demo_bad (see padding)     ===\n
+echo ===   x/8xb  &demo_good (no gaps)        ===\n
+echo ============================================\n

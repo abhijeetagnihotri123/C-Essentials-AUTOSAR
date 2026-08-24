@@ -1,0 +1,39 @@
+
+# ARM Development Environment Setup - Ubuntu/Debian
+# Run these commands in order
+
+# 1. Update package lists
+sudo apt update
+sudo apt upgrade -y
+
+# 2. Install QEMU (ARM system emulation)
+sudo apt install qemu-system-arm qemu-utils -y
+
+# 3. Install ARM GCC toolchain (bare-metal cross-compiler)
+sudo apt install gcc-arm-none-eabi -y
+
+# Optional: Full ARM Linux GNU toolchain (for ARM Linux userspace/kernel work)
+sudo apt install gcc-arm-linux-gnueabihf -y
+
+# 4. Install GDB (multi-arch debugger)
+sudo apt install gdb-multiarch -y
+
+# Optional: Bare-metal specific GDB (arm-none-eabi-gdb)
+sudo apt install gdb-arm-none-eabi -y
+
+# 5. Install Make utility
+sudo apt install make -y
+
+# Optional but recommended: full build tools
+sudo apt install build-essential -y
+
+# 6. Install Obsidian via Snap
+sudo apt install snapd -y
+sudo snap install obsidian --classic
+
+# 7. Verify installations
+qemu-system-arm --version
+arm-none-eabi-gcc --version
+gdb-multiarch --version
+make --version
+snap list obsidian

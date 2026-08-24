@@ -1,0 +1,163 @@
+# GDB Commands for Exercise 11: GPIO Registers and Endianness
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex11_gpio_endian.elf
+
+echo \n============================================\n
+echo ===  GPIO Registers & Endianness         ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. GPIO register access
+# ===============================================================
+echo \n--- 1a. SYSCTL_RCGC2 (clock gating) ---\n
+print /x demo_porta_snapshot.rcgc2_value
+echo (bit 0 = Port A enabled, bit 1 = Port B enabled)\n
+
+echo \n--- 1b. Port A direction register ---\n
+print /x demo_gpio_dir_before
+print /x demo_gpio_dir_after
+echo (before = 0x00 all inputs, after = 0xFF all outputs)\n
+
+echo \n--- 1c. Port A digital enable register ---\n
+print /x demo_gpio_den_after
+echo (0xFF = all pins digital enabled)\n
+
+echo \n--- 1d. Data register write/read back ---\n
+print /x demo_gpio_data_0xAA
+print /x demo_gpio_data_0x55
+print /x demo_gpio_data_0xF0
+print demo_porta_snapshot.write_read_match
+echo (write_read_match = 1: register write succeeded)\n
+
+echo \n--- 1e. Bit manipulation result ---\n
+print /x demo_gpio_toggle_result
+echo (0xF0 | bit3=0xF8, clear bit7=0x78, toggle bit0=0x79)\n
+
+echo \n--- 1f. Port B snapshot ---\n
+print /x demo_portb_snapshot.data_written
+print /x demo_portb_snapshot.data_readback
+print demo_portb_snapshot.write_read_match
+
+echo \n--- 1g. Live GPIO register inspection (memory-mapped) ---\n
+echo (read the actual hardware registers via their fixed addresses)\n
+print /x *(unsigned int*)0x400FE108
+echo (SYSCTL_RCGC2 live value)\n
+print /x *(unsigned int*)0x40004400
+echo (GPIO_PORTA_DIR live value)\n
+print /x *(unsigned int*)0x4000451C
+echo (GPIO_PORTA_DEN live value)\n
+print /x *(unsigned int*)0x400043FC
+echo (GPIO_PORTA_DATA live value)\n
+
+# ===============================================================
+# 2. Little Endian - native ARM storage
+# ===============================================================
+echo \n--- 2a. 32-bit value 0x12345678 in memory (little-endian) ---\n
+print /x demo_le_probe32.word
+echo \nMemory bytes at increasing addresses (LSB first!):\n
+x/4xb &demo_le_probe32
+echo (expect: 78 56 34 12  <- LSB at lowest address)\n
+
+echo \n--- 2b. Individual byte extraction ---\n
+print /x demo_le_byte0
+print /x demo_le_byte1
+print /x demo_le_byte2
+print /x demo_le_byte3
+echo (byte0=0x78 LSB, byte3=0x12 MSB)\n
+
+echo \n--- 2c. 16-bit probe 0xABCD ---\n
+print /x demo_le_probe16.word
+x/2xb &demo_le_probe16
+echo (expect: CD AB  <- LSB first)\n
+
+echo \n--- 2d. Half-word access through union ---\n
+print /x demo_le_probe32.half[0]
+print /x demo_le_probe32.half[1]
+echo (half[0]=0x5678 lower 16 bits, half[1]=0x1234 upper 16 bits)\n
+
+# ===============================================================
+# 3. Big Endian packing
+# ===============================================================
+echo \n--- 3a. Big-endian packed byte array (same 0x12345678) ---\n
+x/4xb demo_be_packed
+echo (expect: 12 34 56 78  <- MSB first, opposite of little-endian!)\n
+
+echo \n--- 3b. Byte swap results ---\n
+print /x demo_bswap16_input
+print /x demo_bswap16_result
+echo (0x1234 swapped to 0x3412)\n
+print /x demo_bswap32_input
+print /x demo_bswap32_result
+echo (0x12345678 swapped to 0x78563412)\n
+
+echo \n--- 3c. Compare little-endian memory vs big-endian array ---\n
+echo Little-endian (native ARM - &demo_le_probe32):\n
+x/4xb &demo_le_probe32
+echo Big-endian packed (demo_be_packed):\n
+x/4xb demo_be_packed
+echo (Same value 0x12345678 - bytes are in REVERSE order!)\n
+
+# ===============================================================
+# 4. CAN signal byte order
+# ===============================================================
+echo \n--- 4a. Signal value to pack (3000 RPM = 0x0BB8) ---\n
+print /x DEMO_SIGNAL_VALUE
+
+echo \n--- 4b. Intel byte order frame (LSB at lower address) ---\n
+x/8xb demo_can_frame_intel
+echo (bytes[1]=0xB8 LSB, bytes[2]=0x0B MSB)\n
+
+echo \n--- 4c. Motorola byte order frame (MSB at lower address) ---\n
+x/8xb demo_can_frame_motorola
+echo (bytes[1]=0x0B MSB, bytes[2]=0xB8 LSB)\n
+echo (bytes 1 and 2 are SWAPPED between Intel and Motorola!)\n
+
+echo \n--- 4d. Extracted signal values ---\n
+print /x demo_signal_extracted_intel
+print /x demo_signal_extracted_motorola
+print demo_signals_match
+echo (both = 0x0BB8 = 3000 RPM, signals_match = 1)\n
+
+# ===============================================================
+# 5. Native struct vs network-packed struct
+# ===============================================================
+echo \n--- 5a. Native ECU data struct (little-endian in memory) ---\n
+print demo_ecu_native
+echo \nMemory bytes of engineSpeed field (little-endian):\n
+x/2xb &demo_ecu_native.engineSpeed
+echo (0x0BB8 stored as: B8 0B)\n
+x/4xb &demo_ecu_native.odometer
+echo (0x0001E240 stored as: 40 E2 01 00)\n
+
+echo \n--- 5b. Network-packed struct (big-endian / MSB first) ---\n
+print demo_ecu_network
+x/8xb &demo_ecu_network
+echo (engineSpeed: 0B B8 - MSB first in network order)\n
+echo (odometer:    00 01 E2 40 - MSB first)\n
+
+echo \n--- 5c. Pack/unpack round-trip verification ---\n
+print demo_ecu_pack_ok
+echo (1 = successful round-trip: native -> network -> native)\n
+
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === KEY COMMANDS to explore:             ===\n
+echo ===  x/4xb &demo_le_probe32   LE bytes  ===\n
+echo ===  x/4xb demo_be_packed     BE bytes  ===\n
+echo ===  x/8xb demo_can_frame_intel         ===\n
+echo ===  x/8xb demo_can_frame_motorola      ===\n
+echo ===  x/4xw 0x40004000  GPIO Port A regs ===\n
+echo ============================================\n

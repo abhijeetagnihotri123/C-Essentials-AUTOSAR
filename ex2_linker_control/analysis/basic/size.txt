@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    476	     24	     20	    520	    208	build/basic/memory_demo.elf

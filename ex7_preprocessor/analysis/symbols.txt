@@ -1,0 +1,75 @@
+
+build/ex5_preprocessor.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+20000014 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 macro_demo.c
+00000070 l     F .text	00000020 counter_with_side_effect
+00000000 l    df *ABS*	00000000 main.c
+000002ae g     O .text	00000001 demo_max_channels
+20000020 g     O .bss	00000082 can_state
+00000010  w    F .text	00000008 HardFault_Handler
+2000000a g     O .data	00000002 ref_sint16
+20000002 g     O .data	00000002 ref_uint16
+00000010  w    F .text	00000008 NMI_Handler
+20000014 g       .bss	00000000 _sbss
+200000d8 g     O .bss	00000004 demo_side_effect_counter
+200000e8 g     O .bss	00000010 demo_buffer
+200000be g     O .bss	00000002 demo_made_word
+00000290 g     F .text	0000000e demo_complete
+20000016 g     O .bss	00000001 g_det_last_instance
+200000bd g     O .bss	00000001 demo_low_byte
+000002b0 g     O .text	00000002 demo_timeout_ms
+20000000 g       .data	00000000 _sdata
+200000ac g     O .bss	00000004 demo_min_result
+200000c0 g     O .bss	00000004 demo_array_size
+200000f8 g       .bss	00000000 _ebss
+00000018 g     F .text	00000058 Reset_Handler
+200000e0 g     O .bss	00000004 demo_double_eval_max
+00000000 g     O .text	00000010 vector_table
+20000004 g     O .data	00000004 ref_uint32
+200000dc g     O .bss	00000004 demo_double_eval_counter
+00000010 g     F .text	00000008 Default_Handler
+000000bc g     F .text	000001d4 macro_demo_run
+2000000c g     O .data	00000004 ref_sint32
+200000b8 g     O .bss	00000004 demo_abs_result
+200000cc g     O .bss	00000004 demo_bad_square_1plus2
+200000e4 g     O .bss	00000001 demo_det_error_count_before
+20000008 g     O .data	00000001 ref_sint8
+200000bc g     O .bss	00000001 demo_high_byte
+200000e6 g     O .bss	00000002 demo_det_last_module_recorded
+0000029e g     F .text	00000010 main
+200000c8 g     O .bss	00000004 demo_good_square_1plus2
+20000010 g     O .data	00000001 ref_boolean
+20000000 g     O .data	00000001 ref_uint8
+200000c4 g     O .bss	00000004 demo_bit_ops_register
+200000b0 g     O .bss	00000004 demo_max_result
+20000014 g     O .bss	00000002 g_det_last_module
+2000001c g     O .bss	00000004 g_det_error_count
+20010000 g       .bss	00000000 _estack
+200000d4 g     O .bss	00000004 demo_bad_10x_double5
+20000017 g     O .bss	00000001 g_det_last_api
+20000011 g       .data	00000000 _edata
+20000018 g     O .bss	00000001 g_det_last_error
+200000d0 g     O .bss	00000004 demo_good_10x_double5
+000002b2 g     O .text	00000001 demo_version_major
+200000e5 g     O .bss	00000001 demo_det_error_count_after
+200000a8 g     O .bss	00000004 g_pitfall_last
+000002af g     O .text	00000001 demo_max_messages
+200000b4 g     O .bss	00000004 demo_square_result
+00000090 g     F .text	0000002c Can_GetVersionInfo
+200000a4 g     O .bss	00000004 g_pitfall_counter
+
+

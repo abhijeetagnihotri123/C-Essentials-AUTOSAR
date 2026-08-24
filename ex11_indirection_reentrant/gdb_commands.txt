@@ -1,0 +1,134 @@
+# GDB Commands for Exercise 9: Indirection, Observer Pattern, Reentrant
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex9_indirection_reentrant.elf
+
+echo \n============================================\n
+echo === Indirection / Observer / Reentrant   ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. Multi-level indirection: address chain
+# ===============================================================
+echo \n--- 1a. Pointer chain addresses ---\n
+print /x &demo_value_a
+print /x demo_ptr1
+print /x demo_ptr2
+print /x demo_ptr3
+echo (ptr1 == &value_a,  ptr2 == &ptr1,  ptr3 == &ptr2)\n
+
+echo \n--- 1b. Read through each level of indirection ---\n
+print /x demo_deref1
+print /x demo_deref2
+print /x demo_deref3
+echo (all should read demo_value_a at the time of reading)\n
+
+echo \n--- 1c. Write through each indirection level ---\n
+print /x demo_written_via_ptr1
+print /x demo_written_via_ptr2
+print /x demo_written_via_ptr3
+echo (0xAAAA written via *ptr1, 0xBBBB via **ptr2, 0xCCCC via ***ptr3)\n
+echo (each overwrites the previous - final value_a = 0xCCCC)\n
+
+echo \n--- 1d. Pointer-to-pointer to struct (handle pattern) ---\n
+ptype demo_frame_ptr_ptr
+print /x demo_frame_ptr_ptr
+print /x demo_frame_ptr
+print /x demo_id_via_ptrptr
+echo (id_via_ptrptr == frame_a.Id == 0x100 at time of read)\n
+
+echo \n--- 1e. Pointer to function pointer ---\n
+ptype demo_fn_ptr_ptr
+print /x demo_fn_ptr_ptr
+print /x demo_fn_array[0]
+print /x demo_fn_array[1]
+print demo_fn_call_count
+print demo_fn_switched
+echo (fn_ptr_ptr advanced by sizeof(ProcessFnType) bytes)\n
+
+echo \n--- 1f. Two-level routing table indirection ---\n
+ptype demo_route_ptr
+ptype demo_route_ptr_ptr
+print /x &demo_route_table
+print /x demo_route_ptr
+print /x demo_route_ptr_ptr
+print demo_route_match_count
+print /x demo_matched_id
+echo (route_table is in Flash - address starts 0x0000xxxx)\n
+
+# ===============================================================
+# 2. Observer pattern - callback arrays
+# ===============================================================
+echo \n--- 2a. Observer channel structure ---\n
+ptype ObserverChannelType
+print sizeof(ObserverChannelType)
+
+echo \n--- 2b. Voltage channel - 2 observers subscribed ---\n
+print demo_channels[0].channelId
+print demo_channels[0].count
+print demo_channels[0].lastValue
+print /x demo_channels[0].observers[0]
+print /x demo_channels[0].observers[1]
+echo (observers[0]=BatteryMgr, observers[1]=NULL after Logger unsubscribed)\n
+
+echo \n--- 2c. Observer invocation counts ---\n
+print demo_obs_voltage_1_count
+print demo_obs_voltage_2_count
+echo (BatteryMgr received 3 notifications - subscribed for all)\n
+echo (Logger    received 2 notifications - unsubscribed before 3rd)\n
+print demo_obs_last_voltage
+echo (last voltage value delivered to BatteryMgr)\n
+
+echo \n--- 2d. Temperature channel ---\n
+print demo_channels[1].count
+print demo_channels[1].lastValue
+print demo_obs_temp_1_count
+print demo_obs_last_temp
+
+# ===============================================================
+# 3. Reentrant vs Non-reentrant
+# ===============================================================
+echo \n--- 3a. Non-reentrant: collision detection ---\n
+print demo_nonreentrant_collision_detected
+echo (should be 1 - collision occurred when ISR re-entered)\n
+print demo_nonreentrant_result_1
+print demo_nonreentrant_result_2
+echo (result_2 = 0 because the re-entrant call detected busy=1)\n
+print demo_shared_accum
+
+echo \n--- 3b. Reentrant: two independent contexts ---\n
+print demo_reentrant_no_collision
+echo (should be 1 - no corruption)\n
+
+print demo_reentrant_ctx_1
+echo (ctx_1: sum=1200 count=2 min=500 max=700)\n
+
+print demo_reentrant_ctx_2
+echo (ctx_2: sum=1000 count=2 min=200 max=800)\n
+echo (The two contexts are completely independent)\n
+
+# ===============================================================
+# Summary
+# ===============================================================
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Explore further:                     ===\n
+echo ===  print *demo_ptr1         (deref 1)  ===\n
+echo ===  print **demo_ptr2        (deref 2)  ===\n
+echo ===  print ***demo_ptr3       (deref 3)  ===\n
+echo ===  print (*demo_frame_ptr_ptr)->Id     ===\n
+echo ===  info symbol <fn address>            ===\n
+echo ===  print demo_channels[2]              ===\n
+echo ============================================\n

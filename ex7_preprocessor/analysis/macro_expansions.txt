@@ -1,0 +1,49 @@
+---------------------------------------------
+MACRO EXPANSION ANALYSIS
+Source: src/macro_demo.c
+---------------------------------------------
+
+[SAFE MACROS]
+const uint8 demo_max_channels = ((uint8) 8u);
+const uint8 demo_max_messages = ((uint8)32u);
+const uint16 demo_timeout_ms = ((uint16)100u);
+--
+uint32 demo_min_result;
+uint32 demo_max_result;
+uint32 demo_square_result;
+uint32 demo_abs_result;
+uint8 demo_high_byte;
+uint8 demo_low_byte;
+--
+uint32 demo_array_size;
+uint32 demo_bit_ops_register;
+uint32 demo_good_square_1plus2;
+uint32 demo_bad_square_1plus2;
+--
+    demo_min_result = (((10u) < (20u)) ? (10u) : (20u));
+    demo_max_result = (((10u) > (20u)) ? (10u) : (20u));
+    demo_square_result = ((7u) * (7u));
+    demo_abs_result = (((-42) < 0) ? -(-42) : (-42));
+    demo_high_byte = ((uint8)(((uint16)(0xABCDu) >> 8) & 0xFFu));
+    demo_low_byte = ((uint8)((uint16)(0xABCDu) & 0xFFu));
+--
+    demo_array_size = (sizeof(demo_buffer) / sizeof((demo_buffer)[0]));
+    local = 0u;
+--
+    demo_bit_ops_register = local;
+    demo_good_square_1plus2 = ((1 + 2) * (1 + 2));
+    demo_bad_square_1plus2 = 1 + 2*1 + 2;
+--
+    if (demo_max_channels > 0u)
+        do { g_det_last_module = (((uint16)80u)); g_det_last_instance = (0u); g_det_last_api = (0x43u); g_det_last_error = (0x11u); g_det_error_count++; } while (0);
+
+[PITFALL MACROS]
+uint32 demo_bad_square_1plus2;
+uint32 demo_good_10x_double5;
+uint32 demo_bad_10x_double5;
+uint32 demo_side_effect_counter;
+--
+    demo_bad_square_1plus2 = 1 + 2*1 + 2;
+    demo_good_10x_double5 = 10u * ((5u) + (5u));
+    demo_bad_10x_double5 = 10u * (5u)+(5u);
+    side_effect_counter = 0u;

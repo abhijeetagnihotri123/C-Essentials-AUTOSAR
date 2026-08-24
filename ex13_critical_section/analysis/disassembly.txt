@@ -1,0 +1,737 @@
+
+build/ex10_critical_section.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <vector_table>:
+   0:	00 00 01 20 17 00 00 00 11 00 00 00 11 00 00 00     ... ............
+
+00000010 <Default_Handler>:
+  10:	b480      	push	{r7}
+  12:	af00      	add	r7, sp, #0
+  14:	e7fe      	b.n	14 <Default_Handler+0x4>
+
+00000016 <Reset_Handler>:
+  16:	b580      	push	{r7, lr}
+  18:	b082      	sub	sp, #8
+  1a:	af00      	add	r7, sp, #0
+  1c:	4b0f      	ldr	r3, [pc, #60]	; (5c <Reset_Handler+0x46>)
+  1e:	607b      	str	r3, [r7, #4]
+  20:	4b0f      	ldr	r3, [pc, #60]	; (60 <Reset_Handler+0x4a>)
+  22:	603b      	str	r3, [r7, #0]
+  24:	e007      	b.n	36 <Reset_Handler+0x20>
+  26:	687a      	ldr	r2, [r7, #4]
+  28:	1d13      	adds	r3, r2, #4
+  2a:	607b      	str	r3, [r7, #4]
+  2c:	683b      	ldr	r3, [r7, #0]
+  2e:	1d19      	adds	r1, r3, #4
+  30:	6039      	str	r1, [r7, #0]
+  32:	6812      	ldr	r2, [r2, #0]
+  34:	601a      	str	r2, [r3, #0]
+  36:	683b      	ldr	r3, [r7, #0]
+  38:	4a08      	ldr	r2, [pc, #32]	; (5c <Reset_Handler+0x46>)
+  3a:	4293      	cmp	r3, r2
+  3c:	d3f3      	bcc.n	26 <Reset_Handler+0x10>
+  3e:	4b09      	ldr	r3, [pc, #36]	; (64 <Reset_Handler+0x4e>)
+  40:	603b      	str	r3, [r7, #0]
+  42:	e004      	b.n	4e <Reset_Handler+0x38>
+  44:	683b      	ldr	r3, [r7, #0]
+  46:	1d1a      	adds	r2, r3, #4
+  48:	603a      	str	r2, [r7, #0]
+  4a:	2200      	movs	r2, #0
+  4c:	601a      	str	r2, [r3, #0]
+  4e:	683b      	ldr	r3, [r7, #0]
+  50:	4a05      	ldr	r2, [pc, #20]	; (68 <Reset_Handler+0x52>)
+  52:	4293      	cmp	r3, r2
+  54:	d3f6      	bcc.n	44 <Reset_Handler+0x2e>
+  56:	f000 faec 	bl	632 <main>
+  5a:	e7fe      	b.n	5a <Reset_Handler+0x44>
+  5c:	20000011 	.word	0x20000011
+  60:	20000000 	.word	0x20000000
+  64:	20000014 	.word	0x20000014
+  68:	200000f9 	.word	0x200000f9
+
+0000006c <SchM_ReadPrimask>:
+  6c:	b480      	push	{r7}
+  6e:	b083      	sub	sp, #12
+  70:	af00      	add	r7, sp, #0
+  72:	f3ef 8310 	mrs	r3, PRIMASK
+  76:	607b      	str	r3, [r7, #4]
+  78:	687b      	ldr	r3, [r7, #4]
+  7a:	4618      	mov	r0, r3
+  7c:	370c      	adds	r7, #12
+  7e:	46bd      	mov	sp, r7
+  80:	bc80      	pop	{r7}
+  82:	4770      	bx	lr
+
+00000084 <SchM_WritePrimask>:
+  84:	b480      	push	{r7}
+  86:	b083      	sub	sp, #12
+  88:	af00      	add	r7, sp, #0
+  8a:	6078      	str	r0, [r7, #4]
+  8c:	687b      	ldr	r3, [r7, #4]
+  8e:	f383 8810 	msr	PRIMASK, r3
+  92:	bf00      	nop
+  94:	370c      	adds	r7, #12
+  96:	46bd      	mov	sp, r7
+  98:	bc80      	pop	{r7}
+  9a:	4770      	bx	lr
+
+0000009c <SchM_EnterCritical>:
+  9c:	b580      	push	{r7, lr}
+  9e:	b082      	sub	sp, #8
+  a0:	af00      	add	r7, sp, #0
+  a2:	f7ff ffe3 	bl	6c <SchM_ReadPrimask>
+  a6:	6078      	str	r0, [r7, #4]
+  a8:	b672      	cpsid	i
+  aa:	687b      	ldr	r3, [r7, #4]
+  ac:	4618      	mov	r0, r3
+  ae:	3708      	adds	r7, #8
+  b0:	46bd      	mov	sp, r7
+  b2:	bd80      	pop	{r7, pc}
+
+000000b4 <SchM_ExitCritical>:
+  b4:	b580      	push	{r7, lr}
+  b6:	b082      	sub	sp, #8
+  b8:	af00      	add	r7, sp, #0
+  ba:	6078      	str	r0, [r7, #4]
+  bc:	6878      	ldr	r0, [r7, #4]
+  be:	f7ff ffe1 	bl	84 <SchM_WritePrimask>
+  c2:	bf00      	nop
+  c4:	3708      	adds	r7, #8
+  c6:	46bd      	mov	sp, r7
+  c8:	bd80      	pop	{r7, pc}
+
+000000ca <Simulated_ISR_IncrementCounter>:
+  ca:	b480      	push	{r7}
+  cc:	b085      	sub	sp, #20
+  ce:	af00      	add	r7, sp, #0
+  d0:	6078      	str	r0, [r7, #4]
+  d2:	687b      	ldr	r3, [r7, #4]
+  d4:	681b      	ldr	r3, [r3, #0]
+  d6:	60fb      	str	r3, [r7, #12]
+  d8:	68fb      	ldr	r3, [r7, #12]
+  da:	3301      	adds	r3, #1
+  dc:	60fb      	str	r3, [r7, #12]
+  de:	687b      	ldr	r3, [r7, #4]
+  e0:	68fa      	ldr	r2, [r7, #12]
+  e2:	601a      	str	r2, [r3, #0]
+  e4:	bf00      	nop
+  e6:	3714      	adds	r7, #20
+  e8:	46bd      	mov	sp, r7
+  ea:	bc80      	pop	{r7}
+  ec:	4770      	bx	lr
+
+000000ee <Simulated_ISR_WriteAdcResult>:
+  ee:	b480      	push	{r7}
+  f0:	b083      	sub	sp, #12
+  f2:	af00      	add	r7, sp, #0
+  f4:	6078      	str	r0, [r7, #4]
+  f6:	460b      	mov	r3, r1
+  f8:	70fb      	strb	r3, [r7, #3]
+  fa:	4613      	mov	r3, r2
+  fc:	803b      	strh	r3, [r7, #0]
+  fe:	78fb      	ldrb	r3, [r7, #3]
+ 100:	f003 0203 	and.w	r2, r3, #3
+ 104:	687b      	ldr	r3, [r7, #4]
+ 106:	8839      	ldrh	r1, [r7, #0]
+ 108:	f823 1012 	strh.w	r1, [r3, r2, lsl #1]
+ 10c:	687b      	ldr	r3, [r7, #4]
+ 10e:	2201      	movs	r2, #1
+ 110:	721a      	strb	r2, [r3, #8]
+ 112:	bf00      	nop
+ 114:	370c      	adds	r7, #12
+ 116:	46bd      	mov	sp, r7
+ 118:	bc80      	pop	{r7}
+ 11a:	4770      	bx	lr
+
+0000011c <Demo_PrimaskInspection>:
+ 11c:	b580      	push	{r7, lr}
+ 11e:	b082      	sub	sp, #8
+ 120:	af00      	add	r7, sp, #0
+ 122:	f7ff ffa3 	bl	6c <SchM_ReadPrimask>
+ 126:	4603      	mov	r3, r0
+ 128:	4a0a      	ldr	r2, [pc, #40]	; (154 <Demo_PrimaskInspection+0x38>)
+ 12a:	6013      	str	r3, [r2, #0]
+ 12c:	f7ff ffb6 	bl	9c <SchM_EnterCritical>
+ 130:	6078      	str	r0, [r7, #4]
+ 132:	f7ff ff9b 	bl	6c <SchM_ReadPrimask>
+ 136:	4603      	mov	r3, r0
+ 138:	4a07      	ldr	r2, [pc, #28]	; (158 <Demo_PrimaskInspection+0x3c>)
+ 13a:	6013      	str	r3, [r2, #0]
+ 13c:	6878      	ldr	r0, [r7, #4]
+ 13e:	f7ff ffb9 	bl	b4 <SchM_ExitCritical>
+ 142:	f7ff ff93 	bl	6c <SchM_ReadPrimask>
+ 146:	4603      	mov	r3, r0
+ 148:	4a04      	ldr	r2, [pc, #16]	; (15c <Demo_PrimaskInspection+0x40>)
+ 14a:	6013      	str	r3, [r2, #0]
+ 14c:	bf00      	nop
+ 14e:	3708      	adds	r7, #8
+ 150:	46bd      	mov	sp, r7
+ 152:	bd80      	pop	{r7, pc}
+ 154:	20000024 	.word	0x20000024
+ 158:	20000028 	.word	0x20000028
+ 15c:	2000002c 	.word	0x2000002c
+
+00000160 <Demo_RaceCondition>:
+ 160:	b580      	push	{r7, lr}
+ 162:	b082      	sub	sp, #8
+ 164:	af00      	add	r7, sp, #0
+ 166:	4b17      	ldr	r3, [pc, #92]	; (1c4 <Demo_RaceCondition+0x64>)
+ 168:	2200      	movs	r2, #0
+ 16a:	601a      	str	r2, [r3, #0]
+ 16c:	4b15      	ldr	r3, [pc, #84]	; (1c4 <Demo_RaceCondition+0x64>)
+ 16e:	2214      	movs	r2, #20
+ 170:	605a      	str	r2, [r3, #4]
+ 172:	2300      	movs	r3, #0
+ 174:	607b      	str	r3, [r7, #4]
+ 176:	e00e      	b.n	196 <Demo_RaceCondition+0x36>
+ 178:	4b12      	ldr	r3, [pc, #72]	; (1c4 <Demo_RaceCondition+0x64>)
+ 17a:	681b      	ldr	r3, [r3, #0]
+ 17c:	603b      	str	r3, [r7, #0]
+ 17e:	4811      	ldr	r0, [pc, #68]	; (1c4 <Demo_RaceCondition+0x64>)
+ 180:	f7ff ffa3 	bl	ca <Simulated_ISR_IncrementCounter>
+ 184:	683b      	ldr	r3, [r7, #0]
+ 186:	3301      	adds	r3, #1
+ 188:	603b      	str	r3, [r7, #0]
+ 18a:	4a0e      	ldr	r2, [pc, #56]	; (1c4 <Demo_RaceCondition+0x64>)
+ 18c:	683b      	ldr	r3, [r7, #0]
+ 18e:	6013      	str	r3, [r2, #0]
+ 190:	687b      	ldr	r3, [r7, #4]
+ 192:	3301      	adds	r3, #1
+ 194:	607b      	str	r3, [r7, #4]
+ 196:	687b      	ldr	r3, [r7, #4]
+ 198:	2b09      	cmp	r3, #9
+ 19a:	d9ed      	bls.n	178 <Demo_RaceCondition+0x18>
+ 19c:	4b0a      	ldr	r3, [pc, #40]	; (1c8 <Demo_RaceCondition+0x68>)
+ 19e:	2214      	movs	r2, #20
+ 1a0:	601a      	str	r2, [r3, #0]
+ 1a2:	4b08      	ldr	r3, [pc, #32]	; (1c4 <Demo_RaceCondition+0x64>)
+ 1a4:	681a      	ldr	r2, [r3, #0]
+ 1a6:	4b07      	ldr	r3, [pc, #28]	; (1c4 <Demo_RaceCondition+0x64>)
+ 1a8:	685b      	ldr	r3, [r3, #4]
+ 1aa:	429a      	cmp	r2, r3
+ 1ac:	d005      	beq.n	1ba <Demo_RaceCondition+0x5a>
+ 1ae:	4b05      	ldr	r3, [pc, #20]	; (1c4 <Demo_RaceCondition+0x64>)
+ 1b0:	2201      	movs	r2, #1
+ 1b2:	721a      	strb	r2, [r3, #8]
+ 1b4:	4b05      	ldr	r3, [pc, #20]	; (1cc <Demo_RaceCondition+0x6c>)
+ 1b6:	2201      	movs	r2, #1
+ 1b8:	701a      	strb	r2, [r3, #0]
+ 1ba:	bf00      	nop
+ 1bc:	3708      	adds	r7, #8
+ 1be:	46bd      	mov	sp, r7
+ 1c0:	bd80      	pop	{r7, pc}
+ 1c2:	bf00      	nop
+ 1c4:	20000040 	.word	0x20000040
+ 1c8:	2000004c 	.word	0x2000004c
+ 1cc:	20000050 	.word	0x20000050
+
+000001d0 <Demo_ProtectedAccess>:
+ 1d0:	b580      	push	{r7, lr}
+ 1d2:	b082      	sub	sp, #8
+ 1d4:	af00      	add	r7, sp, #0
+ 1d6:	4b1c      	ldr	r3, [pc, #112]	; (248 <Demo_ProtectedAccess+0x78>)
+ 1d8:	2200      	movs	r2, #0
+ 1da:	601a      	str	r2, [r3, #0]
+ 1dc:	4b1a      	ldr	r3, [pc, #104]	; (248 <Demo_ProtectedAccess+0x78>)
+ 1de:	2214      	movs	r2, #20
+ 1e0:	605a      	str	r2, [r3, #4]
+ 1e2:	2300      	movs	r3, #0
+ 1e4:	607b      	str	r3, [r7, #4]
+ 1e6:	e018      	b.n	21a <Demo_ProtectedAccess+0x4a>
+ 1e8:	f7ff ff58 	bl	9c <SchM_EnterCritical>
+ 1ec:	4603      	mov	r3, r0
+ 1ee:	4a17      	ldr	r2, [pc, #92]	; (24c <Demo_ProtectedAccess+0x7c>)
+ 1f0:	6013      	str	r3, [r2, #0]
+ 1f2:	4b15      	ldr	r3, [pc, #84]	; (248 <Demo_ProtectedAccess+0x78>)
+ 1f4:	681b      	ldr	r3, [r3, #0]
+ 1f6:	603b      	str	r3, [r7, #0]
+ 1f8:	683b      	ldr	r3, [r7, #0]
+ 1fa:	3301      	adds	r3, #1
+ 1fc:	603b      	str	r3, [r7, #0]
+ 1fe:	4a12      	ldr	r2, [pc, #72]	; (248 <Demo_ProtectedAccess+0x78>)
+ 200:	683b      	ldr	r3, [r7, #0]
+ 202:	6013      	str	r3, [r2, #0]
+ 204:	4b11      	ldr	r3, [pc, #68]	; (24c <Demo_ProtectedAccess+0x7c>)
+ 206:	681b      	ldr	r3, [r3, #0]
+ 208:	4618      	mov	r0, r3
+ 20a:	f7ff ff53 	bl	b4 <SchM_ExitCritical>
+ 20e:	480e      	ldr	r0, [pc, #56]	; (248 <Demo_ProtectedAccess+0x78>)
+ 210:	f7ff ff5b 	bl	ca <Simulated_ISR_IncrementCounter>
+ 214:	687b      	ldr	r3, [r7, #4]
+ 216:	3301      	adds	r3, #1
+ 218:	607b      	str	r3, [r7, #4]
+ 21a:	687b      	ldr	r3, [r7, #4]
+ 21c:	2b09      	cmp	r3, #9
+ 21e:	d9e3      	bls.n	1e8 <Demo_ProtectedAccess+0x18>
+ 220:	4b0b      	ldr	r3, [pc, #44]	; (250 <Demo_ProtectedAccess+0x80>)
+ 222:	2214      	movs	r2, #20
+ 224:	601a      	str	r2, [r3, #0]
+ 226:	4b08      	ldr	r3, [pc, #32]	; (248 <Demo_ProtectedAccess+0x78>)
+ 228:	681a      	ldr	r2, [r3, #0]
+ 22a:	4b07      	ldr	r3, [pc, #28]	; (248 <Demo_ProtectedAccess+0x78>)
+ 22c:	685b      	ldr	r3, [r3, #4]
+ 22e:	429a      	cmp	r2, r3
+ 230:	d105      	bne.n	23e <Demo_ProtectedAccess+0x6e>
+ 232:	4b05      	ldr	r3, [pc, #20]	; (248 <Demo_ProtectedAccess+0x78>)
+ 234:	2200      	movs	r2, #0
+ 236:	721a      	strb	r2, [r3, #8]
+ 238:	4b06      	ldr	r3, [pc, #24]	; (254 <Demo_ProtectedAccess+0x84>)
+ 23a:	2201      	movs	r2, #1
+ 23c:	701a      	strb	r2, [r3, #0]
+ 23e:	bf00      	nop
+ 240:	3708      	adds	r7, #8
+ 242:	46bd      	mov	sp, r7
+ 244:	bd80      	pop	{r7, pc}
+ 246:	bf00      	nop
+ 248:	20000054 	.word	0x20000054
+ 24c:	20000020 	.word	0x20000020
+ 250:	20000060 	.word	0x20000060
+ 254:	20000064 	.word	0x20000064
+
+00000258 <Can_TxBuf_Enqueue>:
+ 258:	b590      	push	{r4, r7, lr}
+ 25a:	b087      	sub	sp, #28
+ 25c:	af00      	add	r7, sp, #0
+ 25e:	60f8      	str	r0, [r7, #12]
+ 260:	607b      	str	r3, [r7, #4]
+ 262:	460b      	mov	r3, r1
+ 264:	817b      	strh	r3, [r7, #10]
+ 266:	4613      	mov	r3, r2
+ 268:	727b      	strb	r3, [r7, #9]
+ 26a:	f7ff ff17 	bl	9c <SchM_EnterCritical>
+ 26e:	4603      	mov	r3, r0
+ 270:	4a32      	ldr	r2, [pc, #200]	; (33c <Can_TxBuf_Enqueue+0xe4>)
+ 272:	6013      	str	r3, [r2, #0]
+ 274:	68fb      	ldr	r3, [r7, #12]
+ 276:	f893 3062 	ldrb.w	r3, [r3, #98]	; 0x62
+ 27a:	2b07      	cmp	r3, #7
+ 27c:	d906      	bls.n	28c <Can_TxBuf_Enqueue+0x34>
+ 27e:	68fb      	ldr	r3, [r7, #12]
+ 280:	2201      	movs	r2, #1
+ 282:	f883 2063 	strb.w	r2, [r3, #99]	; 0x63
+ 286:	2301      	movs	r3, #1
+ 288:	75bb      	strb	r3, [r7, #22]
+ 28a:	e04d      	b.n	328 <Can_TxBuf_Enqueue+0xd0>
+ 28c:	68fb      	ldr	r3, [r7, #12]
+ 28e:	f893 3060 	ldrb.w	r3, [r3, #96]	; 0x60
+ 292:	4619      	mov	r1, r3
+ 294:	68fa      	ldr	r2, [r7, #12]
+ 296:	460b      	mov	r3, r1
+ 298:	005b      	lsls	r3, r3, #1
+ 29a:	440b      	add	r3, r1
+ 29c:	009b      	lsls	r3, r3, #2
+ 29e:	4413      	add	r3, r2
+ 2a0:	897a      	ldrh	r2, [r7, #10]
+ 2a2:	801a      	strh	r2, [r3, #0]
+ 2a4:	68fb      	ldr	r3, [r7, #12]
+ 2a6:	f893 3060 	ldrb.w	r3, [r3, #96]	; 0x60
+ 2aa:	4619      	mov	r1, r3
+ 2ac:	68fa      	ldr	r2, [r7, #12]
+ 2ae:	460b      	mov	r3, r1
+ 2b0:	005b      	lsls	r3, r3, #1
+ 2b2:	440b      	add	r3, r1
+ 2b4:	009b      	lsls	r3, r3, #2
+ 2b6:	4413      	add	r3, r2
+ 2b8:	3302      	adds	r3, #2
+ 2ba:	7a7a      	ldrb	r2, [r7, #9]
+ 2bc:	701a      	strb	r2, [r3, #0]
+ 2be:	2300      	movs	r3, #0
+ 2c0:	75fb      	strb	r3, [r7, #23]
+ 2c2:	e015      	b.n	2f0 <Can_TxBuf_Enqueue+0x98>
+ 2c4:	7dfb      	ldrb	r3, [r7, #23]
+ 2c6:	687a      	ldr	r2, [r7, #4]
+ 2c8:	4413      	add	r3, r2
+ 2ca:	68fa      	ldr	r2, [r7, #12]
+ 2cc:	f892 2060 	ldrb.w	r2, [r2, #96]	; 0x60
+ 2d0:	4610      	mov	r0, r2
+ 2d2:	7dfa      	ldrb	r2, [r7, #23]
+ 2d4:	781c      	ldrb	r4, [r3, #0]
+ 2d6:	68f9      	ldr	r1, [r7, #12]
+ 2d8:	4603      	mov	r3, r0
+ 2da:	005b      	lsls	r3, r3, #1
+ 2dc:	4403      	add	r3, r0
+ 2de:	009b      	lsls	r3, r3, #2
+ 2e0:	440b      	add	r3, r1
+ 2e2:	4413      	add	r3, r2
+ 2e4:	3303      	adds	r3, #3
+ 2e6:	4622      	mov	r2, r4
+ 2e8:	701a      	strb	r2, [r3, #0]
+ 2ea:	7dfb      	ldrb	r3, [r7, #23]
+ 2ec:	3301      	adds	r3, #1
+ 2ee:	75fb      	strb	r3, [r7, #23]
+ 2f0:	7dfb      	ldrb	r3, [r7, #23]
+ 2f2:	2b07      	cmp	r3, #7
+ 2f4:	d803      	bhi.n	2fe <Can_TxBuf_Enqueue+0xa6>
+ 2f6:	7dfa      	ldrb	r2, [r7, #23]
+ 2f8:	7a7b      	ldrb	r3, [r7, #9]
+ 2fa:	429a      	cmp	r2, r3
+ 2fc:	d3e2      	bcc.n	2c4 <Can_TxBuf_Enqueue+0x6c>
+ 2fe:	68fb      	ldr	r3, [r7, #12]
+ 300:	f893 3060 	ldrb.w	r3, [r3, #96]	; 0x60
+ 304:	3301      	adds	r3, #1
+ 306:	b2db      	uxtb	r3, r3
+ 308:	f003 0307 	and.w	r3, r3, #7
+ 30c:	b2da      	uxtb	r2, r3
+ 30e:	68fb      	ldr	r3, [r7, #12]
+ 310:	f883 2060 	strb.w	r2, [r3, #96]	; 0x60
+ 314:	68fb      	ldr	r3, [r7, #12]
+ 316:	f893 3062 	ldrb.w	r3, [r3, #98]	; 0x62
+ 31a:	3301      	adds	r3, #1
+ 31c:	b2da      	uxtb	r2, r3
+ 31e:	68fb      	ldr	r3, [r7, #12]
+ 320:	f883 2062 	strb.w	r2, [r3, #98]	; 0x62
+ 324:	2300      	movs	r3, #0
+ 326:	75bb      	strb	r3, [r7, #22]
+ 328:	4b04      	ldr	r3, [pc, #16]	; (33c <Can_TxBuf_Enqueue+0xe4>)
+ 32a:	681b      	ldr	r3, [r3, #0]
+ 32c:	4618      	mov	r0, r3
+ 32e:	f7ff fec1 	bl	b4 <SchM_ExitCritical>
+ 332:	7dbb      	ldrb	r3, [r7, #22]
+ 334:	4618      	mov	r0, r3
+ 336:	371c      	adds	r7, #28
+ 338:	46bd      	mov	sp, r7
+ 33a:	bd90      	pop	{r4, r7, pc}
+ 33c:	20000014 	.word	0x20000014
+
+00000340 <Can_TxBuf_Dequeue>:
+ 340:	b580      	push	{r7, lr}
+ 342:	b084      	sub	sp, #16
+ 344:	af00      	add	r7, sp, #0
+ 346:	6078      	str	r0, [r7, #4]
+ 348:	6039      	str	r1, [r7, #0]
+ 34a:	f7ff fea7 	bl	9c <SchM_EnterCritical>
+ 34e:	4603      	mov	r3, r0
+ 350:	4a1d      	ldr	r2, [pc, #116]	; (3c8 <Can_TxBuf_Dequeue+0x88>)
+ 352:	6013      	str	r3, [r2, #0]
+ 354:	687b      	ldr	r3, [r7, #4]
+ 356:	f893 3062 	ldrb.w	r3, [r3, #98]	; 0x62
+ 35a:	2b00      	cmp	r3, #0
+ 35c:	d102      	bne.n	364 <Can_TxBuf_Dequeue+0x24>
+ 35e:	2301      	movs	r3, #1
+ 360:	73fb      	strb	r3, [r7, #15]
+ 362:	e026      	b.n	3b2 <Can_TxBuf_Dequeue+0x72>
+ 364:	687b      	ldr	r3, [r7, #4]
+ 366:	f893 3061 	ldrb.w	r3, [r3, #97]	; 0x61
+ 36a:	4619      	mov	r1, r3
+ 36c:	6838      	ldr	r0, [r7, #0]
+ 36e:	687a      	ldr	r2, [r7, #4]
+ 370:	460b      	mov	r3, r1
+ 372:	005b      	lsls	r3, r3, #1
+ 374:	440b      	add	r3, r1
+ 376:	009b      	lsls	r3, r3, #2
+ 378:	441a      	add	r2, r3
+ 37a:	4603      	mov	r3, r0
+ 37c:	6810      	ldr	r0, [r2, #0]
+ 37e:	6851      	ldr	r1, [r2, #4]
+ 380:	6892      	ldr	r2, [r2, #8]
+ 382:	6018      	str	r0, [r3, #0]
+ 384:	6059      	str	r1, [r3, #4]
+ 386:	609a      	str	r2, [r3, #8]
+ 388:	687b      	ldr	r3, [r7, #4]
+ 38a:	f893 3061 	ldrb.w	r3, [r3, #97]	; 0x61
+ 38e:	3301      	adds	r3, #1
+ 390:	b2db      	uxtb	r3, r3
+ 392:	f003 0307 	and.w	r3, r3, #7
+ 396:	b2da      	uxtb	r2, r3
+ 398:	687b      	ldr	r3, [r7, #4]
+ 39a:	f883 2061 	strb.w	r2, [r3, #97]	; 0x61
+ 39e:	687b      	ldr	r3, [r7, #4]
+ 3a0:	f893 3062 	ldrb.w	r3, [r3, #98]	; 0x62
+ 3a4:	3b01      	subs	r3, #1
+ 3a6:	b2da      	uxtb	r2, r3
+ 3a8:	687b      	ldr	r3, [r7, #4]
+ 3aa:	f883 2062 	strb.w	r2, [r3, #98]	; 0x62
+ 3ae:	2300      	movs	r3, #0
+ 3b0:	73fb      	strb	r3, [r7, #15]
+ 3b2:	4b05      	ldr	r3, [pc, #20]	; (3c8 <Can_TxBuf_Dequeue+0x88>)
+ 3b4:	681b      	ldr	r3, [r3, #0]
+ 3b6:	4618      	mov	r0, r3
+ 3b8:	f7ff fe7c 	bl	b4 <SchM_ExitCritical>
+ 3bc:	7bfb      	ldrb	r3, [r7, #15]
+ 3be:	4618      	mov	r0, r3
+ 3c0:	3710      	adds	r7, #16
+ 3c2:	46bd      	mov	sp, r7
+ 3c4:	bd80      	pop	{r7, pc}
+ 3c6:	bf00      	nop
+ 3c8:	20000014 	.word	0x20000014
+
+000003cc <Demo_CanTxBuffer>:
+ 3cc:	b580      	push	{r7, lr}
+ 3ce:	b086      	sub	sp, #24
+ 3d0:	af00      	add	r7, sp, #0
+ 3d2:	4a26      	ldr	r2, [pc, #152]	; (46c <Demo_CanTxBuffer+0xa0>)
+ 3d4:	f107 030c 	add.w	r3, r7, #12
+ 3d8:	e892 0003 	ldmia.w	r2, {r0, r1}
+ 3dc:	e883 0003 	stmia.w	r3, {r0, r1}
+ 3e0:	2300      	movs	r3, #0
+ 3e2:	75fb      	strb	r3, [r7, #23]
+ 3e4:	e01a      	b.n	41c <Demo_CanTxBuffer+0x50>
+ 3e6:	7dfb      	ldrb	r3, [r7, #23]
+ 3e8:	3301      	adds	r3, #1
+ 3ea:	b2db      	uxtb	r3, r3
+ 3ec:	733b      	strb	r3, [r7, #12]
+ 3ee:	7dfb      	ldrb	r3, [r7, #23]
+ 3f0:	b29b      	uxth	r3, r3
+ 3f2:	f503 7380 	add.w	r3, r3, #256	; 0x100
+ 3f6:	b299      	uxth	r1, r3
+ 3f8:	f107 030c 	add.w	r3, r7, #12
+ 3fc:	2208      	movs	r2, #8
+ 3fe:	481c      	ldr	r0, [pc, #112]	; (470 <Demo_CanTxBuffer+0xa4>)
+ 400:	f7ff ff2a 	bl	258 <Can_TxBuf_Enqueue>
+ 404:	4603      	mov	r3, r0
+ 406:	2b00      	cmp	r3, #0
+ 408:	d105      	bne.n	416 <Demo_CanTxBuffer+0x4a>
+ 40a:	4b1a      	ldr	r3, [pc, #104]	; (474 <Demo_CanTxBuffer+0xa8>)
+ 40c:	781b      	ldrb	r3, [r3, #0]
+ 40e:	3301      	adds	r3, #1
+ 410:	b2da      	uxtb	r2, r3
+ 412:	4b18      	ldr	r3, [pc, #96]	; (474 <Demo_CanTxBuffer+0xa8>)
+ 414:	701a      	strb	r2, [r3, #0]
+ 416:	7dfb      	ldrb	r3, [r7, #23]
+ 418:	3301      	adds	r3, #1
+ 41a:	75fb      	strb	r3, [r7, #23]
+ 41c:	7dfb      	ldrb	r3, [r7, #23]
+ 41e:	2b04      	cmp	r3, #4
+ 420:	d9e1      	bls.n	3e6 <Demo_CanTxBuffer+0x1a>
+ 422:	2300      	movs	r3, #0
+ 424:	75fb      	strb	r3, [r7, #23]
+ 426:	e010      	b.n	44a <Demo_CanTxBuffer+0x7e>
+ 428:	463b      	mov	r3, r7
+ 42a:	4619      	mov	r1, r3
+ 42c:	4810      	ldr	r0, [pc, #64]	; (470 <Demo_CanTxBuffer+0xa4>)
+ 42e:	f7ff ff87 	bl	340 <Can_TxBuf_Dequeue>
+ 432:	4603      	mov	r3, r0
+ 434:	2b00      	cmp	r3, #0
+ 436:	d105      	bne.n	444 <Demo_CanTxBuffer+0x78>
+ 438:	4b0f      	ldr	r3, [pc, #60]	; (478 <Demo_CanTxBuffer+0xac>)
+ 43a:	781b      	ldrb	r3, [r3, #0]
+ 43c:	3301      	adds	r3, #1
+ 43e:	b2da      	uxtb	r2, r3
+ 440:	4b0d      	ldr	r3, [pc, #52]	; (478 <Demo_CanTxBuffer+0xac>)
+ 442:	701a      	strb	r2, [r3, #0]
+ 444:	7dfb      	ldrb	r3, [r7, #23]
+ 446:	3301      	adds	r3, #1
+ 448:	75fb      	strb	r3, [r7, #23]
+ 44a:	7dfb      	ldrb	r3, [r7, #23]
+ 44c:	2b02      	cmp	r3, #2
+ 44e:	d9eb      	bls.n	428 <Demo_CanTxBuffer+0x5c>
+ 450:	4b07      	ldr	r3, [pc, #28]	; (470 <Demo_CanTxBuffer+0xa4>)
+ 452:	f893 3063 	ldrb.w	r3, [r3, #99]	; 0x63
+ 456:	2b00      	cmp	r3, #0
+ 458:	d101      	bne.n	45e <Demo_CanTxBuffer+0x92>
+ 45a:	2201      	movs	r2, #1
+ 45c:	e000      	b.n	460 <Demo_CanTxBuffer+0x94>
+ 45e:	2200      	movs	r2, #0
+ 460:	4b06      	ldr	r3, [pc, #24]	; (47c <Demo_CanTxBuffer+0xb0>)
+ 462:	701a      	strb	r2, [r3, #0]
+ 464:	bf00      	nop
+ 466:	3718      	adds	r7, #24
+ 468:	46bd      	mov	sp, r7
+ 46a:	bd80      	pop	{r7, pc}
+ 46c:	00000640 	.word	0x00000640
+ 470:	20000068 	.word	0x20000068
+ 474:	200000cc 	.word	0x200000cc
+ 478:	200000cd 	.word	0x200000cd
+ 47c:	200000ce 	.word	0x200000ce
+
+00000480 <Demo_AdcResult>:
+ 480:	b580      	push	{r7, lr}
+ 482:	b082      	sub	sp, #8
+ 484:	af00      	add	r7, sp, #0
+ 486:	f7ff fe09 	bl	9c <SchM_EnterCritical>
+ 48a:	4603      	mov	r3, r0
+ 48c:	4a18      	ldr	r2, [pc, #96]	; (4f0 <Demo_AdcResult+0x70>)
+ 48e:	6013      	str	r3, [r2, #0]
+ 490:	f640 22bc 	movw	r2, #2748	; 0xabc
+ 494:	2100      	movs	r1, #0
+ 496:	4817      	ldr	r0, [pc, #92]	; (4f4 <Demo_AdcResult+0x74>)
+ 498:	f7ff fe29 	bl	ee <Simulated_ISR_WriteAdcResult>
+ 49c:	4b14      	ldr	r3, [pc, #80]	; (4f0 <Demo_AdcResult+0x70>)
+ 49e:	681b      	ldr	r3, [r3, #0]
+ 4a0:	4618      	mov	r0, r3
+ 4a2:	f7ff fe07 	bl	b4 <SchM_ExitCritical>
+ 4a6:	f7ff fdf9 	bl	9c <SchM_EnterCritical>
+ 4aa:	4603      	mov	r3, r0
+ 4ac:	4a10      	ldr	r2, [pc, #64]	; (4f0 <Demo_AdcResult+0x70>)
+ 4ae:	6013      	str	r3, [r2, #0]
+ 4b0:	4b10      	ldr	r3, [pc, #64]	; (4f4 <Demo_AdcResult+0x74>)
+ 4b2:	7a1b      	ldrb	r3, [r3, #8]
+ 4b4:	2b00      	cmp	r3, #0
+ 4b6:	d011      	beq.n	4dc <Demo_AdcResult+0x5c>
+ 4b8:	4b0e      	ldr	r3, [pc, #56]	; (4f4 <Demo_AdcResult+0x74>)
+ 4ba:	881b      	ldrh	r3, [r3, #0]
+ 4bc:	80fb      	strh	r3, [r7, #6]
+ 4be:	4b0d      	ldr	r3, [pc, #52]	; (4f4 <Demo_AdcResult+0x74>)
+ 4c0:	2200      	movs	r2, #0
+ 4c2:	721a      	strb	r2, [r3, #8]
+ 4c4:	4b0a      	ldr	r3, [pc, #40]	; (4f0 <Demo_AdcResult+0x70>)
+ 4c6:	681b      	ldr	r3, [r3, #0]
+ 4c8:	4618      	mov	r0, r3
+ 4ca:	f7ff fdf3 	bl	b4 <SchM_ExitCritical>
+ 4ce:	4a0a      	ldr	r2, [pc, #40]	; (4f8 <Demo_AdcResult+0x78>)
+ 4d0:	88fb      	ldrh	r3, [r7, #6]
+ 4d2:	8013      	strh	r3, [r2, #0]
+ 4d4:	4b09      	ldr	r3, [pc, #36]	; (4fc <Demo_AdcResult+0x7c>)
+ 4d6:	2201      	movs	r2, #1
+ 4d8:	701a      	strb	r2, [r3, #0]
+ 4da:	e004      	b.n	4e6 <Demo_AdcResult+0x66>
+ 4dc:	4b04      	ldr	r3, [pc, #16]	; (4f0 <Demo_AdcResult+0x70>)
+ 4de:	681b      	ldr	r3, [r3, #0]
+ 4e0:	4618      	mov	r0, r3
+ 4e2:	f7ff fde7 	bl	b4 <SchM_ExitCritical>
+ 4e6:	bf00      	nop
+ 4e8:	3708      	adds	r7, #8
+ 4ea:	46bd      	mov	sp, r7
+ 4ec:	bd80      	pop	{r7, pc}
+ 4ee:	bf00      	nop
+ 4f0:	2000001c 	.word	0x2000001c
+ 4f4:	200000d0 	.word	0x200000d0
+ 4f8:	200000da 	.word	0x200000da
+ 4fc:	200000dc 	.word	0x200000dc
+
+00000500 <Inner_CriticalOperation>:
+ 500:	b580      	push	{r7, lr}
+ 502:	b082      	sub	sp, #8
+ 504:	af00      	add	r7, sp, #0
+ 506:	f7ff fdc9 	bl	9c <SchM_EnterCritical>
+ 50a:	6078      	str	r0, [r7, #4]
+ 50c:	4a0b      	ldr	r2, [pc, #44]	; (53c <Inner_CriticalOperation+0x3c>)
+ 50e:	687b      	ldr	r3, [r7, #4]
+ 510:	6093      	str	r3, [r2, #8]
+ 512:	f7ff fdab 	bl	6c <SchM_ReadPrimask>
+ 516:	4603      	mov	r3, r0
+ 518:	4a08      	ldr	r2, [pc, #32]	; (53c <Inner_CriticalOperation+0x3c>)
+ 51a:	60d3      	str	r3, [r2, #12]
+ 51c:	4b08      	ldr	r3, [pc, #32]	; (540 <Inner_CriticalOperation+0x40>)
+ 51e:	2202      	movs	r2, #2
+ 520:	701a      	strb	r2, [r3, #0]
+ 522:	6878      	ldr	r0, [r7, #4]
+ 524:	f7ff fdc6 	bl	b4 <SchM_ExitCritical>
+ 528:	f7ff fda0 	bl	6c <SchM_ReadPrimask>
+ 52c:	4603      	mov	r3, r0
+ 52e:	4a05      	ldr	r2, [pc, #20]	; (544 <Inner_CriticalOperation+0x44>)
+ 530:	6013      	str	r3, [r2, #0]
+ 532:	bf00      	nop
+ 534:	3708      	adds	r7, #8
+ 536:	46bd      	mov	sp, r7
+ 538:	bd80      	pop	{r7, pc}
+ 53a:	bf00      	nop
+ 53c:	200000e0 	.word	0x200000e0
+ 540:	200000dd 	.word	0x200000dd
+ 544:	20000038 	.word	0x20000038
+
+00000548 <Demo_NestedCriticalSections>:
+ 548:	b580      	push	{r7, lr}
+ 54a:	b082      	sub	sp, #8
+ 54c:	af00      	add	r7, sp, #0
+ 54e:	f7ff fda5 	bl	9c <SchM_EnterCritical>
+ 552:	6078      	str	r0, [r7, #4]
+ 554:	4a13      	ldr	r2, [pc, #76]	; (5a4 <Demo_NestedCriticalSections+0x5c>)
+ 556:	687b      	ldr	r3, [r7, #4]
+ 558:	6013      	str	r3, [r2, #0]
+ 55a:	f7ff fd87 	bl	6c <SchM_ReadPrimask>
+ 55e:	4603      	mov	r3, r0
+ 560:	4a10      	ldr	r2, [pc, #64]	; (5a4 <Demo_NestedCriticalSections+0x5c>)
+ 562:	6053      	str	r3, [r2, #4]
+ 564:	4b10      	ldr	r3, [pc, #64]	; (5a8 <Demo_NestedCriticalSections+0x60>)
+ 566:	2201      	movs	r2, #1
+ 568:	701a      	strb	r2, [r3, #0]
+ 56a:	f7ff ffc9 	bl	500 <Inner_CriticalOperation>
+ 56e:	6878      	ldr	r0, [r7, #4]
+ 570:	f7ff fda0 	bl	b4 <SchM_ExitCritical>
+ 574:	f7ff fd7a 	bl	6c <SchM_ReadPrimask>
+ 578:	4603      	mov	r3, r0
+ 57a:	4a0c      	ldr	r2, [pc, #48]	; (5ac <Demo_NestedCriticalSections+0x64>)
+ 57c:	6013      	str	r3, [r2, #0]
+ 57e:	4b0c      	ldr	r3, [pc, #48]	; (5b0 <Demo_NestedCriticalSections+0x68>)
+ 580:	681b      	ldr	r3, [r3, #0]
+ 582:	2b01      	cmp	r3, #1
+ 584:	d106      	bne.n	594 <Demo_NestedCriticalSections+0x4c>
+ 586:	4b09      	ldr	r3, [pc, #36]	; (5ac <Demo_NestedCriticalSections+0x64>)
+ 588:	681b      	ldr	r3, [r3, #0]
+ 58a:	2b00      	cmp	r3, #0
+ 58c:	d102      	bne.n	594 <Demo_NestedCriticalSections+0x4c>
+ 58e:	4b09      	ldr	r3, [pc, #36]	; (5b4 <Demo_NestedCriticalSections+0x6c>)
+ 590:	2201      	movs	r2, #1
+ 592:	701a      	strb	r2, [r3, #0]
+ 594:	4a08      	ldr	r2, [pc, #32]	; (5b8 <Demo_NestedCriticalSections+0x70>)
+ 596:	687b      	ldr	r3, [r7, #4]
+ 598:	6013      	str	r3, [r2, #0]
+ 59a:	bf00      	nop
+ 59c:	3708      	adds	r7, #8
+ 59e:	46bd      	mov	sp, r7
+ 5a0:	bd80      	pop	{r7, pc}
+ 5a2:	bf00      	nop
+ 5a4:	200000e0 	.word	0x200000e0
+ 5a8:	200000dd 	.word	0x200000dd
+ 5ac:	2000003c 	.word	0x2000003c
+ 5b0:	20000038 	.word	0x20000038
+ 5b4:	200000f0 	.word	0x200000f0
+ 5b8:	20000030 	.word	0x20000030
+
+000005bc <Wrong_InnerCritical>:
+ 5bc:	b580      	push	{r7, lr}
+ 5be:	af00      	add	r7, sp, #0
+ 5c0:	b672      	cpsid	i
+ 5c2:	b662      	cpsie	i
+ 5c4:	f7ff fd52 	bl	6c <SchM_ReadPrimask>
+ 5c8:	4603      	mov	r3, r0
+ 5ca:	4a02      	ldr	r2, [pc, #8]	; (5d4 <Wrong_InnerCritical+0x18>)
+ 5cc:	6013      	str	r3, [r2, #0]
+ 5ce:	bf00      	nop
+ 5d0:	bd80      	pop	{r7, pc}
+ 5d2:	bf00      	nop
+ 5d4:	200000f4 	.word	0x200000f4
+
+000005d8 <Demo_WrongNesting>:
+ 5d8:	b580      	push	{r7, lr}
+ 5da:	af00      	add	r7, sp, #0
+ 5dc:	b672      	cpsid	i
+ 5de:	f7ff ffed 	bl	5bc <Wrong_InnerCritical>
+ 5e2:	4b05      	ldr	r3, [pc, #20]	; (5f8 <Demo_WrongNesting+0x20>)
+ 5e4:	681b      	ldr	r3, [r3, #0]
+ 5e6:	2b00      	cmp	r3, #0
+ 5e8:	d102      	bne.n	5f0 <Demo_WrongNesting+0x18>
+ 5ea:	4b04      	ldr	r3, [pc, #16]	; (5fc <Demo_WrongNesting+0x24>)
+ 5ec:	2201      	movs	r2, #1
+ 5ee:	701a      	strb	r2, [r3, #0]
+ 5f0:	b662      	cpsie	i
+ 5f2:	bf00      	nop
+ 5f4:	bd80      	pop	{r7, pc}
+ 5f6:	bf00      	nop
+ 5f8:	200000f4 	.word	0x200000f4
+ 5fc:	200000f8 	.word	0x200000f8
+
+00000600 <critical_section_demo_run>:
+ 600:	b580      	push	{r7, lr}
+ 602:	af00      	add	r7, sp, #0
+ 604:	f7ff fd8a 	bl	11c <Demo_PrimaskInspection>
+ 608:	f7ff fdaa 	bl	160 <Demo_RaceCondition>
+ 60c:	f7ff fde0 	bl	1d0 <Demo_ProtectedAccess>
+ 610:	f7ff fedc 	bl	3cc <Demo_CanTxBuffer>
+ 614:	f7ff ff34 	bl	480 <Demo_AdcResult>
+ 618:	f7ff ff96 	bl	548 <Demo_NestedCriticalSections>
+ 61c:	f7ff ffdc 	bl	5d8 <Demo_WrongNesting>
+ 620:	bf00      	nop
+ 622:	bd80      	pop	{r7, pc}
+
+00000624 <demo_complete>:
+ 624:	b480      	push	{r7}
+ 626:	af00      	add	r7, sp, #0
+ 628:	bf00      	nop
+ 62a:	bf00      	nop
+ 62c:	46bd      	mov	sp, r7
+ 62e:	bc80      	pop	{r7}
+ 630:	4770      	bx	lr
+
+00000632 <main>:
+ 632:	b580      	push	{r7, lr}
+ 634:	af00      	add	r7, sp, #0
+ 636:	f7ff ffe3 	bl	600 <critical_section_demo_run>
+ 63a:	f7ff fff3 	bl	624 <demo_complete>
+ 63e:	e7fe      	b.n	63e <main+0xc>
+ 640:	44332211 	.word	0x44332211
+ 644:	88776655 	.word	0x88776655

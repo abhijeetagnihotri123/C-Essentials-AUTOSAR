@@ -1,0 +1,31 @@
+
+build/basic/memory_demo.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000001dc  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000018  20000000  000001dc  00020000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000014  20000018  000001f4  00020018  2**2
+                  ALLOC
+  3 .debug_info   000003e0  00000000  00000000  00020018  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  4 .debug_abbrev 000001ec  00000000  00000000  000203f8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_aranges 00000080  00000000  00000000  000205e4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_ranges 00000050  00000000  00000000  00020664  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_macro  00000fa3  00000000  00000000  000206b4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_line   000002ad  00000000  00000000  00021657  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_str    00003a25  00000000  00000000  00021904  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .comment      00000033  00000000  00000000  00025329  2**0
+                  CONTENTS, READONLY
+ 11 .ARM.attributes 0000002d  00000000  00000000  0002535c  2**0
+                  CONTENTS, READONLY
+ 12 .debug_frame  00000110  00000000  00000000  0002538c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

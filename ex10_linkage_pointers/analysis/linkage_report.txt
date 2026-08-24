@@ -1,0 +1,26 @@
+00000000 l    df *ABS*	00000000 Actuator_Module.c
+00000000 l    df *ABS*	00000000 Sensor_Module.c
+0000006c l     F .text	00000034 Sensor_ApplyFilter
+000000a0 l     F .text	0000004c Sensor_CheckThresholds
+000000ec g     F .text	0000004c Sensor_Init
+00000138 g     F .text	00000024 Sensor_GetValue
+0000015c g     F .text	0000003c Sensor_SetThreshold
+00000198 g     F .text	00000078 Sensor_MainFunction
+00000210 l     F .text	00000048 Actuator_RecordHistory
+00000258 g     F .text	00000064 Actuator_Init
+000002bc g     F .text	0000005c Actuator_SetCommand
+00000318 g     F .text	00000040 Actuator_MainFunction
+20000000 l     O .data	00000002 Sensor_HiThreshold
+20000002 l     O .data	00000002 Sensor_LoThreshold
+20000020 g     O .bss	00000002 Sensor_RawValue
+20000022 g     O .bss	00000002 Sensor_FilteredValue
+20000024 g     O .bss	00000001 Sensor_FaultFlag
+20000028 l       .bss	00000004 Sensor_SampleCount
+2000002c l       .bss	00000004 Sensor_FilterState
+20000030 l       .bss	00000001 Sensor_Initialized
+20000034 g     O .bss	00000002 Actuator_CurrentCmd
+20000036 g     O .bss	00000001 Actuator_State
+20000038 l       .bss	00000010 Actuator_CmdHistory
+20000048 l       .bss	00000001 Actuator_HistoryIdx
+2000004c l       .bss	00000004 Actuator_TotalCmds
+20000050 l       .bss	00000001 Actuator_Initialized

@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   1440	     32	    100	   1572	    624	build/ex8_linkage_pointers.elf

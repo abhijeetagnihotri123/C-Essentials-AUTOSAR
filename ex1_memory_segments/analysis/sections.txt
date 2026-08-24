@@ -1,0 +1,27 @@
+
+build/ex1_memory_segments.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000164  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .bss          0000000c  20000000  00000164  00020000  2**2
+                  ALLOC
+  2 .debug_info   00000401  00000000  00000000  00010164  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  3 .debug_abbrev 0000027c  00000000  00000000  00010565  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  4 .debug_aranges 00000060  00000000  00000000  000107e1  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  5 .debug_macro  00000f91  00000000  00000000  00010841  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_line   0000022e  00000000  00000000  000117d2  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_str    00003933  00000000  00000000  00011a00  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .comment      00000033  00000000  00000000  00015333  2**0
+                  CONTENTS, READONLY
+  9 .ARM.attributes 0000002d  00000000  00000000  00015366  2**0
+                  CONTENTS, READONLY
+ 10 .debug_frame  000000f0  00000000  00000000  00015394  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

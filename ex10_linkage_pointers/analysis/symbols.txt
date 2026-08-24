@@ -1,0 +1,90 @@
+
+build/ex8_linkage_pointers.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+20000020 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 Sensor_Module.c
+20000000 l     O .data	00000002 Sensor_HiThreshold
+20000002 l     O .data	00000002 Sensor_LoThreshold
+20000028 l       .bss	00000004 Sensor_SampleCount
+2000002c l       .bss	00000004 Sensor_FilterState
+20000030 l       .bss	00000001 Sensor_Initialized
+0000006c l     F .text	00000034 Sensor_ApplyFilter
+000000a0 l     F .text	0000004c Sensor_CheckThresholds
+20000031 l       .bss	00000001 call_count.0
+00000000 l    df *ABS*	00000000 Actuator_Module.c
+20000038 l       .bss	00000010 Actuator_CmdHistory
+20000048 l       .bss	00000001 Actuator_HistoryIdx
+2000004c l       .bss	00000004 Actuator_TotalCmds
+20000050 l       .bss	00000001 Actuator_Initialized
+00000210 l     F .text	00000048 Actuator_RecordHistory
+00000000 l    df *ABS*	00000000 linkage_and_ptr_demo.c
+00000000 l    df *ABS*	00000000 main.c
+00000138 g     F .text	00000024 Sensor_GetValue
+20000055 g     O .bss	00000001 demo_actuator_init_result
+00000010  w    F .text	00000006 HardFault_Handler
+2000000e g     O .data	00000002 ref_sint16
+20000006 g     O .data	00000002 ref_uint16
+20000018 g     O .data	00000004 demo_event_from_sensor
+00000010  w    F .text	00000006 NMI_Handler
+20000020 g       .bss	00000000 _sbss
+20000060 g     O .bss	00000004 demo_sizeof_can_pdu
+20000020 g     O .bss	00000002 Sensor_RawValue
+00000358 g     F .text	000001d0 linkage_and_ptr_demo_run
+00000258 g     F .text	00000064 Actuator_Init
+00000528 g     F .text	0000000e demo_complete
+00000544 g     O .text	00000020 demo_ecu_nodes
+20000064 g     O .bss	00000004 demo_ptr_step_bytes
+20000080 g     O .bss	00000004 demo_offset_of_Priority_in_pdu
+20000056 g     O .bss	00000002 demo_sensor_reading
+20000000 g       .data	00000000 _sdata
+00000564 g     O .text	0000003c demo_can_pdus
+20000070 g     O .bss	00000002 demo_highest_reading
+20000084 g       .bss	00000000 _ebss
+00000016 g     F .text	00000056 Reset_Handler
+2000005b g     O .bss	00000001 demo_actuator_call_count
+00000000 g     O .text	00000010 vector_table
+20000008 g     O .data	00000004 ref_uint32
+0000015c g     F .text	0000003c Sensor_SetThreshold
+20000078 g     O .bss	00000004 demo_offset_of_LastReading
+2000007c g     O .bss	00000004 demo_offset_of_LastCommand
+00000010 g     F .text	00000006 Default_Handler
+20000010 g     O .data	00000004 ref_sint32
+2000006c g     O .bss	00000004 demo_total_base_addr_sum
+20000034 g     O .bss	00000002 Actuator_CurrentCmd
+000000ec g     F .text	0000004c Sensor_Init
+20000022 g     O .bss	00000002 Sensor_FilteredValue
+2000000c g     O .data	00000001 ref_sint8
+2000005c g     O .bss	00000004 demo_sizeof_ecu_node
+00000318 g     F .text	00000040 Actuator_MainFunction
+20000068 g     O .bss	00000002 demo_node_id_via_ptr
+00000536 g     F .text	0000000e main
+20000014 g     O .data	00000001 ref_boolean
+20000004 g     O .data	00000001 ref_uint8
+20000036 g     O .bss	00000001 Actuator_State
+000002bc g     F .text	0000005c Actuator_SetCommand
+2000005a g     O .bss	00000001 demo_sensor_call_count
+20000058 g     O .bss	00000002 demo_actuator_command
+20010000 g       .bss	00000000 _estack
+20000054 g     O .bss	00000001 demo_sensor_init_result
+20000074 g     O .bss	00000002 demo_pdu_id_at_offset2
+20000020 g       .data	00000000 _edata
+20000072 g     O .bss	00000001 demo_high_priority_count
+2000001c g     O .data	00000004 demo_event_to_actuator
+2000006a g     O .bss	00000002 demo_node_id_via_arith
+00000198 g     F .text	00000078 Sensor_MainFunction
+20000024 g     O .bss	00000001 Sensor_FaultFlag
+
+

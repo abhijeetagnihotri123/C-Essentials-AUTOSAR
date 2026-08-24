@@ -1,0 +1,217 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/bad_types_demo.o
+ .group         0x0000000000000000        0xc build/src/bad_types_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/bad_types_demo.o
+ .debug_macro   0x0000000000000000      0x34e build/src/bad_types_demo.o
+ .group         0x0000000000000000        0xc build/src/good_types_demo.o
+ .group         0x0000000000000000        0xc build/src/good_types_demo.o
+ .group         0x0000000000000000        0xc build/src/good_types_demo.o
+ .group         0x0000000000000000        0xc build/src/good_types_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/good_types_demo.o
+ .debug_macro   0x0000000000000000      0x34e build/src/good_types_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000      0x34e build/src/main.o
+ .debug_macro   0x0000000000000000       0xb5 build/src/main.o
+ .debug_macro   0x0000000000000000       0x5e build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+RAM              0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/bad_types_demo.o
+LOAD build/src/good_types_demo.o
+LOAD build/src/main.o
+                0x0000000000002000                PROVIDE (__stack_size__ = 0x2000)
+                0x0000000020010000                PROVIDE (__stack_start__ = (ORIGIN (RAM) + LENGTH (RAM)))
+                0x000000002000e000                PROVIDE (__stack_end__ = (__stack_start__ - __stack_size__))
+
+.isr_vector     0x0000000000000000       0x40
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x40 build/startup.o
+                0x0000000000000000                vector_table
+                0x0000000000000040                . = ALIGN (0x4)
+
+.text           0x0000000000000040     0x1a8c
+ *(.text)
+ .text          0x0000000000000040       0x64 build/startup.o
+                0x0000000000000040                Reset_Handler
+                0x000000000000009c                Default_Handler
+ .text          0x00000000000000a4      0x3a0 build/src/bad_types_demo.o
+                0x00000000000000a4                demonstrate_bad_types
+                0x00000000000002dc                demonstrate_bad_state_management
+                0x00000000000003a4                demonstrate_inconsistent_returns
+ .text          0x0000000000000444      0x520 build/src/good_types_demo.o
+                0x0000000000000444                demonstrate_good_types
+                0x0000000000000580                demonstrate_module_types
+                0x0000000000000610                demonstrate_enumerations
+                0x0000000000000758                demonstrate_return_codes
+                0x00000000000008e8                initialize_modules
+                0x0000000000000914                demonstrate_type_safety_summary
+ .text          0x0000000000000964      0x280 build/src/main.o
+                0x0000000000000964                main
+                0x00000000000009a4                uart_putchar
+                0x00000000000009c8                uart_puts
+                0x00000000000009fa                uart_put_hex
+                0x0000000000000a60                uart_put_decimal
+                0x0000000000000b0c                analyze_type_sizes
+                0x0000000000000b8c                analyze_enum_values
+ *(.text.*)
+ *(.rodata)
+ .rodata        0x0000000000000be4      0x729 build/src/bad_types_demo.o
+ *fill*         0x000000000000130d        0x3 
+ .rodata        0x0000000000001310      0x737 build/src/good_types_demo.o
+ *fill*         0x0000000000001a47        0x1 
+ .rodata        0x0000000000001a48       0x84 build/src/main.o
+ *(.rodata.*)
+                0x0000000000001acc                . = ALIGN (0x4)
+                0x0000000000001acc                __text_end__ = .
+
+.glue_7         0x0000000000001acc        0x0
+ .glue_7        0x0000000000001acc        0x0 linker stubs
+
+.glue_7t        0x0000000000001acc        0x0
+ .glue_7t       0x0000000000001acc        0x0 linker stubs
+
+.vfp11_veneer   0x0000000000001acc        0x0
+ .vfp11_veneer  0x0000000000001acc        0x0 linker stubs
+
+.v4_bx          0x0000000000001acc        0x0
+ .v4_bx         0x0000000000001acc        0x0 linker stubs
+
+.iplt           0x0000000000001acc        0x0
+ .iplt          0x0000000000001acc        0x0 build/startup.o
+
+.rel.dyn        0x0000000000001acc        0x0
+ .rel.iplt      0x0000000000001acc        0x0 build/startup.o
+
+.data           0x0000000020000000        0x0 load address 0x0000000000001acc
+                0x0000000020000000                __data_start__ = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000        0x0 build/src/bad_types_demo.o
+ .data          0x0000000020000000        0x0 build/src/good_types_demo.o
+ .data          0x0000000020000000        0x0 build/src/main.o
+ *(.data.*)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                __data_end__ = .
+
+.igot.plt       0x0000000020000000        0x0 load address 0x0000000000001acc
+ .igot.plt      0x0000000020000000        0x0 build/startup.o
+
+.bss            0x0000000020000000        0x4 load address 0x0000000000001acc
+                0x0000000020000000                __bss_start__ = .
+ *(.bss)
+ .bss           0x0000000020000000        0x0 build/startup.o
+ .bss           0x0000000020000000        0x0 build/src/bad_types_demo.o
+ .bss           0x0000000020000000        0x3 build/src/good_types_demo.o
+ .bss           0x0000000020000003        0x0 build/src/main.o
+ *(.bss.*)
+ *(COMMON)
+                0x0000000020000004                . = ALIGN (0x4)
+ *fill*         0x0000000020000003        0x1 
+                0x0000000020000004                __bss_end__ = .
+
+.stack          0x0000000020000004        0x4 load address 0x0000000000001ad0
+                0x0000000020000008                . = ALIGN (0x8)
+ *fill*         0x0000000020000004        0x4 
+
+.debug_info     0x0000000000000000      0xacd
+ *(.debug_info)
+ .debug_info    0x0000000000000000      0x13a build/startup.o
+ .debug_info    0x000000000000013a      0x209 build/src/bad_types_demo.o
+ .debug_info    0x0000000000000343      0x36a build/src/good_types_demo.o
+ .debug_info    0x00000000000006ad      0x420 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x3e9
+ *(.debug_abbrev)
+ .debug_abbrev  0x0000000000000000       0xc9 build/startup.o
+ .debug_abbrev  0x00000000000000c9       0xcb build/src/bad_types_demo.o
+ .debug_abbrev  0x0000000000000194      0x133 build/src/good_types_demo.o
+ .debug_abbrev  0x00000000000002c7      0x122 build/src/main.o
+
+.debug_line     0x0000000000000000      0x598
+ *(.debug_line)
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac      0x16b build/src/bad_types_demo.o
+ .debug_line    0x0000000000000217      0x1d5 build/src/good_types_demo.o
+ .debug_line    0x00000000000003ec      0x1ac build/src/main.o
+
+.debug_str      0x0000000000000000     0x4484
+ *(.debug_str)
+ .debug_str     0x0000000000000000     0x35e7 build/startup.o
+                                       0x374a (size before relaxing)
+ .debug_str     0x00000000000035e7       0xf4 build/src/bad_types_demo.o
+                                       0x37c9 (size before relaxing)
+ .debug_str     0x00000000000036db      0x980 build/src/good_types_demo.o
+                                       0x406a (size before relaxing)
+ .debug_str     0x000000000000405b      0x429 build/src/main.o
+                                       0x4000 (size before relaxing)
+
+.debug_frame    0x0000000000000000      0x38c
+ *(.debug_frame)
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048       0xec build/src/bad_types_demo.o
+ .debug_frame   0x0000000000000134      0x144 build/src/good_types_demo.o
+ .debug_frame   0x0000000000000278      0x114 build/src/main.o
+                0x0000000020000004                __heap_start__ = __bss_end__
+                0x000000002000e000                __heap_end__ = __stack_end__
+                [!provide]                        PROVIDE (__flash_start__ = ORIGIN (FLASH))
+                [!provide]                        PROVIDE (__flash_size__ = LENGTH (FLASH))
+                [!provide]                        PROVIDE (__ram_start__ = ORIGIN (RAM))
+                [!provide]                        PROVIDE (__ram_size__ = LENGTH (RAM))
+OUTPUT(build/ex3_autosar_types.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_aranges  0x0000000000000000       0x80
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/bad_types_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/good_types_demo.o
+ .debug_aranges
+                0x0000000000000060       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000     0x1131
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x1a build/src/bad_types_demo.o
+ .debug_macro   0x0000000000000dd6       0x9c build/src/good_types_demo.o
+ .debug_macro   0x0000000000000e72       0xb5 build/src/good_types_demo.o
+ .debug_macro   0x0000000000000f27       0x5e build/src/good_types_demo.o
+ .debug_macro   0x0000000000000f85       0x3f build/src/main.o
+ .debug_macro   0x0000000000000fc4      0x16d build/src/main.o
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/bad_types_demo.o
+ .comment       0x0000000000000033       0x34 build/src/good_types_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/bad_types_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/good_types_demo.o
+ .ARM.attributes
+                0x0000000000000087       0x2d build/src/main.o

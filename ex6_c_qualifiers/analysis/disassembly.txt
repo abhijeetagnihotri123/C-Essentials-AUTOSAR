@@ -1,0 +1,327 @@
+
+build/ex4_c_qualifiers.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <vector_table>:
+   0:	00 00 01 20 19 00 00 00 11 00 00 00 11 00 00 00     ... ............
+
+00000010 <Default_Handler>:
+  10:	b480      	push	{r7}
+  12:	af00      	add	r7, sp, #0
+  14:	bf00      	nop
+  16:	e7fd      	b.n	14 <Default_Handler+0x4>
+
+00000018 <Reset_Handler>:
+  18:	b580      	push	{r7, lr}
+  1a:	b082      	sub	sp, #8
+  1c:	af00      	add	r7, sp, #0
+  1e:	4b10      	ldr	r3, [pc, #64]	; (60 <Reset_Handler+0x48>)
+  20:	607b      	str	r3, [r7, #4]
+  22:	4b10      	ldr	r3, [pc, #64]	; (64 <Reset_Handler+0x4c>)
+  24:	603b      	str	r3, [r7, #0]
+  26:	e007      	b.n	38 <Reset_Handler+0x20>
+  28:	687a      	ldr	r2, [r7, #4]
+  2a:	1d13      	adds	r3, r2, #4
+  2c:	607b      	str	r3, [r7, #4]
+  2e:	683b      	ldr	r3, [r7, #0]
+  30:	1d19      	adds	r1, r3, #4
+  32:	6039      	str	r1, [r7, #0]
+  34:	6812      	ldr	r2, [r2, #0]
+  36:	601a      	str	r2, [r3, #0]
+  38:	683b      	ldr	r3, [r7, #0]
+  3a:	4a09      	ldr	r2, [pc, #36]	; (60 <Reset_Handler+0x48>)
+  3c:	4293      	cmp	r3, r2
+  3e:	d3f3      	bcc.n	28 <Reset_Handler+0x10>
+  40:	4b09      	ldr	r3, [pc, #36]	; (68 <Reset_Handler+0x50>)
+  42:	603b      	str	r3, [r7, #0]
+  44:	e004      	b.n	50 <Reset_Handler+0x38>
+  46:	683b      	ldr	r3, [r7, #0]
+  48:	1d1a      	adds	r2, r3, #4
+  4a:	603a      	str	r2, [r7, #0]
+  4c:	2200      	movs	r2, #0
+  4e:	601a      	str	r2, [r3, #0]
+  50:	683b      	ldr	r3, [r7, #0]
+  52:	4a06      	ldr	r2, [pc, #24]	; (6c <Reset_Handler+0x54>)
+  54:	4293      	cmp	r3, r2
+  56:	d3f6      	bcc.n	46 <Reset_Handler+0x2e>
+  58:	f000 f90f 	bl	27a <main>
+  5c:	bf00      	nop
+  5e:	e7fd      	b.n	5c <Reset_Handler+0x44>
+  60:	20000055 	.word	0x20000055
+  64:	20000000 	.word	0x20000000
+  68:	20000058 	.word	0x20000058
+  6c:	200000b0 	.word	0x200000b0
+
+00000070 <demo_rx_handler>:
+  70:	b480      	push	{r7}
+  72:	b083      	sub	sp, #12
+  74:	af00      	add	r7, sp, #0
+  76:	4603      	mov	r3, r0
+  78:	6039      	str	r1, [r7, #0]
+  7a:	80fb      	strh	r3, [r7, #6]
+  7c:	4613      	mov	r3, r2
+  7e:	717b      	strb	r3, [r7, #5]
+  80:	bf00      	nop
+  82:	370c      	adds	r7, #12
+  84:	46bd      	mov	sp, r7
+  86:	bc80      	pop	{r7}
+  88:	4770      	bx	lr
+
+0000008a <increment_private_counter>:
+  8a:	b480      	push	{r7}
+  8c:	af00      	add	r7, sp, #0
+  8e:	4b04      	ldr	r3, [pc, #16]	; (a0 <increment_private_counter+0x16>)
+  90:	681b      	ldr	r3, [r3, #0]
+  92:	3301      	adds	r3, #1
+  94:	4a02      	ldr	r2, [pc, #8]	; (a0 <increment_private_counter+0x16>)
+  96:	6013      	str	r3, [r2, #0]
+  98:	bf00      	nop
+  9a:	46bd      	mov	sp, r7
+  9c:	bc80      	pop	{r7}
+  9e:	4770      	bx	lr
+  a0:	20000078 	.word	0x20000078
+
+000000a4 <StaticLocal_CountCalls>:
+  a4:	b480      	push	{r7}
+  a6:	af00      	add	r7, sp, #0
+  a8:	4b05      	ldr	r3, [pc, #20]	; (c0 <StaticLocal_CountCalls+0x1c>)
+  aa:	681b      	ldr	r3, [r3, #0]
+  ac:	3301      	adds	r3, #1
+  ae:	4a04      	ldr	r2, [pc, #16]	; (c0 <StaticLocal_CountCalls+0x1c>)
+  b0:	6013      	str	r3, [r2, #0]
+  b2:	4b03      	ldr	r3, [pc, #12]	; (c0 <StaticLocal_CountCalls+0x1c>)
+  b4:	681b      	ldr	r3, [r3, #0]
+  b6:	4618      	mov	r0, r3
+  b8:	46bd      	mov	sp, r7
+  ba:	bc80      	pop	{r7}
+  bc:	4770      	bx	lr
+  be:	bf00      	nop
+  c0:	2000009c 	.word	0x2000009c
+
+000000c4 <qualifier_demo_run>:
+  c4:	b598      	push	{r3, r4, r7, lr}
+  c6:	af00      	add	r7, sp, #0
+  c8:	f7ff ffec 	bl	a4 <StaticLocal_CountCalls>
+  cc:	4603      	mov	r3, r0
+  ce:	4a30      	ldr	r2, [pc, #192]	; (190 <qualifier_demo_run+0xcc>)
+  d0:	6013      	str	r3, [r2, #0]
+  d2:	f7ff ffe7 	bl	a4 <StaticLocal_CountCalls>
+  d6:	4603      	mov	r3, r0
+  d8:	4a2e      	ldr	r2, [pc, #184]	; (194 <qualifier_demo_run+0xd0>)
+  da:	6013      	str	r3, [r2, #0]
+  dc:	f7ff ffe2 	bl	a4 <StaticLocal_CountCalls>
+  e0:	4603      	mov	r3, r0
+  e2:	4a2d      	ldr	r2, [pc, #180]	; (198 <qualifier_demo_run+0xd4>)
+  e4:	6013      	str	r3, [r2, #0]
+  e6:	f7ff ffd0 	bl	8a <increment_private_counter>
+  ea:	f7ff ffce 	bl	8a <increment_private_counter>
+  ee:	f000 f899 	bl	224 <ModuleA_IncrementCounter>
+  f2:	f000 f897 	bl	224 <ModuleA_IncrementCounter>
+  f6:	f000 f895 	bl	224 <ModuleA_IncrementCounter>
+  fa:	f000 f8a3 	bl	244 <ModuleA_GetCounter>
+  fe:	4603      	mov	r3, r0
+ 100:	4a26      	ldr	r2, [pc, #152]	; (19c <qualifier_demo_run+0xd8>)
+ 102:	6013      	str	r3, [r2, #0]
+ 104:	f000 f8a8 	bl	258 <ModuleA_GetInternalState>
+ 108:	4603      	mov	r3, r0
+ 10a:	4a25      	ldr	r2, [pc, #148]	; (1a0 <qualifier_demo_run+0xdc>)
+ 10c:	6013      	str	r3, [r2, #0]
+ 10e:	4b25      	ldr	r3, [pc, #148]	; (1a4 <qualifier_demo_run+0xe0>)
+ 110:	781a      	ldrb	r2, [r3, #0]
+ 112:	4b25      	ldr	r3, [pc, #148]	; (1a8 <qualifier_demo_run+0xe4>)
+ 114:	701a      	strb	r2, [r3, #0]
+ 116:	4b25      	ldr	r3, [pc, #148]	; (1ac <qualifier_demo_run+0xe8>)
+ 118:	681b      	ldr	r3, [r3, #0]
+ 11a:	781a      	ldrb	r2, [r3, #0]
+ 11c:	4b24      	ldr	r3, [pc, #144]	; (1b0 <qualifier_demo_run+0xec>)
+ 11e:	701a      	strb	r2, [r3, #0]
+ 120:	4b24      	ldr	r3, [pc, #144]	; (1b4 <qualifier_demo_run+0xf0>)
+ 122:	2277      	movs	r2, #119	; 0x77
+ 124:	701a      	strb	r2, [r3, #0]
+ 126:	4b23      	ldr	r3, [pc, #140]	; (1b4 <qualifier_demo_run+0xf0>)
+ 128:	781a      	ldrb	r2, [r3, #0]
+ 12a:	4b23      	ldr	r3, [pc, #140]	; (1b8 <qualifier_demo_run+0xf4>)
+ 12c:	701a      	strb	r2, [r3, #0]
+ 12e:	4b23      	ldr	r3, [pc, #140]	; (1bc <qualifier_demo_run+0xf8>)
+ 130:	2201      	movs	r2, #1
+ 132:	601a      	str	r2, [r3, #0]
+ 134:	4b21      	ldr	r3, [pc, #132]	; (1bc <qualifier_demo_run+0xf8>)
+ 136:	2202      	movs	r2, #2
+ 138:	601a      	str	r2, [r3, #0]
+ 13a:	4b20      	ldr	r3, [pc, #128]	; (1bc <qualifier_demo_run+0xf8>)
+ 13c:	2203      	movs	r2, #3
+ 13e:	601a      	str	r2, [r3, #0]
+ 140:	4b1e      	ldr	r3, [pc, #120]	; (1bc <qualifier_demo_run+0xf8>)
+ 142:	681b      	ldr	r3, [r3, #0]
+ 144:	4a1e      	ldr	r2, [pc, #120]	; (1c0 <qualifier_demo_run+0xfc>)
+ 146:	6013      	str	r3, [r2, #0]
+ 148:	4b1e      	ldr	r3, [pc, #120]	; (1c4 <qualifier_demo_run+0x100>)
+ 14a:	2202      	movs	r2, #2
+ 14c:	701a      	strb	r2, [r3, #0]
+ 14e:	4b1d      	ldr	r3, [pc, #116]	; (1c4 <qualifier_demo_run+0x100>)
+ 150:	4a1d      	ldr	r2, [pc, #116]	; (1c8 <qualifier_demo_run+0x104>)
+ 152:	1c9c      	adds	r4, r3, #2
+ 154:	4613      	mov	r3, r2
+ 156:	cb07      	ldmia	r3!, {r0, r1, r2}
+ 158:	6020      	str	r0, [r4, #0]
+ 15a:	6061      	str	r1, [r4, #4]
+ 15c:	60a2      	str	r2, [r4, #8]
+ 15e:	4b1b      	ldr	r3, [pc, #108]	; (1cc <qualifier_demo_run+0x108>)
+ 160:	681b      	ldr	r3, [r3, #0]
+ 162:	4a18      	ldr	r2, [pc, #96]	; (1c4 <qualifier_demo_run+0x100>)
+ 164:	6113      	str	r3, [r2, #16]
+ 166:	4b17      	ldr	r3, [pc, #92]	; (1c4 <qualifier_demo_run+0x100>)
+ 168:	22de      	movs	r2, #222	; 0xde
+ 16a:	751a      	strb	r2, [r3, #20]
+ 16c:	4b15      	ldr	r3, [pc, #84]	; (1c4 <qualifier_demo_run+0x100>)
+ 16e:	22ad      	movs	r2, #173	; 0xad
+ 170:	755a      	strb	r2, [r3, #21]
+ 172:	4b16      	ldr	r3, [pc, #88]	; (1cc <qualifier_demo_run+0x108>)
+ 174:	681b      	ldr	r3, [r3, #0]
+ 176:	2b00      	cmp	r3, #0
+ 178:	d007      	beq.n	18a <qualifier_demo_run+0xc6>
+ 17a:	4b14      	ldr	r3, [pc, #80]	; (1cc <qualifier_demo_run+0x108>)
+ 17c:	681b      	ldr	r3, [r3, #0]
+ 17e:	4a12      	ldr	r2, [pc, #72]	; (1c8 <qualifier_demo_run+0x104>)
+ 180:	8810      	ldrh	r0, [r2, #0]
+ 182:	4a11      	ldr	r2, [pc, #68]	; (1c8 <qualifier_demo_run+0x104>)
+ 184:	7892      	ldrb	r2, [r2, #2]
+ 186:	4912      	ldr	r1, [pc, #72]	; (1d0 <qualifier_demo_run+0x10c>)
+ 188:	4798      	blx	r3
+ 18a:	bf00      	nop
+ 18c:	bd98      	pop	{r3, r4, r7, pc}
+ 18e:	bf00      	nop
+ 190:	20000080 	.word	0x20000080
+ 194:	20000084 	.word	0x20000084
+ 198:	20000088 	.word	0x20000088
+ 19c:	2000008c 	.word	0x2000008c
+ 1a0:	20000090 	.word	0x20000090
+ 1a4:	20000054 	.word	0x20000054
+ 1a8:	20000094 	.word	0x20000094
+ 1ac:	20000050 	.word	0x20000050
+ 1b0:	20000095 	.word	0x20000095
+ 1b4:	2000004c 	.word	0x2000004c
+ 1b8:	20000096 	.word	0x20000096
+ 1bc:	2000007c 	.word	0x2000007c
+ 1c0:	20000098 	.word	0x20000098
+ 1c4:	20000058 	.word	0x20000058
+ 1c8:	20000018 	.word	0x20000018
+ 1cc:	20000030 	.word	0x20000030
+ 1d0:	2000001b 	.word	0x2000001b
+
+000001d4 <ModuleA_UpdateState>:
+ 1d4:	b480      	push	{r7}
+ 1d6:	af00      	add	r7, sp, #0
+ 1d8:	4b08      	ldr	r3, [pc, #32]	; (1fc <ModuleA_UpdateState+0x28>)
+ 1da:	681b      	ldr	r3, [r3, #0]
+ 1dc:	3301      	adds	r3, #1
+ 1de:	4a07      	ldr	r2, [pc, #28]	; (1fc <ModuleA_UpdateState+0x28>)
+ 1e0:	6013      	str	r3, [r2, #0]
+ 1e2:	4b06      	ldr	r3, [pc, #24]	; (1fc <ModuleA_UpdateState+0x28>)
+ 1e4:	681b      	ldr	r3, [r3, #0]
+ 1e6:	b2db      	uxtb	r3, r3
+ 1e8:	f003 0301 	and.w	r3, r3, #1
+ 1ec:	b2da      	uxtb	r2, r3
+ 1ee:	4b04      	ldr	r3, [pc, #16]	; (200 <ModuleA_UpdateState+0x2c>)
+ 1f0:	701a      	strb	r2, [r3, #0]
+ 1f2:	bf00      	nop
+ 1f4:	46bd      	mov	sp, r7
+ 1f6:	bc80      	pop	{r7}
+ 1f8:	4770      	bx	lr
+ 1fa:	bf00      	nop
+ 1fc:	200000a4 	.word	0x200000a4
+ 200:	200000a8 	.word	0x200000a8
+
+00000204 <ModuleA_CountCalls>:
+ 204:	b480      	push	{r7}
+ 206:	af00      	add	r7, sp, #0
+ 208:	4b05      	ldr	r3, [pc, #20]	; (220 <ModuleA_CountCalls+0x1c>)
+ 20a:	681b      	ldr	r3, [r3, #0]
+ 20c:	3301      	adds	r3, #1
+ 20e:	4a04      	ldr	r2, [pc, #16]	; (220 <ModuleA_CountCalls+0x1c>)
+ 210:	6013      	str	r3, [r2, #0]
+ 212:	4b03      	ldr	r3, [pc, #12]	; (220 <ModuleA_CountCalls+0x1c>)
+ 214:	681b      	ldr	r3, [r3, #0]
+ 216:	4618      	mov	r0, r3
+ 218:	46bd      	mov	sp, r7
+ 21a:	bc80      	pop	{r7}
+ 21c:	4770      	bx	lr
+ 21e:	bf00      	nop
+ 220:	200000ac 	.word	0x200000ac
+
+00000224 <ModuleA_IncrementCounter>:
+ 224:	b580      	push	{r7, lr}
+ 226:	af00      	add	r7, sp, #0
+ 228:	f7ff ffd4 	bl	1d4 <ModuleA_UpdateState>
+ 22c:	f7ff ffea 	bl	204 <ModuleA_CountCalls>
+ 230:	4b03      	ldr	r3, [pc, #12]	; (240 <ModuleA_IncrementCounter+0x1c>)
+ 232:	681b      	ldr	r3, [r3, #0]
+ 234:	3301      	adds	r3, #1
+ 236:	4a02      	ldr	r2, [pc, #8]	; (240 <ModuleA_IncrementCounter+0x1c>)
+ 238:	6013      	str	r3, [r2, #0]
+ 23a:	bf00      	nop
+ 23c:	bd80      	pop	{r7, pc}
+ 23e:	bf00      	nop
+ 240:	200000a0 	.word	0x200000a0
+
+00000244 <ModuleA_GetCounter>:
+ 244:	b480      	push	{r7}
+ 246:	af00      	add	r7, sp, #0
+ 248:	4b02      	ldr	r3, [pc, #8]	; (254 <ModuleA_GetCounter+0x10>)
+ 24a:	681b      	ldr	r3, [r3, #0]
+ 24c:	4618      	mov	r0, r3
+ 24e:	46bd      	mov	sp, r7
+ 250:	bc80      	pop	{r7}
+ 252:	4770      	bx	lr
+ 254:	200000a0 	.word	0x200000a0
+
+00000258 <ModuleA_GetInternalState>:
+ 258:	b480      	push	{r7}
+ 25a:	af00      	add	r7, sp, #0
+ 25c:	4b02      	ldr	r3, [pc, #8]	; (268 <ModuleA_GetInternalState+0x10>)
+ 25e:	681b      	ldr	r3, [r3, #0]
+ 260:	4618      	mov	r0, r3
+ 262:	46bd      	mov	sp, r7
+ 264:	bc80      	pop	{r7}
+ 266:	4770      	bx	lr
+ 268:	200000a4 	.word	0x200000a4
+
+0000026c <demo_complete>:
+ 26c:	b480      	push	{r7}
+ 26e:	af00      	add	r7, sp, #0
+ 270:	bf00      	nop
+ 272:	bf00      	nop
+ 274:	46bd      	mov	sp, r7
+ 276:	bc80      	pop	{r7}
+ 278:	4770      	bx	lr
+
+0000027a <main>:
+ 27a:	b580      	push	{r7, lr}
+ 27c:	af00      	add	r7, sp, #0
+ 27e:	f7ff ff21 	bl	c4 <qualifier_demo_run>
+ 282:	f7ff fff3 	bl	26c <demo_complete>
+ 286:	bf00      	nop
+ 288:	e7fd      	b.n	286 <main+0xc>
+	...
+
+0000028c <const_flash_magic>:
+ 28c:	beef dead                                   ....
+
+00000290 <const_temp_lookup>:
+ 290:	0000 0064 00c8 012c 0190 01f4 0258 02bc     ..d...,.....X...
+ 2a0:	0320 0384 03e8 044c 04b0 0514 0578 05dc      .....L.....x...
+
+000002b0 <const_can_config>:
+ 2b0:	0100 0108 0032 0200 0204 0064 0300 0302     ....2.....d.....
+ 2c0:	00c8 0000                                   ....
+
+000002c4 <const_volatile_id_reg>:
+ 2c4:	abcd 1234                                   ..4.
+
+000002c8 <const_ptr>:
+ 2c8:	004c 2000                                   L.. 
+
+000002cc <const_ptr_to_const>:
+ 2cc:	004c 2000                                   L.. 

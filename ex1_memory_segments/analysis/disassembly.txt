@@ -1,0 +1,168 @@
+
+build/ex1_memory_segments.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <vector_table>:
+   0:	00 00 01 20 17 00 00 00 11 00 00 00 11 00 00 00     ... ............
+
+00000010 <Default_Handler>:
+  10:	b480      	push	{r7}
+  12:	af00      	add	r7, sp, #0
+  14:	e7fe      	b.n	14 <Default_Handler+0x4>
+
+00000016 <Reset_Handler>:
+  16:	b580      	push	{r7, lr}
+  18:	b082      	sub	sp, #8
+  1a:	af00      	add	r7, sp, #0
+  1c:	4b0f      	ldr	r3, [pc, #60]	; (5c <Reset_Handler+0x46>)
+  1e:	607b      	str	r3, [r7, #4]
+  20:	4b0f      	ldr	r3, [pc, #60]	; (60 <Reset_Handler+0x4a>)
+  22:	603b      	str	r3, [r7, #0]
+  24:	e007      	b.n	36 <Reset_Handler+0x20>
+  26:	687a      	ldr	r2, [r7, #4]
+  28:	1d13      	adds	r3, r2, #4
+  2a:	607b      	str	r3, [r7, #4]
+  2c:	683b      	ldr	r3, [r7, #0]
+  2e:	1d19      	adds	r1, r3, #4
+  30:	6039      	str	r1, [r7, #0]
+  32:	6812      	ldr	r2, [r2, #0]
+  34:	601a      	str	r2, [r3, #0]
+  36:	683b      	ldr	r3, [r7, #0]
+  38:	4a08      	ldr	r2, [pc, #32]	; (5c <Reset_Handler+0x46>)
+  3a:	4293      	cmp	r3, r2
+  3c:	d3f3      	bcc.n	26 <Reset_Handler+0x10>
+  3e:	4b09      	ldr	r3, [pc, #36]	; (64 <Reset_Handler+0x4e>)
+  40:	603b      	str	r3, [r7, #0]
+  42:	e004      	b.n	4e <Reset_Handler+0x38>
+  44:	683b      	ldr	r3, [r7, #0]
+  46:	1d1a      	adds	r2, r3, #4
+  48:	603a      	str	r2, [r7, #0]
+  4a:	2200      	movs	r2, #0
+  4c:	601a      	str	r2, [r3, #0]
+  4e:	683b      	ldr	r3, [r7, #0]
+  50:	4a05      	ldr	r2, [pc, #20]	; (68 <Reset_Handler+0x52>)
+  52:	4293      	cmp	r3, r2
+  54:	d3f6      	bcc.n	44 <Reset_Handler+0x2e>
+  56:	f000 f86b 	bl	130 <main>
+  5a:	e7fe      	b.n	5a <Reset_Handler+0x44>
+  5c:	20000000 	.word	0x20000000
+  60:	20000000 	.word	0x20000000
+  64:	20000000 	.word	0x20000000
+  68:	2000000c 	.word	0x2000000c
+
+0000006c <port_init>:
+  6c:	b480      	push	{r7}
+  6e:	b085      	sub	sp, #20
+  70:	af00      	add	r7, sp, #0
+  72:	6078      	str	r0, [r7, #4]
+  74:	687b      	ldr	r3, [r7, #4]
+  76:	2b00      	cmp	r3, #0
+  78:	d105      	bne.n	86 <port_init+0x1a>
+  7a:	4b17      	ldr	r3, [pc, #92]	; (d8 <port_init+0x6c>)
+  7c:	681b      	ldr	r3, [r3, #0]
+  7e:	3301      	adds	r3, #1
+  80:	4a15      	ldr	r2, [pc, #84]	; (d8 <port_init+0x6c>)
+  82:	6013      	str	r3, [r2, #0]
+  84:	e024      	b.n	d0 <port_init+0x64>
+  86:	687b      	ldr	r3, [r7, #4]
+  88:	681b      	ldr	r3, [r3, #0]
+  8a:	4a14      	ldr	r2, [pc, #80]	; (dc <port_init+0x70>)
+  8c:	4293      	cmp	r3, r2
+  8e:	d005      	beq.n	9c <port_init+0x30>
+  90:	4b11      	ldr	r3, [pc, #68]	; (d8 <port_init+0x6c>)
+  92:	681b      	ldr	r3, [r3, #0]
+  94:	3301      	adds	r3, #1
+  96:	4a10      	ldr	r2, [pc, #64]	; (d8 <port_init+0x6c>)
+  98:	6013      	str	r3, [r2, #0]
+  9a:	e019      	b.n	d0 <port_init+0x64>
+  9c:	2300      	movs	r3, #0
+  9e:	81fb      	strh	r3, [r7, #14]
+  a0:	e009      	b.n	b6 <port_init+0x4a>
+  a2:	687b      	ldr	r3, [r7, #4]
+  a4:	689a      	ldr	r2, [r3, #8]
+  a6:	89fb      	ldrh	r3, [r7, #14]
+  a8:	009b      	lsls	r3, r3, #2
+  aa:	4413      	add	r3, r2
+  ac:	681b      	ldr	r3, [r3, #0]
+  ae:	60bb      	str	r3, [r7, #8]
+  b0:	89fb      	ldrh	r3, [r7, #14]
+  b2:	3301      	adds	r3, #1
+  b4:	81fb      	strh	r3, [r7, #14]
+  b6:	687b      	ldr	r3, [r7, #4]
+  b8:	889b      	ldrh	r3, [r3, #4]
+  ba:	89fa      	ldrh	r2, [r7, #14]
+  bc:	429a      	cmp	r2, r3
+  be:	d3f0      	bcc.n	a2 <port_init+0x36>
+  c0:	4b07      	ldr	r3, [pc, #28]	; (e0 <port_init+0x74>)
+  c2:	2201      	movs	r2, #1
+  c4:	701a      	strb	r2, [r3, #0]
+  c6:	4b07      	ldr	r3, [pc, #28]	; (e4 <port_init+0x78>)
+  c8:	681b      	ldr	r3, [r3, #0]
+  ca:	3301      	adds	r3, #1
+  cc:	4a05      	ldr	r2, [pc, #20]	; (e4 <port_init+0x78>)
+  ce:	6013      	str	r3, [r2, #0]
+  d0:	3714      	adds	r7, #20
+  d2:	46bd      	mov	sp, r7
+  d4:	bc80      	pop	{r7}
+  d6:	4770      	bx	lr
+  d8:	20000000 	.word	0x20000000
+  dc:	504f5254 	.word	0x504f5254
+  e0:	20000004 	.word	0x20000004
+  e4:	20000008 	.word	0x20000008
+
+000000e8 <port_get_status>:
+  e8:	b480      	push	{r7}
+  ea:	af00      	add	r7, sp, #0
+  ec:	4b09      	ldr	r3, [pc, #36]	; (114 <port_get_status+0x2c>)
+  ee:	781b      	ldrb	r3, [r3, #0]
+  f0:	f083 0301 	eor.w	r3, r3, #1
+  f4:	b2db      	uxtb	r3, r3
+  f6:	2b00      	cmp	r3, #0
+  f8:	d001      	beq.n	fe <port_get_status+0x16>
+  fa:	2300      	movs	r3, #0
+  fc:	e006      	b.n	10c <port_get_status+0x24>
+  fe:	4b06      	ldr	r3, [pc, #24]	; (118 <port_get_status+0x30>)
+ 100:	681b      	ldr	r3, [r3, #0]
+ 102:	3301      	adds	r3, #1
+ 104:	4a04      	ldr	r2, [pc, #16]	; (118 <port_get_status+0x30>)
+ 106:	6013      	str	r3, [r2, #0]
+ 108:	4b03      	ldr	r3, [pc, #12]	; (118 <port_get_status+0x30>)
+ 10a:	681b      	ldr	r3, [r3, #0]
+ 10c:	4618      	mov	r0, r3
+ 10e:	46bd      	mov	sp, r7
+ 110:	bc80      	pop	{r7}
+ 112:	4770      	bx	lr
+ 114:	20000004 	.word	0x20000004
+ 118:	20000008 	.word	0x20000008
+
+0000011c <port_get_errors>:
+ 11c:	b480      	push	{r7}
+ 11e:	af00      	add	r7, sp, #0
+ 120:	4b02      	ldr	r3, [pc, #8]	; (12c <port_get_errors+0x10>)
+ 122:	681b      	ldr	r3, [r3, #0]
+ 124:	4618      	mov	r0, r3
+ 126:	46bd      	mov	sp, r7
+ 128:	bc80      	pop	{r7}
+ 12a:	4770      	bx	lr
+ 12c:	20000000 	.word	0x20000000
+
+00000130 <main>:
+ 130:	b580      	push	{r7, lr}
+ 132:	b082      	sub	sp, #8
+ 134:	af00      	add	r7, sp, #0
+ 136:	4804      	ldr	r0, [pc, #16]	; (148 <main+0x18>)
+ 138:	f7ff ff98 	bl	6c <port_init>
+ 13c:	f7ff ffd4 	bl	e8 <port_get_status>
+ 140:	6078      	str	r0, [r7, #4]
+ 142:	be00      	bkpt	0x0000
+ 144:	e7fd      	b.n	142 <main+0x12>
+ 146:	bf00      	nop
+ 148:	00000158 	.word	0x00000158
+
+0000014c <pin_modes>:
+ 14c:	00000001 00000001 00000002              ............
+
+00000158 <port_config>:
+ 158:	504f5254 00000003 0000014c              TROP....L...

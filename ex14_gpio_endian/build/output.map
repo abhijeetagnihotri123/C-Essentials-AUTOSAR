@@ -1,0 +1,193 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/gpio_endian_demo.o
+ .group         0x0000000000000000        0xc build/src/gpio_endian_demo.o
+ .group         0x0000000000000000        0xc build/src/gpio_endian_demo.o
+ .group         0x0000000000000000        0xc build/src/gpio_endian_demo.o
+ .group         0x0000000000000000        0xc build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/gpio_endian_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000       0x3a build/src/main.o
+ .debug_macro   0x0000000000000000      0x106 build/src/main.o
+ .debug_macro   0x0000000000000000       0x17 build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+SRAM             0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/gpio_endian_demo.o
+LOAD build/src/main.o
+
+.text           0x0000000000000000      0x5e4
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010       0x5c build/startup.o
+                0x0000000000000010                HardFault_Handler
+                0x0000000000000010                NMI_Handler
+                0x0000000000000010                Default_Handler
+                0x0000000000000016                Reset_Handler
+ .text          0x000000000000006c      0x55c build/src/gpio_endian_demo.o
+                0x00000000000005ac                gpio_endian_demo_run
+ .text          0x00000000000005c8       0x1c build/src/main.o
+                0x00000000000005c8                demo_complete
+                0x00000000000005d6                main
+ *(.text*)
+ *(.rodata)
+ *(.rodata*)
+
+.glue_7         0x00000000000005e4        0x0
+ .glue_7        0x00000000000005e4        0x0 linker stubs
+
+.glue_7t        0x00000000000005e4        0x0
+ .glue_7t       0x00000000000005e4        0x0 linker stubs
+
+.vfp11_veneer   0x00000000000005e4        0x0
+ .vfp11_veneer  0x00000000000005e4        0x0 linker stubs
+
+.v4_bx          0x00000000000005e4        0x0
+ .v4_bx         0x00000000000005e4        0x0 linker stubs
+
+.iplt           0x00000000000005e4        0x0
+ .iplt          0x00000000000005e4        0x0 build/startup.o
+
+.rel.dyn        0x00000000000005e4        0x0
+ .rel.iplt      0x00000000000005e4        0x0 build/startup.o
+
+.data           0x0000000020000000       0x11 load address 0x00000000000005e4
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000       0x11 build/src/gpio_endian_demo.o
+                0x0000000020000000                ref_uint8
+                0x0000000020000002                ref_uint16
+                0x0000000020000004                ref_uint32
+                0x0000000020000008                ref_sint8
+                0x000000002000000a                ref_sint16
+                0x000000002000000c                ref_sint32
+                0x0000000020000010                ref_boolean
+ .data          0x0000000020000011        0x0 build/src/main.o
+ *(.data*)
+                0x0000000020000011                _edata = .
+
+.igot.plt       0x0000000020000014        0x0 load address 0x00000000000005f5
+ .igot.plt      0x0000000020000014        0x0 build/startup.o
+
+.bss            0x0000000020000014       0x91 load address 0x00000000000005f5
+                0x0000000020000014                _sbss = .
+ *(.bss)
+ .bss           0x0000000020000014        0x0 build/startup.o
+ .bss           0x0000000020000014       0x91 build/src/gpio_endian_demo.o
+                0x0000000020000014                demo_porta_snapshot
+                0x000000002000002c                demo_portb_snapshot
+                0x0000000020000044                demo_gpio_dir_before
+                0x0000000020000048                demo_gpio_dir_after
+                0x000000002000004c                demo_gpio_den_after
+                0x0000000020000050                demo_gpio_data_0xAA
+                0x0000000020000054                demo_gpio_data_0x55
+                0x0000000020000058                demo_gpio_data_0xF0
+                0x000000002000005c                demo_gpio_toggle_result
+                0x0000000020000060                demo_le_probe32
+                0x0000000020000064                demo_le_probe16
+                0x0000000020000066                demo_le_byte0
+                0x0000000020000067                demo_le_byte1
+                0x0000000020000068                demo_le_byte2
+                0x0000000020000069                demo_le_byte3
+                0x000000002000006c                demo_be_packed
+                0x0000000020000070                demo_bswap16_input
+                0x0000000020000072                demo_bswap16_result
+                0x0000000020000074                demo_bswap32_input
+                0x0000000020000078                demo_bswap32_result
+                0x000000002000007c                demo_can_frame_intel
+                0x0000000020000084                demo_can_frame_motorola
+                0x000000002000008c                demo_signal_extracted_intel
+                0x000000002000008e                demo_signal_extracted_motorola
+                0x0000000020000090                demo_signals_match
+                0x0000000020000094                demo_ecu_native
+                0x000000002000009c                demo_ecu_network
+                0x00000000200000a4                demo_ecu_pack_ok
+ .bss           0x00000000200000a5        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x00000000200000a5                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex11_gpio_endian.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0xa96
+ .debug_info    0x0000000000000000      0x131 build/startup.o
+ .debug_info    0x0000000000000131      0x8cd build/src/gpio_endian_demo.o
+ .debug_info    0x00000000000009fe       0x98 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x2fc
+ .debug_abbrev  0x0000000000000000       0xcb build/startup.o
+ .debug_abbrev  0x00000000000000cb      0x1ce build/src/gpio_endian_demo.o
+ .debug_abbrev  0x0000000000000299       0x63 build/src/main.o
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/gpio_endian_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000     0x1005
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x3b build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000df7       0x3a build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000e31       0x3a build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000e6b      0x106 build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000f71       0x17 build/src/gpio_endian_demo.o
+ .debug_macro   0x0000000000000f88       0x49 build/src/main.o
+ .debug_macro   0x0000000000000fd1       0x34 build/src/main.o
+
+.debug_line     0x0000000000000000      0x549
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac      0x402 build/src/gpio_endian_demo.o
+ .debug_line    0x00000000000004ae       0x9b build/src/main.o
+
+.debug_str      0x0000000000000000     0x4414
+ .debug_str     0x0000000000000000     0x359d build/startup.o
+                                       0x3700 (size before relaxing)
+ .debug_str     0x000000000000359d      0xe59 build/src/gpio_endian_demo.o
+                                       0x3af5 (size before relaxing)
+ .debug_str     0x00000000000043f6       0x1e build/src/main.o
+                                       0x35d7 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/gpio_endian_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/gpio_endian_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/main.o
+
+.debug_frame    0x0000000000000000      0x2b8
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048      0x224 build/src/gpio_endian_demo.o
+ .debug_frame   0x000000000000026c       0x4c build/src/main.o

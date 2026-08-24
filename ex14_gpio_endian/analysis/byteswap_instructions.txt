@@ -1,0 +1,5 @@
+0000006c <bswap16>:
+  78:	ba5b      	rev16	r3, r3
+00000086 <bswap32>:
+ 3e4:	f7ff fe42 	bl	6c <bswap16>
+ 3fc:	f7ff fe43 	bl	86 <bswap32>

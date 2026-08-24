@@ -1,0 +1,9 @@
+000000f4 l    d  .appl_code	00000000 .appl_code
+00000108 l    d  .appl_const	00000000 .appl_const
+20000000 l    d  .appl_code_fast	00000000 .appl_code_fast
+00000098 l     F .text	00000008 __fast_function_veneer
+20000018 l     F .appl_code_fast	00000008 __uart_print_veneer
+20000000 g     F .appl_code_fast	00000014 fast_function
+00000108 g     O .appl_const	00000004 config_value
+20000020 g     O .bss	00000004 counter
+000000f4 g     F .appl_code	00000014 normal_function

@@ -1,0 +1,204 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/defensive_demo.o
+ .group         0x0000000000000000        0xc build/src/defensive_demo.o
+ .group         0x0000000000000000        0xc build/src/defensive_demo.o
+ .group         0x0000000000000000        0xc build/src/defensive_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/defensive_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000       0x3a build/src/main.o
+ .debug_macro   0x0000000000000000       0x64 build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+SRAM             0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/defensive_demo.o
+LOAD build/src/main.o
+
+.text           0x0000000000000000      0xf5c
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010       0x5c build/startup.o
+                0x0000000000000010                HardFault_Handler
+                0x0000000000000010                NMI_Handler
+                0x0000000000000010                Default_Handler
+                0x0000000000000016                Reset_Handler
+ .text          0x000000000000006c      0xeb8 build/src/defensive_demo.o
+                0x0000000000000efc                defensive_demo_run
+ .text          0x0000000000000f24       0x1c build/src/main.o
+                0x0000000000000f24                demo_complete
+                0x0000000000000f32                main
+ *(.text*)
+ *(.rodata)
+ .rodata        0x0000000000000f40       0x1c build/src/defensive_demo.o
+ *(.rodata*)
+
+.glue_7         0x0000000000000f5c        0x0
+ .glue_7        0x0000000000000f5c        0x0 linker stubs
+
+.glue_7t        0x0000000000000f5c        0x0
+ .glue_7t       0x0000000000000f5c        0x0 linker stubs
+
+.vfp11_veneer   0x0000000000000f5c        0x0
+ .vfp11_veneer  0x0000000000000f5c        0x0 linker stubs
+
+.v4_bx          0x0000000000000f5c        0x0
+ .v4_bx         0x0000000000000f5c        0x0 linker stubs
+
+.iplt           0x0000000000000f5c        0x0
+ .iplt          0x0000000000000f5c        0x0 build/startup.o
+
+.rel.dyn        0x0000000000000f5c        0x0
+ .rel.iplt      0x0000000000000f5c        0x0 build/startup.o
+
+.data           0x0000000020000000       0x39 load address 0x0000000000000f5c
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000       0x39 build/src/defensive_demo.o
+                0x0000000020000000                ref_uint8
+                0x0000000020000002                ref_uint16
+                0x0000000020000004                ref_uint32
+                0x0000000020000008                ref_sint8
+                0x000000002000000a                ref_sint16
+                0x000000002000000c                ref_sint32
+                0x0000000020000010                ref_boolean
+                0x0000000020000011                demo_valid_ptr_result
+                0x0000000020000014                demo_sensor_good
+                0x000000002000001a                demo_range_good
+                0x000000002000001b                demo_fsm_state_in
+                0x000000002000001c                demo_safe_array
+                0x000000002000002c                demo_can_pdu
+                0x0000000020000038                demo_can_send_good
+ .data          0x0000000020000039        0x0 build/src/main.o
+ *(.data*)
+                0x0000000020000039                _edata = .
+
+.igot.plt       0x000000002000003c        0x0 load address 0x0000000000000f95
+ .igot.plt      0x000000002000003c        0x0 build/startup.o
+
+.bss            0x000000002000003c       0xa1 load address 0x0000000000000f95
+                0x000000002000003c                _sbss = .
+ *(.bss)
+ .bss           0x000000002000003c        0x0 build/startup.o
+ .bss           0x000000002000003c       0xa1 build/src/defensive_demo.o
+                0x000000002000003c                g_det_records
+                0x000000002000006c                g_det_record_count
+                0x000000002000006d                demo_null_ptr_caught
+                0x000000002000006e                demo_null_det_triggered
+                0x000000002000006f                demo_range_bad_low
+                0x0000000020000070                demo_range_bad_high
+                0x0000000020000071                demo_range_det_count
+                0x0000000020000072                demo_accepted_value
+                0x0000000020000074                demo_u8_add_overflow
+                0x0000000020000080                demo_u16_mul_overflow
+                0x000000002000008c                demo_s16_sub_underflow
+                0x0000000020000098                demo_u32_accumulate
+                0x00000000200000a4                demo_narrow_bad_result
+                0x00000000200000a6                demo_narrow_good_result
+                0x00000000200000a8                demo_mixed_sign_bad
+                0x00000000200000ac                demo_mixed_sign_safe
+                0x00000000200000b0                demo_controlling_expr_ok
+                0x00000000200000b4                demo_composite_bad
+                0x00000000200000b8                demo_composite_good
+                0x00000000200000bc                demo_switch_missing_default
+                0x00000000200000bd                demo_switch_with_default
+                0x00000000200000be                demo_switch_det_on_default
+                0x00000000200000bf                demo_switch_all_enums
+                0x00000000200000c0                demo_fsm_state_out
+                0x00000000200000c4                demo_bool_check_if
+                0x00000000200000c8                demo_bool_check_while
+                0x00000000200000ca                demo_non_bool_control_risk
+                0x00000000200000cb                demo_bool_control_safe
+                0x00000000200000cc                demo_bounds_normal
+                0x00000000200000d0                demo_bounds_edge
+                0x00000000200000d4                demo_bounds_overflow
+                0x00000000200000d8                demo_can_send_null_ptr
+                0x00000000200000d9                demo_can_send_bad_dlc
+                0x00000000200000da                demo_can_send_bad_id
+                0x00000000200000db                demo_api_det_total
+ .bss           0x00000000200000dd        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x00000000200000dd                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex12_defensive_misra.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0xe7c
+ .debug_info    0x0000000000000000      0x131 build/startup.o
+ .debug_info    0x0000000000000131      0xcb3 build/src/defensive_demo.o
+ .debug_info    0x0000000000000de4       0x98 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x31b
+ .debug_abbrev  0x0000000000000000       0xcb build/startup.o
+ .debug_abbrev  0x00000000000000cb      0x1ed build/src/defensive_demo.o
+ .debug_abbrev  0x00000000000002b8       0x63 build/src/main.o
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/defensive_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000      0xf80
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x6d build/src/defensive_demo.o
+ .debug_macro   0x0000000000000e29       0x3a build/src/defensive_demo.o
+ .debug_macro   0x0000000000000e63       0x3a build/src/defensive_demo.o
+ .debug_macro   0x0000000000000e9d       0x64 build/src/defensive_demo.o
+ .debug_macro   0x0000000000000f01       0x4b build/src/main.o
+ .debug_macro   0x0000000000000f4c       0x34 build/src/main.o
+
+.debug_line     0x0000000000000000      0x67c
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac      0x53f build/src/defensive_demo.o
+ .debug_line    0x00000000000005eb       0x91 build/src/main.o
+
+.debug_str      0x0000000000000000     0x41f3
+ .debug_str     0x0000000000000000     0x35a1 build/startup.o
+                                       0x3704 (size before relaxing)
+ .debug_str     0x00000000000035a1      0xc34 build/src/defensive_demo.o
+                                       0x38f1 (size before relaxing)
+ .debug_str     0x00000000000041d5       0x1e build/src/main.o
+                                       0x3093 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/defensive_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/defensive_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/main.o
+
+.debug_frame    0x0000000000000000      0x350
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048      0x2bc build/src/defensive_demo.o
+ .debug_frame   0x0000000000000304       0x4c build/src/main.o

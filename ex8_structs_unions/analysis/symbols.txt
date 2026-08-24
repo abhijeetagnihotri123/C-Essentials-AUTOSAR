@@ -1,0 +1,63 @@
+
+build/ex6_structs_unions.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .data	00000000 .data
+20000014 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 struct_demo.c
+00000000 l    df *ABS*	00000000 main.c
+20000038 g     O .bss	0000000c demo_bad
+00000010  w    F .text	00000006 HardFault_Handler
+0000006c g     F .text	000002f8 struct_demo_run
+2000000a g     O .data	00000002 ref_sint16
+20000002 g     O .data	00000002 ref_uint16
+00000010  w    F .text	00000006 NMI_Handler
+2000005c g     O .bss	00000004 demo_sizeof_packed
+20000014 g       .bss	00000000 _sbss
+20000058 g     O .bss	00000004 demo_sizeof_good
+20000064 g     O .bss	00000004 demo_offsetof_timestamp_good
+00000364 g     F .text	0000000e demo_complete
+20000054 g     O .bss	00000004 demo_sizeof_bad
+20000018 g     O .bss	0000000c demo_pdu
+20000014 g     O .bss	00000004 hw_can_status_reg
+20000000 g       .data	00000000 _sdata
+20000074 g     O .bss	00000004 demo_raw_after_bit_write
+2000007d g     O .bss	00000001 demo_input_pin_count
+00000380 g     O .text	00000018 Port_PinConfig
+2000006c g     O .bss	00000001 demo_pin_cfg_bits
+20000078 g     O .bss	00000004 demo_rx_err_after_raw_write
+20000081 g       .bss	00000000 _ebss
+00000016 g     F .text	00000056 Reset_Handler
+00000000 g     O .text	00000010 vector_table
+20000068 g     O .bss	00000004 demo_can_status_bits
+20000004 g     O .data	00000004 ref_uint32
+20000070 g     O .bss	00000004 demo_status_reg
+00000398 g     O .text	00000018 Can_RxMsgTable
+00000010 g     F .text	00000006 Default_Handler
+2000000c g     O .data	00000004 ref_sint32
+2000007e g     O .bss	00000002 demo_found_obd_id
+20000008 g     O .data	00000001 ref_sint8
+00000372 g     F .text	0000000e main
+20000010 g     O .data	00000001 ref_boolean
+20000000 g     O .data	00000001 ref_uint8
+20000060 g     O .bss	00000004 demo_offsetof_timestamp_bad
+20010000 g       .bss	00000000 _estack
+20000011 g       .data	00000000 _edata
+20000024 g     O .bss	00000012 demo_can_config
+2000004c g     O .bss	00000008 demo_packed
+2000007c g     O .bss	00000001 demo_output_pin_count
+20000080 g     O .bss	00000001 demo_can_rx_dlc_sum
+20000044 g     O .bss	00000008 demo_good
+
+

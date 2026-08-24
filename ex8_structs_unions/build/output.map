@@ -1,0 +1,184 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/startup.o
+ .group         0x0000000000000000        0xc build/src/struct_demo.o
+ .group         0x0000000000000000        0xc build/src/struct_demo.o
+ .group         0x0000000000000000        0xc build/src/struct_demo.o
+ .group         0x0000000000000000        0xc build/src/struct_demo.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/struct_demo.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .group         0x0000000000000000        0xc build/src/main.o
+ .debug_macro   0x0000000000000000      0xa54 build/src/main.o
+ .debug_macro   0x0000000000000000       0x3a build/src/main.o
+ .debug_macro   0x0000000000000000       0x12 build/src/main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000040000 xr
+SRAM             0x0000000020000000 0x0000000000010000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/src/struct_demo.o
+LOAD build/src/main.o
+
+.text           0x0000000000000000      0x3b0
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000       0x10 build/startup.o
+                0x0000000000000000                vector_table
+ *(.text)
+ .text          0x0000000000000010       0x5c build/startup.o
+                0x0000000000000010                HardFault_Handler
+                0x0000000000000010                NMI_Handler
+                0x0000000000000010                Default_Handler
+                0x0000000000000016                Reset_Handler
+ .text          0x000000000000006c      0x2f8 build/src/struct_demo.o
+                0x000000000000006c                struct_demo_run
+ .text          0x0000000000000364       0x1c build/src/main.o
+                0x0000000000000364                demo_complete
+                0x0000000000000372                main
+ *(.text*)
+ *(.rodata)
+ .rodata        0x0000000000000380       0x30 build/src/struct_demo.o
+                0x0000000000000380                Port_PinConfig
+                0x0000000000000398                Can_RxMsgTable
+ *(.rodata*)
+
+.glue_7         0x00000000000003b0        0x0
+ .glue_7        0x00000000000003b0        0x0 linker stubs
+
+.glue_7t        0x00000000000003b0        0x0
+ .glue_7t       0x00000000000003b0        0x0 linker stubs
+
+.vfp11_veneer   0x00000000000003b0        0x0
+ .vfp11_veneer  0x00000000000003b0        0x0 linker stubs
+
+.v4_bx          0x00000000000003b0        0x0
+ .v4_bx         0x00000000000003b0        0x0 linker stubs
+
+.iplt           0x00000000000003b0        0x0
+ .iplt          0x00000000000003b0        0x0 build/startup.o
+
+.rel.dyn        0x00000000000003b0        0x0
+ .rel.iplt      0x00000000000003b0        0x0 build/startup.o
+
+.data           0x0000000020000000       0x11 load address 0x00000000000003b0
+                0x0000000020000000                _sdata = .
+ *(.data)
+ .data          0x0000000020000000        0x0 build/startup.o
+ .data          0x0000000020000000       0x11 build/src/struct_demo.o
+                0x0000000020000000                ref_uint8
+                0x0000000020000002                ref_uint16
+                0x0000000020000004                ref_uint32
+                0x0000000020000008                ref_sint8
+                0x000000002000000a                ref_sint16
+                0x000000002000000c                ref_sint32
+                0x0000000020000010                ref_boolean
+ .data          0x0000000020000011        0x0 build/src/main.o
+ *(.data*)
+                0x0000000020000011                _edata = .
+
+.igot.plt       0x0000000020000014        0x0 load address 0x00000000000003c1
+ .igot.plt      0x0000000020000014        0x0 build/startup.o
+
+.bss            0x0000000020000014       0x6d load address 0x00000000000003c1
+                0x0000000020000014                _sbss = .
+ *(.bss)
+ .bss           0x0000000020000014        0x0 build/startup.o
+ .bss           0x0000000020000014       0x6d build/src/struct_demo.o
+                0x0000000020000014                hw_can_status_reg
+                0x0000000020000018                demo_pdu
+                0x0000000020000024                demo_can_config
+                0x0000000020000038                demo_bad
+                0x0000000020000044                demo_good
+                0x000000002000004c                demo_packed
+                0x0000000020000054                demo_sizeof_bad
+                0x0000000020000058                demo_sizeof_good
+                0x000000002000005c                demo_sizeof_packed
+                0x0000000020000060                demo_offsetof_timestamp_bad
+                0x0000000020000064                demo_offsetof_timestamp_good
+                0x0000000020000068                demo_can_status_bits
+                0x000000002000006c                demo_pin_cfg_bits
+                0x0000000020000070                demo_status_reg
+                0x0000000020000074                demo_raw_after_bit_write
+                0x0000000020000078                demo_rx_err_after_raw_write
+                0x000000002000007c                demo_output_pin_count
+                0x000000002000007d                demo_input_pin_count
+                0x000000002000007e                demo_found_obd_id
+                0x0000000020000080                demo_can_rx_dlc_sum
+ .bss           0x0000000020000081        0x0 build/src/main.o
+ *(.bss*)
+ *(COMMON)
+                0x0000000020000081                _ebss = .
+                0x0000000020010000                _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+OUTPUT(build/ex6_structs_unions.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x8d7
+ .debug_info    0x0000000000000000      0x131 build/startup.o
+ .debug_info    0x0000000000000131      0x70e build/src/struct_demo.o
+ .debug_info    0x000000000000083f       0x98 build/src/main.o
+
+.debug_abbrev   0x0000000000000000      0x212
+ .debug_abbrev  0x0000000000000000       0xcb build/startup.o
+ .debug_abbrev  0x00000000000000cb       0xe4 build/src/struct_demo.o
+ .debug_abbrev  0x00000000000001af       0x63 build/src/main.o
+
+.debug_aranges  0x0000000000000000       0x60
+ .debug_aranges
+                0x0000000000000000       0x20 build/startup.o
+ .debug_aranges
+                0x0000000000000020       0x20 build/src/struct_demo.o
+ .debug_aranges
+                0x0000000000000040       0x20 build/src/main.o
+
+.debug_macro    0x0000000000000000      0xef6
+ .debug_macro   0x0000000000000000       0x1a build/startup.o
+ .debug_macro   0x000000000000001a      0xa54 build/startup.o
+ .debug_macro   0x0000000000000a6e      0x34e build/startup.o
+ .debug_macro   0x0000000000000dbc       0x36 build/src/struct_demo.o
+ .debug_macro   0x0000000000000df2       0x3a build/src/struct_demo.o
+ .debug_macro   0x0000000000000e2c       0x3a build/src/struct_demo.o
+ .debug_macro   0x0000000000000e66       0x12 build/src/struct_demo.o
+ .debug_macro   0x0000000000000e78       0x4a build/src/main.o
+ .debug_macro   0x0000000000000ec2       0x34 build/src/main.o
+
+.debug_line     0x0000000000000000      0x276
+ .debug_line    0x0000000000000000       0xac build/startup.o
+ .debug_line    0x00000000000000ac      0x12f build/src/struct_demo.o
+ .debug_line    0x00000000000001db       0x9b build/src/main.o
+
+.debug_str      0x0000000000000000     0x3ba4
+ .debug_str     0x0000000000000000     0x359f build/startup.o
+                                       0x3702 (size before relaxing)
+ .debug_str     0x000000000000359f      0x5d8 build/src/struct_demo.o
+                                       0x3284 (size before relaxing)
+ .debug_str     0x0000000000003b77       0x2d build/src/main.o
+                                       0x2e17 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 build/startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 build/src/struct_demo.o
+ .comment       0x0000000000000033       0x34 build/src/main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d build/startup.o
+ .ARM.attributes
+                0x000000000000002d       0x2d build/src/struct_demo.o
+ .ARM.attributes
+                0x000000000000005a       0x2d build/src/main.o
+
+.debug_frame    0x0000000000000000       0xcc
+ .debug_frame   0x0000000000000000       0x48 build/startup.o
+ .debug_frame   0x0000000000000048       0x38 build/src/struct_demo.o
+ .debug_frame   0x0000000000000080       0x4c build/src/main.o

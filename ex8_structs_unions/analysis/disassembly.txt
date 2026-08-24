@@ -1,0 +1,411 @@
+
+build/ex6_structs_unions.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <vector_table>:
+   0:	00 00 01 20 17 00 00 00 11 00 00 00 11 00 00 00     ... ............
+
+00000010 <Default_Handler>:
+  10:	b480      	push	{r7}
+  12:	af00      	add	r7, sp, #0
+  14:	e7fe      	b.n	14 <Default_Handler+0x4>
+
+00000016 <Reset_Handler>:
+  16:	b580      	push	{r7, lr}
+  18:	b082      	sub	sp, #8
+  1a:	af00      	add	r7, sp, #0
+  1c:	4b0f      	ldr	r3, [pc, #60]	; (5c <Reset_Handler+0x46>)
+  1e:	607b      	str	r3, [r7, #4]
+  20:	4b0f      	ldr	r3, [pc, #60]	; (60 <Reset_Handler+0x4a>)
+  22:	603b      	str	r3, [r7, #0]
+  24:	e007      	b.n	36 <Reset_Handler+0x20>
+  26:	687a      	ldr	r2, [r7, #4]
+  28:	1d13      	adds	r3, r2, #4
+  2a:	607b      	str	r3, [r7, #4]
+  2c:	683b      	ldr	r3, [r7, #0]
+  2e:	1d19      	adds	r1, r3, #4
+  30:	6039      	str	r1, [r7, #0]
+  32:	6812      	ldr	r2, [r2, #0]
+  34:	601a      	str	r2, [r3, #0]
+  36:	683b      	ldr	r3, [r7, #0]
+  38:	4a08      	ldr	r2, [pc, #32]	; (5c <Reset_Handler+0x46>)
+  3a:	4293      	cmp	r3, r2
+  3c:	d3f3      	bcc.n	26 <Reset_Handler+0x10>
+  3e:	4b09      	ldr	r3, [pc, #36]	; (64 <Reset_Handler+0x4e>)
+  40:	603b      	str	r3, [r7, #0]
+  42:	e004      	b.n	4e <Reset_Handler+0x38>
+  44:	683b      	ldr	r3, [r7, #0]
+  46:	1d1a      	adds	r2, r3, #4
+  48:	603a      	str	r2, [r7, #0]
+  4a:	2200      	movs	r2, #0
+  4c:	601a      	str	r2, [r3, #0]
+  4e:	683b      	ldr	r3, [r7, #0]
+  50:	4a05      	ldr	r2, [pc, #20]	; (68 <Reset_Handler+0x52>)
+  52:	4293      	cmp	r3, r2
+  54:	d3f6      	bcc.n	44 <Reset_Handler+0x2e>
+  56:	f000 f98c 	bl	372 <main>
+  5a:	e7fe      	b.n	5a <Reset_Handler+0x44>
+  5c:	20000011 	.word	0x20000011
+  60:	20000000 	.word	0x20000000
+  64:	20000014 	.word	0x20000014
+  68:	20000081 	.word	0x20000081
+
+0000006c <struct_demo_run>:
+  6c:	b480      	push	{r7}
+  6e:	b083      	sub	sp, #12
+  70:	af00      	add	r7, sp, #0
+  72:	4ba4      	ldr	r3, [pc, #656]	; (304 <struct_demo_run+0x298>)
+  74:	f44f 72d1 	mov.w	r2, #418	; 0x1a2
+  78:	801a      	strh	r2, [r3, #0]
+  7a:	4ba2      	ldr	r3, [pc, #648]	; (304 <struct_demo_run+0x298>)
+  7c:	2204      	movs	r2, #4
+  7e:	709a      	strb	r2, [r3, #2]
+  80:	4ba0      	ldr	r3, [pc, #640]	; (304 <struct_demo_run+0x298>)
+  82:	2203      	movs	r2, #3
+  84:	70da      	strb	r2, [r3, #3]
+  86:	4b9f      	ldr	r3, [pc, #636]	; (304 <struct_demo_run+0x298>)
+  88:	22de      	movs	r2, #222	; 0xde
+  8a:	711a      	strb	r2, [r3, #4]
+  8c:	4b9d      	ldr	r3, [pc, #628]	; (304 <struct_demo_run+0x298>)
+  8e:	22ad      	movs	r2, #173	; 0xad
+  90:	715a      	strb	r2, [r3, #5]
+  92:	4b9c      	ldr	r3, [pc, #624]	; (304 <struct_demo_run+0x298>)
+  94:	22be      	movs	r2, #190	; 0xbe
+  96:	719a      	strb	r2, [r3, #6]
+  98:	4b9a      	ldr	r3, [pc, #616]	; (304 <struct_demo_run+0x298>)
+  9a:	22ef      	movs	r2, #239	; 0xef
+  9c:	71da      	strb	r2, [r3, #7]
+  9e:	4b9a      	ldr	r3, [pc, #616]	; (308 <struct_demo_run+0x29c>)
+  a0:	2202      	movs	r2, #2
+  a2:	701a      	strb	r2, [r3, #0]
+  a4:	4b98      	ldr	r3, [pc, #608]	; (308 <struct_demo_run+0x29c>)
+  a6:	2200      	movs	r2, #0
+  a8:	709a      	strb	r2, [r3, #2]
+  aa:	4b97      	ldr	r3, [pc, #604]	; (308 <struct_demo_run+0x29c>)
+  ac:	f44f 72fa 	mov.w	r2, #500	; 0x1f4
+  b0:	809a      	strh	r2, [r3, #4]
+  b2:	4b95      	ldr	r3, [pc, #596]	; (308 <struct_demo_run+0x29c>)
+  b4:	224b      	movs	r2, #75	; 0x4b
+  b6:	719a      	strb	r2, [r3, #6]
+  b8:	4b93      	ldr	r3, [pc, #588]	; (308 <struct_demo_run+0x29c>)
+  ba:	2201      	movs	r2, #1
+  bc:	71da      	strb	r2, [r3, #7]
+  be:	4b92      	ldr	r3, [pc, #584]	; (308 <struct_demo_run+0x29c>)
+  c0:	2210      	movs	r2, #16
+  c2:	721a      	strb	r2, [r3, #8]
+  c4:	4b90      	ldr	r3, [pc, #576]	; (308 <struct_demo_run+0x29c>)
+  c6:	2208      	movs	r2, #8
+  c8:	725a      	strb	r2, [r3, #9]
+  ca:	4b8f      	ldr	r3, [pc, #572]	; (308 <struct_demo_run+0x29c>)
+  cc:	2201      	movs	r2, #1
+  ce:	729a      	strb	r2, [r3, #10]
+  d0:	4b8d      	ldr	r3, [pc, #564]	; (308 <struct_demo_run+0x29c>)
+  d2:	22fa      	movs	r2, #250	; 0xfa
+  d4:	819a      	strh	r2, [r3, #12]
+  d6:	4b8c      	ldr	r3, [pc, #560]	; (308 <struct_demo_run+0x29c>)
+  d8:	2250      	movs	r2, #80	; 0x50
+  da:	739a      	strb	r2, [r3, #14]
+  dc:	4b8a      	ldr	r3, [pc, #552]	; (308 <struct_demo_run+0x29c>)
+  de:	2202      	movs	r2, #2
+  e0:	73da      	strb	r2, [r3, #15]
+  e2:	4b89      	ldr	r3, [pc, #548]	; (308 <struct_demo_run+0x29c>)
+  e4:	2208      	movs	r2, #8
+  e6:	741a      	strb	r2, [r3, #16]
+  e8:	4b87      	ldr	r3, [pc, #540]	; (308 <struct_demo_run+0x29c>)
+  ea:	2204      	movs	r2, #4
+  ec:	745a      	strb	r2, [r3, #17]
+  ee:	4b87      	ldr	r3, [pc, #540]	; (30c <struct_demo_run+0x2a0>)
+  f0:	22aa      	movs	r2, #170	; 0xaa
+  f2:	701a      	strb	r2, [r3, #0]
+  f4:	4b85      	ldr	r3, [pc, #532]	; (30c <struct_demo_run+0x2a0>)
+  f6:	f241 2234 	movw	r2, #4660	; 0x1234
+  fa:	805a      	strh	r2, [r3, #2]
+  fc:	4b83      	ldr	r3, [pc, #524]	; (30c <struct_demo_run+0x2a0>)
+  fe:	22bb      	movs	r2, #187	; 0xbb
+ 100:	711a      	strb	r2, [r3, #4]
+ 102:	4b82      	ldr	r3, [pc, #520]	; (30c <struct_demo_run+0x2a0>)
+ 104:	4a82      	ldr	r2, [pc, #520]	; (310 <struct_demo_run+0x2a4>)
+ 106:	609a      	str	r2, [r3, #8]
+ 108:	4b82      	ldr	r3, [pc, #520]	; (314 <struct_demo_run+0x2a8>)
+ 10a:	4a81      	ldr	r2, [pc, #516]	; (310 <struct_demo_run+0x2a4>)
+ 10c:	601a      	str	r2, [r3, #0]
+ 10e:	4b81      	ldr	r3, [pc, #516]	; (314 <struct_demo_run+0x2a8>)
+ 110:	f241 2234 	movw	r2, #4660	; 0x1234
+ 114:	809a      	strh	r2, [r3, #4]
+ 116:	4b7f      	ldr	r3, [pc, #508]	; (314 <struct_demo_run+0x2a8>)
+ 118:	22aa      	movs	r2, #170	; 0xaa
+ 11a:	719a      	strb	r2, [r3, #6]
+ 11c:	4b7d      	ldr	r3, [pc, #500]	; (314 <struct_demo_run+0x2a8>)
+ 11e:	22bb      	movs	r2, #187	; 0xbb
+ 120:	71da      	strb	r2, [r3, #7]
+ 122:	4b7d      	ldr	r3, [pc, #500]	; (318 <struct_demo_run+0x2ac>)
+ 124:	22aa      	movs	r2, #170	; 0xaa
+ 126:	701a      	strb	r2, [r3, #0]
+ 128:	4b7b      	ldr	r3, [pc, #492]	; (318 <struct_demo_run+0x2ac>)
+ 12a:	2200      	movs	r2, #0
+ 12c:	f042 0234 	orr.w	r2, r2, #52	; 0x34
+ 130:	705a      	strb	r2, [r3, #1]
+ 132:	2200      	movs	r2, #0
+ 134:	f042 0212 	orr.w	r2, r2, #18
+ 138:	709a      	strb	r2, [r3, #2]
+ 13a:	4b77      	ldr	r3, [pc, #476]	; (318 <struct_demo_run+0x2ac>)
+ 13c:	22bb      	movs	r2, #187	; 0xbb
+ 13e:	70da      	strb	r2, [r3, #3]
+ 140:	4b75      	ldr	r3, [pc, #468]	; (318 <struct_demo_run+0x2ac>)
+ 142:	4a73      	ldr	r2, [pc, #460]	; (310 <struct_demo_run+0x2a4>)
+ 144:	605a      	str	r2, [r3, #4]
+ 146:	4b75      	ldr	r3, [pc, #468]	; (31c <struct_demo_run+0x2b0>)
+ 148:	220c      	movs	r2, #12
+ 14a:	601a      	str	r2, [r3, #0]
+ 14c:	4b74      	ldr	r3, [pc, #464]	; (320 <struct_demo_run+0x2b4>)
+ 14e:	2208      	movs	r2, #8
+ 150:	601a      	str	r2, [r3, #0]
+ 152:	4b74      	ldr	r3, [pc, #464]	; (324 <struct_demo_run+0x2b8>)
+ 154:	2208      	movs	r2, #8
+ 156:	601a      	str	r2, [r3, #0]
+ 158:	4b73      	ldr	r3, [pc, #460]	; (328 <struct_demo_run+0x2bc>)
+ 15a:	2208      	movs	r2, #8
+ 15c:	601a      	str	r2, [r3, #0]
+ 15e:	4b73      	ldr	r3, [pc, #460]	; (32c <struct_demo_run+0x2c0>)
+ 160:	2200      	movs	r2, #0
+ 162:	601a      	str	r2, [r3, #0]
+ 164:	4a72      	ldr	r2, [pc, #456]	; (330 <struct_demo_run+0x2c4>)
+ 166:	7813      	ldrb	r3, [r2, #0]
+ 168:	f36f 0300 	bfc	r3, #0, #1
+ 16c:	7013      	strb	r3, [r2, #0]
+ 16e:	4a70      	ldr	r2, [pc, #448]	; (330 <struct_demo_run+0x2c4>)
+ 170:	7813      	ldrb	r3, [r2, #0]
+ 172:	f36f 0341 	bfc	r3, #1, #1
+ 176:	7013      	strb	r3, [r2, #0]
+ 178:	4a6d      	ldr	r2, [pc, #436]	; (330 <struct_demo_run+0x2c4>)
+ 17a:	7813      	ldrb	r3, [r2, #0]
+ 17c:	f043 0304 	orr.w	r3, r3, #4
+ 180:	7013      	strb	r3, [r2, #0]
+ 182:	4a6b      	ldr	r2, [pc, #428]	; (330 <struct_demo_run+0x2c4>)
+ 184:	7813      	ldrb	r3, [r2, #0]
+ 186:	f043 0308 	orr.w	r3, r3, #8
+ 18a:	7013      	strb	r3, [r2, #0]
+ 18c:	4a68      	ldr	r2, [pc, #416]	; (330 <struct_demo_run+0x2c4>)
+ 18e:	7813      	ldrb	r3, [r2, #0]
+ 190:	f36f 1304 	bfc	r3, #4, #1
+ 194:	7013      	strb	r3, [r2, #0]
+ 196:	4a66      	ldr	r2, [pc, #408]	; (330 <struct_demo_run+0x2c4>)
+ 198:	7813      	ldrb	r3, [r2, #0]
+ 19a:	f36f 1345 	bfc	r3, #5, #1
+ 19e:	7013      	strb	r3, [r2, #0]
+ 1a0:	4a63      	ldr	r2, [pc, #396]	; (330 <struct_demo_run+0x2c4>)
+ 1a2:	8813      	ldrh	r3, [r2, #0]
+ 1a4:	f36f 138f 	bfc	r3, #6, #10
+ 1a8:	8013      	strh	r3, [r2, #0]
+ 1aa:	4b61      	ldr	r3, [pc, #388]	; (330 <struct_demo_run+0x2c4>)
+ 1ac:	220c      	movs	r2, #12
+ 1ae:	709a      	strb	r2, [r3, #2]
+ 1b0:	4b5f      	ldr	r3, [pc, #380]	; (330 <struct_demo_run+0x2c4>)
+ 1b2:	2200      	movs	r2, #0
+ 1b4:	70da      	strb	r2, [r3, #3]
+ 1b6:	4a5f      	ldr	r2, [pc, #380]	; (334 <struct_demo_run+0x2c8>)
+ 1b8:	7813      	ldrb	r3, [r2, #0]
+ 1ba:	f043 0301 	orr.w	r3, r3, #1
+ 1be:	7013      	strb	r3, [r2, #0]
+ 1c0:	4a5c      	ldr	r2, [pc, #368]	; (334 <struct_demo_run+0x2c8>)
+ 1c2:	7813      	ldrb	r3, [r2, #0]
+ 1c4:	f36f 0342 	bfc	r3, #1, #2
+ 1c8:	7013      	strb	r3, [r2, #0]
+ 1ca:	4a5a      	ldr	r2, [pc, #360]	; (334 <struct_demo_run+0x2c8>)
+ 1cc:	7813      	ldrb	r3, [r2, #0]
+ 1ce:	2102      	movs	r1, #2
+ 1d0:	f361 03c4 	bfi	r3, r1, #3, #2
+ 1d4:	7013      	strb	r3, [r2, #0]
+ 1d6:	4a57      	ldr	r2, [pc, #348]	; (334 <struct_demo_run+0x2c8>)
+ 1d8:	7813      	ldrb	r3, [r2, #0]
+ 1da:	f043 0320 	orr.w	r3, r3, #32
+ 1de:	7013      	strb	r3, [r2, #0]
+ 1e0:	4a54      	ldr	r2, [pc, #336]	; (334 <struct_demo_run+0x2c8>)
+ 1e2:	7813      	ldrb	r3, [r2, #0]
+ 1e4:	f36f 1387 	bfc	r3, #6, #2
+ 1e8:	7013      	strb	r3, [r2, #0]
+ 1ea:	4b53      	ldr	r3, [pc, #332]	; (338 <struct_demo_run+0x2cc>)
+ 1ec:	2200      	movs	r2, #0
+ 1ee:	601a      	str	r2, [r3, #0]
+ 1f0:	4a51      	ldr	r2, [pc, #324]	; (338 <struct_demo_run+0x2cc>)
+ 1f2:	7813      	ldrb	r3, [r2, #0]
+ 1f4:	f043 0304 	orr.w	r3, r3, #4
+ 1f8:	7013      	strb	r3, [r2, #0]
+ 1fa:	4a4f      	ldr	r2, [pc, #316]	; (338 <struct_demo_run+0x2cc>)
+ 1fc:	7813      	ldrb	r3, [r2, #0]
+ 1fe:	f043 0308 	orr.w	r3, r3, #8
+ 202:	7013      	strb	r3, [r2, #0]
+ 204:	4b4c      	ldr	r3, [pc, #304]	; (338 <struct_demo_run+0x2cc>)
+ 206:	220c      	movs	r2, #12
+ 208:	709a      	strb	r2, [r3, #2]
+ 20a:	4b4b      	ldr	r3, [pc, #300]	; (338 <struct_demo_run+0x2cc>)
+ 20c:	681b      	ldr	r3, [r3, #0]
+ 20e:	4a4b      	ldr	r2, [pc, #300]	; (33c <struct_demo_run+0x2d0>)
+ 210:	6013      	str	r3, [r2, #0]
+ 212:	4b49      	ldr	r3, [pc, #292]	; (338 <struct_demo_run+0x2cc>)
+ 214:	4a4a      	ldr	r2, [pc, #296]	; (340 <struct_demo_run+0x2d4>)
+ 216:	601a      	str	r2, [r3, #0]
+ 218:	4b47      	ldr	r3, [pc, #284]	; (338 <struct_demo_run+0x2cc>)
+ 21a:	78db      	ldrb	r3, [r3, #3]
+ 21c:	461a      	mov	r2, r3
+ 21e:	4b49      	ldr	r3, [pc, #292]	; (344 <struct_demo_run+0x2d8>)
+ 220:	601a      	str	r2, [r3, #0]
+ 222:	4b49      	ldr	r3, [pc, #292]	; (348 <struct_demo_run+0x2dc>)
+ 224:	2200      	movs	r2, #0
+ 226:	601a      	str	r2, [r3, #0]
+ 228:	4a47      	ldr	r2, [pc, #284]	; (348 <struct_demo_run+0x2dc>)
+ 22a:	6813      	ldr	r3, [r2, #0]
+ 22c:	2105      	movs	r1, #5
+ 22e:	f361 4317 	bfi	r3, r1, #16, #8
+ 232:	6013      	str	r3, [r2, #0]
+ 234:	4a44      	ldr	r2, [pc, #272]	; (348 <struct_demo_run+0x2dc>)
+ 236:	6813      	ldr	r3, [r2, #0]
+ 238:	2102      	movs	r1, #2
+ 23a:	f361 631f 	bfi	r3, r1, #24, #8
+ 23e:	6013      	str	r3, [r2, #0]
+ 240:	4b42      	ldr	r3, [pc, #264]	; (34c <struct_demo_run+0x2e0>)
+ 242:	2200      	movs	r2, #0
+ 244:	701a      	strb	r2, [r3, #0]
+ 246:	4b42      	ldr	r3, [pc, #264]	; (350 <struct_demo_run+0x2e4>)
+ 248:	2200      	movs	r2, #0
+ 24a:	701a      	strb	r2, [r3, #0]
+ 24c:	2300      	movs	r3, #0
+ 24e:	71fb      	strb	r3, [r7, #7]
+ 250:	e01b      	b.n	28a <struct_demo_run+0x21e>
+ 252:	79fa      	ldrb	r2, [r7, #7]
+ 254:	493f      	ldr	r1, [pc, #252]	; (354 <struct_demo_run+0x2e8>)
+ 256:	4613      	mov	r3, r2
+ 258:	005b      	lsls	r3, r3, #1
+ 25a:	4413      	add	r3, r2
+ 25c:	440b      	add	r3, r1
+ 25e:	781b      	ldrb	r3, [r3, #0]
+ 260:	f3c3 0300 	ubfx	r3, r3, #0, #1
+ 264:	b2db      	uxtb	r3, r3
+ 266:	2b01      	cmp	r3, #1
+ 268:	d106      	bne.n	278 <struct_demo_run+0x20c>
+ 26a:	4b38      	ldr	r3, [pc, #224]	; (34c <struct_demo_run+0x2e0>)
+ 26c:	781b      	ldrb	r3, [r3, #0]
+ 26e:	3301      	adds	r3, #1
+ 270:	b2da      	uxtb	r2, r3
+ 272:	4b36      	ldr	r3, [pc, #216]	; (34c <struct_demo_run+0x2e0>)
+ 274:	701a      	strb	r2, [r3, #0]
+ 276:	e005      	b.n	284 <struct_demo_run+0x218>
+ 278:	4b35      	ldr	r3, [pc, #212]	; (350 <struct_demo_run+0x2e4>)
+ 27a:	781b      	ldrb	r3, [r3, #0]
+ 27c:	3301      	adds	r3, #1
+ 27e:	b2da      	uxtb	r2, r3
+ 280:	4b33      	ldr	r3, [pc, #204]	; (350 <struct_demo_run+0x2e4>)
+ 282:	701a      	strb	r2, [r3, #0]
+ 284:	79fb      	ldrb	r3, [r7, #7]
+ 286:	3301      	adds	r3, #1
+ 288:	71fb      	strb	r3, [r7, #7]
+ 28a:	79fb      	ldrb	r3, [r7, #7]
+ 28c:	2b07      	cmp	r3, #7
+ 28e:	d9e0      	bls.n	252 <struct_demo_run+0x1e6>
+ 290:	4b31      	ldr	r3, [pc, #196]	; (358 <struct_demo_run+0x2ec>)
+ 292:	2200      	movs	r2, #0
+ 294:	801a      	strh	r2, [r3, #0]
+ 296:	4b31      	ldr	r3, [pc, #196]	; (35c <struct_demo_run+0x2f0>)
+ 298:	2200      	movs	r2, #0
+ 29a:	701a      	strb	r2, [r3, #0]
+ 29c:	2300      	movs	r3, #0
+ 29e:	71fb      	strb	r3, [r7, #7]
+ 2a0:	e027      	b.n	2f2 <struct_demo_run+0x286>
+ 2a2:	79fa      	ldrb	r2, [r7, #7]
+ 2a4:	492e      	ldr	r1, [pc, #184]	; (360 <struct_demo_run+0x2f4>)
+ 2a6:	4613      	mov	r3, r2
+ 2a8:	005b      	lsls	r3, r3, #1
+ 2aa:	4413      	add	r3, r2
+ 2ac:	005b      	lsls	r3, r3, #1
+ 2ae:	440b      	add	r3, r1
+ 2b0:	3302      	adds	r3, #2
+ 2b2:	781a      	ldrb	r2, [r3, #0]
+ 2b4:	4b29      	ldr	r3, [pc, #164]	; (35c <struct_demo_run+0x2f0>)
+ 2b6:	781b      	ldrb	r3, [r3, #0]
+ 2b8:	4413      	add	r3, r2
+ 2ba:	b2da      	uxtb	r2, r3
+ 2bc:	4b27      	ldr	r3, [pc, #156]	; (35c <struct_demo_run+0x2f0>)
+ 2be:	701a      	strb	r2, [r3, #0]
+ 2c0:	79fa      	ldrb	r2, [r7, #7]
+ 2c2:	4927      	ldr	r1, [pc, #156]	; (360 <struct_demo_run+0x2f4>)
+ 2c4:	4613      	mov	r3, r2
+ 2c6:	005b      	lsls	r3, r3, #1
+ 2c8:	4413      	add	r3, r2
+ 2ca:	005b      	lsls	r3, r3, #1
+ 2cc:	440b      	add	r3, r1
+ 2ce:	881b      	ldrh	r3, [r3, #0]
+ 2d0:	f240 72df 	movw	r2, #2015	; 0x7df
+ 2d4:	4293      	cmp	r3, r2
+ 2d6:	d109      	bne.n	2ec <struct_demo_run+0x280>
+ 2d8:	79fa      	ldrb	r2, [r7, #7]
+ 2da:	4921      	ldr	r1, [pc, #132]	; (360 <struct_demo_run+0x2f4>)
+ 2dc:	4613      	mov	r3, r2
+ 2de:	005b      	lsls	r3, r3, #1
+ 2e0:	4413      	add	r3, r2
+ 2e2:	005b      	lsls	r3, r3, #1
+ 2e4:	440b      	add	r3, r1
+ 2e6:	881a      	ldrh	r2, [r3, #0]
+ 2e8:	4b1b      	ldr	r3, [pc, #108]	; (358 <struct_demo_run+0x2ec>)
+ 2ea:	801a      	strh	r2, [r3, #0]
+ 2ec:	79fb      	ldrb	r3, [r7, #7]
+ 2ee:	3301      	adds	r3, #1
+ 2f0:	71fb      	strb	r3, [r7, #7]
+ 2f2:	79fb      	ldrb	r3, [r7, #7]
+ 2f4:	2b03      	cmp	r3, #3
+ 2f6:	d9d4      	bls.n	2a2 <struct_demo_run+0x236>
+ 2f8:	bf00      	nop
+ 2fa:	bf00      	nop
+ 2fc:	370c      	adds	r7, #12
+ 2fe:	46bd      	mov	sp, r7
+ 300:	bc80      	pop	{r7}
+ 302:	4770      	bx	lr
+ 304:	20000018 	.word	0x20000018
+ 308:	20000024 	.word	0x20000024
+ 30c:	20000038 	.word	0x20000038
+ 310:	deadbeef 	.word	0xdeadbeef
+ 314:	20000044 	.word	0x20000044
+ 318:	2000004c 	.word	0x2000004c
+ 31c:	20000054 	.word	0x20000054
+ 320:	20000058 	.word	0x20000058
+ 324:	2000005c 	.word	0x2000005c
+ 328:	20000060 	.word	0x20000060
+ 32c:	20000064 	.word	0x20000064
+ 330:	20000068 	.word	0x20000068
+ 334:	2000006c 	.word	0x2000006c
+ 338:	20000070 	.word	0x20000070
+ 33c:	20000074 	.word	0x20000074
+ 340:	0c001004 	.word	0x0c001004
+ 344:	20000078 	.word	0x20000078
+ 348:	20000014 	.word	0x20000014
+ 34c:	2000007c 	.word	0x2000007c
+ 350:	2000007d 	.word	0x2000007d
+ 354:	00000380 	.word	0x00000380
+ 358:	2000007e 	.word	0x2000007e
+ 35c:	20000080 	.word	0x20000080
+ 360:	00000398 	.word	0x00000398
+
+00000364 <demo_complete>:
+ 364:	b480      	push	{r7}
+ 366:	af00      	add	r7, sp, #0
+ 368:	bf00      	nop
+ 36a:	bf00      	nop
+ 36c:	46bd      	mov	sp, r7
+ 36e:	bc80      	pop	{r7}
+ 370:	4770      	bx	lr
+
+00000372 <main>:
+ 372:	b580      	push	{r7, lr}
+ 374:	af00      	add	r7, sp, #0
+ 376:	f7ff fe79 	bl	6c <struct_demo_run>
+ 37a:	f7ff fff3 	bl	364 <demo_complete>
+ 37e:	e7fe      	b.n	37e <main+0xc>
+
+00000380 <Port_PinConfig>:
+ 380:	0009 2900 0101 0202 0200 0003 0451 0401     ...)........Q...
+ 390:	0005 0601 4100 0107                         .....A..
+
+00000398 <Can_RxMsgTable>:
+ 398:	0100 0008 0000 0200 0104 0000 0300 0202     ................
+ 3a8:	0000 07df 0308 0000                         ........

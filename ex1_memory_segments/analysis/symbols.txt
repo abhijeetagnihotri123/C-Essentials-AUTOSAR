@@ -1,0 +1,39 @@
+
+build/ex1_memory_segments.elf:     file format elf32-littlearm
+
+SYMBOL TABLE:
+00000000 l    d  .text	00000000 .text
+20000000 l    d  .bss	00000000 .bss
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .ARM.attributes	00000000 .ARM.attributes
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    df *ABS*	00000000 startup.c
+00000000 l    df *ABS*	00000000 port_demo.c
+20000004 l       .bss	00000001 initialized
+20000008 l       .bss	00000004 access_count
+00000000 l    df *ABS*	00000000 main.c
+000000e8 g     F .text	00000034 port_get_status
+0000006c g     F .text	0000007c port_init
+00000010  w    F .text	00000006 HardFault_Handler
+00000010  w    F .text	00000006 NMI_Handler
+20000000 g       .bss	00000000 _sbss
+20000000 g       .text	00000000 _sdata
+2000000c g       .bss	00000000 _ebss
+00000016 g     F .text	00000056 Reset_Handler
+00000000 g     O .text	00000010 vector_table
+20000000 g     O .bss	00000004 error_count
+00000010 g     F .text	00000006 Default_Handler
+00000130 g     F .text	0000001c main
+0000014c g     O .text	0000000c pin_modes
+20010000 g       .bss	00000000 _estack
+20000000 g       .text	00000000 _edata
+0000011c g     F .text	00000014 port_get_errors
+00000158 g     O .text	0000000c port_config
+
+

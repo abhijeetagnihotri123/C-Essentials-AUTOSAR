@@ -1,0 +1,35 @@
+
+build/protected/memory_demo.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000001dc  00000000  00000000  00010000  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .protected_data 00000010  20000000  000001dc  00020000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .protected_bss 00000005  20000010  000001ec  00020010  2**2
+                  ALLOC
+  3 .data         00000008  20002000  000001ec  00022000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  4 .bss          0000000c  20002008  000001f4  00022008  2**2
+                  ALLOC
+  5 .debug_info   000003e0  00000000  00000000  00022008  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  6 .debug_abbrev 000001ec  00000000  00000000  000223e8  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  7 .debug_aranges 00000080  00000000  00000000  000225d4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  8 .debug_ranges 00000050  00000000  00000000  00022654  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+  9 .debug_macro  00000fa3  00000000  00000000  000226a4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 10 .debug_line   000002ad  00000000  00000000  00023647  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 11 .debug_str    00003a25  00000000  00000000  000238f4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 12 .comment      00000033  00000000  00000000  00027319  2**0
+                  CONTENTS, READONLY
+ 13 .ARM.attributes 0000002d  00000000  00000000  0002734c  2**0
+                  CONTENTS, READONLY
+ 14 .debug_frame  00000110  00000000  00000000  0002737c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

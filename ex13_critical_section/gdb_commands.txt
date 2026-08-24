@@ -1,0 +1,131 @@
+# GDB Commands for Exercise 10: Critical Sections in AUTOSAR
+#
+# Location: PROJECT ROOT (preserved through 'make clean')
+#
+# Usage:
+#   Terminal 1: make debug
+#   Terminal 2: make gdb
+
+set pagination off
+set print pretty on
+
+target remote :1234
+file build/ex10_critical_section.elf
+
+echo \n============================================\n
+echo ===  Critical Section Analysis          ===\n
+echo ============================================\n
+
+break demo_complete
+continue
+
+# ===============================================================
+# 1. PRIMASK register inspection
+# ===============================================================
+echo \n--- 1. PRIMASK register values ---\n
+echo (0 = interrupts enabled, 1 = interrupts disabled)\n
+print demo_primask_before_disable
+print demo_primask_after_disable
+print demo_primask_after_restore
+echo (before=0, after_disable=1, after_restore=0)\n
+
+echo \nSchM_EnterCritical / SchM_ExitCritical are inline functions:\n
+info functions SchM_EnterCritical
+info functions SchM_ExitCritical
+info functions SchM_ReadPrimask
+
+# ===============================================================
+# 2. Race condition WITHOUT critical section
+# ===============================================================
+echo \n--- 2. Race condition (unprotected) ---\n
+print demo_race_corruption_flag
+print demo_unprotected_counter.value
+print demo_unprotected_counter.expected
+print demo_unprotected_counter.corruption_detected
+echo (corruption_detected=1: ISR overwrote task increment)\n
+
+# ===============================================================
+# 3. Protected access WITH SchM
+# ===============================================================
+echo \n--- 3. Protected access (SchM_Enter/Exit) ---\n
+print demo_protected_no_corruption
+print demo_protected_counter.value
+print demo_protected_counter.expected
+print demo_protected_counter.corruption_detected
+echo (no_corruption=1, value==expected: critical section protected the RMW)\n
+
+# ===============================================================
+# 4. CAN TX ring buffer
+# ===============================================================
+echo \n--- 4. CAN TX ring buffer (SchM_Enter_Can_TX_BUFFER_AREA) ---\n
+print demo_can_enqueue_count
+print demo_can_dequeue_count
+print demo_can_tx_buf.count
+print demo_can_tx_buf.head
+print demo_can_tx_buf.tail
+print demo_can_no_overflow
+echo (enqueued 5, dequeued 3, count=2 remaining, no overflow)\n
+print demo_can_tx_buf.frames[0]
+print demo_can_tx_buf.frames[1]
+
+# ===============================================================
+# 5. ADC result buffer
+# ===============================================================
+echo \n--- 5. ADC result buffer (SchM_Enter_Adc_RESULT_AREA) ---\n
+print /x demo_adc_last_safe_read
+print demo_adc_no_torn_read
+print demo_adc_buf.ready
+echo (safe_read=0xABC, no torn read, ready=0 after consume)\n
+
+# ===============================================================
+# 6. Nested critical sections (correct save/restore)
+# ===============================================================
+echo \n--- 6. Nested critical sections (correct approach) ---\n
+print demo_nested_depth_reached
+echo (should be 2 - both outer and inner ran)\n
+
+echo \nPRIMASK log during nesting:\n
+print demo_nested_primask_log[0]
+echo (outer save: value when outer entered - should be 0)\n
+print demo_nested_primask_log[1]
+echo (after outer cpsid: should be 1)\n
+print demo_nested_primask_log[2]
+echo (inner save: value when inner entered - should be 1 still disabled)\n
+print demo_nested_primask_log[3]
+echo (after inner cpsid: should be 1)\n
+
+print demo_primask_after_inner_exit
+echo (after inner exit: should be 1 - outer still holds the section)\n
+print demo_primask_after_outer_exit
+echo (after outer exit: should be 0 - fully restored)\n
+
+print demo_nested_correctly_restored
+echo (should be 1 - nesting handled correctly)\n
+
+# ===============================================================
+# 7. Wrong approach: plain cpsid/cpsie without save
+# ===============================================================
+echo \n--- 7. Wrong nesting: plain cpsid/cpsie (no save/restore) ---\n
+print demo_wrong_primask_after_inner_cpsie
+echo (should be 0 - inner cpsie enabled interrupts prematurely!)\n
+print demo_wrong_nesting_broken
+echo (should be 1 - nesting was broken by the premature cpsie)\n
+echo DANGER: outer section no longer protected after inner cpsie!\n
+
+# ===============================================================
+# 8. Saved PRIMASK storage values
+# ===============================================================
+echo \n--- 8. Saved PRIMASK storage slots ---\n
+print can_tx_saved_primask
+print can_rx_saved_primask
+print adc_saved_primask
+print demo_saved_primask
+
+echo \n============================================\n
+echo === Analysis complete.                   ===\n
+echo === Explore further:                     ===\n
+echo ===  info registers                      ===\n
+echo ===  disassemble SchM_EnterCritical      ===\n
+echo ===  disassemble Demo_NestedCriticalSections ===\n
+echo ===  print demo_can_tx_buf               ===\n
+echo ============================================\n

@@ -1,0 +1,103 @@
+# GDB Command Script for Exercise 1
+# This file contains commands to inspect memory segments
+# You can run these manually or use: gdb -x analysis/gdb_commands.txt
+
+# Connect to QEMU
+target remote :1234
+
+# Load the executable
+file build/ex1_memory_segments.elf
+
+# Set breakpoint at main
+break main
+
+# Run to main
+continue
+
+echo \n
+echo ============================================\n
+echo Exercise 1: Memory Segment Inspection\n
+echo ============================================\n
+echo \n
+
+# Display section information
+echo --- Step 1: Program Sections ---\n
+info files
+echo \n
+
+# Check Flash addresses (CONST segment)
+echo --- Step 2: Variables in Flash (CONST) ---\n
+echo Checking port_config location...\n
+print &port_config
+echo Expected: Address starting with 0x0000XXXX (Flash)\n
+echo \n
+
+echo Checking pin_modes location...\n
+print &pin_modes
+echo Expected: Address starting with 0x0000XXXX (Flash)\n
+echo \n
+
+# Check RAM addresses (DATA segment)
+echo --- Step 3: Variables in RAM (DATA) ---\n
+echo Checking error_count location...\n
+print &error_count
+echo Expected: Address starting with 0x2000XXXX (RAM)\n
+echo \n
+
+# Check RAM addresses (BSS segment)
+echo --- Step 4: Variables in RAM (BSS) ---\n
+echo Note: These are static, so use 'info variables' to find them\n
+info variables initialized
+info variables access_count
+echo \n
+
+# Examine the actual values
+echo --- Step 5: Variable Values ---\n
+print port_config
+echo \n
+print pin_modes
+echo \n
+print error_count
+echo \n
+
+# Step into port_init to see stack variables
+echo --- Step 6: Stack Variables ---\n
+echo Stepping into port_init()...\n
+step
+echo \n
+
+echo Local variables (on stack):\n
+info locals
+echo \n
+
+echo Stack frame information:\n
+info frame
+echo \n
+
+# Show memory regions
+echo --- Step 7: Memory Map Summary ---\n
+echo Flash region: 0x00000000 - 0x0003FFFF (256KB)\n
+echo RAM region:   0x20000000 - 0x2000FFFF (64KB)\n
+echo \n
+
+echo ============================================\n
+echo Analysis Complete!\n
+echo ============================================\n
+echo \n
+
+# Instructions for student
+echo Next steps:\n
+echo 1. Compare addresses with expected ranges\n
+echo 2. Open analysis/sections.txt to see full layout\n
+echo 3. Open analysis/symbols.txt to find all variables\n
+echo 4. Calculate memory usage from analysis/size.txt\n
+echo \n
+
+# Leave GDB open for student exploration
+echo GDB is still running. Try these commands:\n
+echo   - print \&<variable>     : See address of any variable\n
+echo   - x/10x <address>       : Examine memory at address\n
+echo   - info variables        : List all variables\n
+echo   - continue              : Continue execution\n
+echo   - quit                  : Exit GDB\n
+echo \n

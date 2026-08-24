@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   3932	     57	    161	   4150	   1036	build/ex12_defensive_misra.elf
