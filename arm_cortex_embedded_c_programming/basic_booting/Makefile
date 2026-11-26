@@ -17,4 +17,4 @@ display_mem_program.txt: main.o
 	arm-none-eabi-objdump -D $^ > $@
 
 clean:
-	rm -f *.o
+	rm -rf *.o
