@@ -12,6 +12,7 @@ SECTIONS{
     {   
         *(.isr_vector)
         *(.text)
+        . = ALIGN(4);
         _etext = .;
     }>FLASH
 

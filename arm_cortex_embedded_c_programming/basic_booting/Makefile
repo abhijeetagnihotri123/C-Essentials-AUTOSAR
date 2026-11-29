@@ -1,7 +1,7 @@
 CC=arm-none-eabi-gcc
 MACH=cortex-m4
 CFLAGS=-mcpu=$(MACH) -mthumb -g -O0 -Wall 
-LDFLAGS=-nostdlib -T sample_linker.ld -Map=executable.map
+LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
 
 # $^ represents all the dependencies of the target
 # $@ represents the target name
