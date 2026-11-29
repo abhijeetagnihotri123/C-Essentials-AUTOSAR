@@ -2,7 +2,7 @@
 int a = 32;
 int b;
 
-int somefunction() {
+int main() {
     // Function implementation goes here
     return (a + b);
 }

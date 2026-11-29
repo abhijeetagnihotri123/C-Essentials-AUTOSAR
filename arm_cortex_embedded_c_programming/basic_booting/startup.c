@@ -6,6 +6,8 @@ In linker script ENTRY command is used to specify the entry point of the program
 Mostly the entry point is set to the reset_handler function because it is responsible for initializing the system and preparing it for execution. The reset_handler function typically performs tasks such as setting up the stack pointer, initializing data sections, and calling the main function of the program.
 */
 
+extern int main(void); // Forward declaration of main function
+
 extern uint32_t _etext; // End of text section (in flash)
 extern uint32_t _sdata;
 extern uint32_t _edata;
@@ -76,5 +78,6 @@ void reset_handler(void){
         *pDest_start++ = 0;
     }
 
+    main();
 
 }

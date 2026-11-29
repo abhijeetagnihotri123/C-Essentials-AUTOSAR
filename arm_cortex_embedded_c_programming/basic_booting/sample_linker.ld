@@ -21,7 +21,7 @@ SECTIONS{
         _sdata = .; 
         *(.data)
         _edata = .;
-        . = ALIGN(4) 
+        . = ALIGN(4); 
     }>SRAM AT>FLASH
 
     .bss :
@@ -29,7 +29,7 @@ SECTIONS{
         _sbss = .;
         *(.bss)
         *(COMMON)
-        . = ALIGN(4)
+        . = ALIGN(4);
         _ebss = .;
     }>SRAM
 
