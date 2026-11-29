@@ -6,6 +6,12 @@ In linker script ENTRY command is used to specify the entry point of the program
 Mostly the entry point is set to the reset_handler function because it is responsible for initializing the system and preparing it for execution. The reset_handler function typically performs tasks such as setting up the stack pointer, initializing data sections, and calling the main function of the program.
 */
 
+extern uint32_t _etext; // End of text section (in flash)
+extern uint32_t _sdata;
+extern uint32_t _edata;
+extern uint32_t _sbss;
+extern uint32_t _ebss;
+
 #define SRAM_START 0x20000000
 #define SRAM_SIZE  (128 * 1024) // 128 KB
 #define SRAM_END   ((SRAM_START) + (SRAM_SIZE)) 
@@ -55,6 +61,20 @@ void reset_handler(void){
     // Implement the code to copy data from flash to SRAM here
     // call main function and boot the application
 
-    
+    uint8_t *pSrc = (uint8_t *)&_etext; // Source address in flash
+    uint8_t *pDest_start = (uint8_t *)&_sdata; // Destination start address in SRAM
+    uint8_t *pDest_end = (uint8_t *)&_edata; // Destination end address in SRAM
+
+    while(pDest_start < pDest_end){
+        *pDest_start++ = *pSrc++;
+    }
+
+    *pDest_start = (uint8_t*)&_ebss; // Destination start address in SRAM
+    *pDest_end = (uint8_t*)&_sbss; // Destination end address
+
+    while(pDest_start < pDest_end){
+        *pDest_start++ = 0;
+    }
+
 
 }

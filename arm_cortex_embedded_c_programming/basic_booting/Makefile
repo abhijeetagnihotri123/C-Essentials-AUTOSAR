@@ -27,4 +27,4 @@ dump_executable.txt: executable.elf
 	arm-none-eabi-objdump -h $^ > $@
 
 clean:
-	rm -rf *.o *.elf *.txt
+	rm -rf *.o *.elf *.txt *.map
