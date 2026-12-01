@@ -3,6 +3,8 @@ MACH=cortex-m4
 CFLAGS=-mcpu=$(MACH) -mthumb -g -O0 -Wall 
 LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
 
+
+
 # $^ represents all the dependencies of the target
 # $@ represents the target name
 
@@ -25,6 +27,12 @@ executable.elf: main.o startup.o
 
 dump_executable.txt: executable.elf
 	arm-none-eabi-objdump -h $^ > $@
+
+startQEMU: executable.elf
+	qemu-system-arm -machine lm3s6965evb -nographic -s -S -kernel $^
+
+connectGDB: executable.elf
+	gdb-multiarch executable.elf -ex "target remote localhost:1234" -ex "break reset_handler" -ex "continue" -q
 
 clean:
 	rm -rf *.o *.elf *.txt *.map

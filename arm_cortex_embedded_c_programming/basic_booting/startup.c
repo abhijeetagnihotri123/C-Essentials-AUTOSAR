@@ -13,6 +13,7 @@ extern uint32_t _sdata;
 extern uint32_t _edata;
 extern uint32_t _sbss;
 extern uint32_t _ebss;
+extern uint32_t __stack_start__;
 
 #define SRAM_START 0x20000000
 #define SRAM_SIZE  (128 * 1024) // 128 KB
@@ -34,7 +35,7 @@ void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
 void SysTick_Handler(void) __attribute__((weak , alias("default_handler")));
 
 uint32_t vector_table[] __attribute__((section(".isr_vector"))) = {
-    STACK_START, // Initial Stack Pointer
+    (uint32_t)&__stack_start__, // Initial Stack Pointer
     (uint32_t)&reset_handler, // Reset Handler
     (uint32_t)&NMI_Handler, // NMI Handler
     (uint32_t)&HardFault_Handler, // Hard Fault Handler
