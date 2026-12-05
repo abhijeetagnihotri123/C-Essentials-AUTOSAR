@@ -81,4 +81,8 @@ void reset_handler(void){
 
     main();
 
+    while(1){
+        __asm volatile("nop");
+    }
+
 }
