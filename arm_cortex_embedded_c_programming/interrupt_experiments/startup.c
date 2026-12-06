@@ -29,7 +29,7 @@ void HardFault_Handler(void);
 void MemManage_Handler(void);
 void BusFault_Handler(void);
 void UsageFault_Handler(void);
-void SVC_Handler(void) __attribute__((weak , alias("default_handler")));
+void SVC_Handler(void);
 void DebugMon_Handler(void) __attribute__((weak , alias("default_handler")));
 void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
 void SysTick_Handler(void) __attribute__((weak , alias("default_handler")));
@@ -132,6 +132,24 @@ void reset_handler(void){
 
 }
 
+__attribute__((naked)) void SVC_Handler(void) {
+    // Implement the SVC handler code here
+    __asm volatile("MRS r0, MSP"); // Move Main Stack Pointer to r0
+    __asm volatile("B SVC_Handler_c"); // Branch to the C handler function
+}
+
+void SVC_Handler_c(uint32_t *stack_frame) {
+    // Implement the SVC handler code here
+    uint8_t *pReturnAddress = (uint8_t *)stack_frame[6]; // Return address is stored in the 7th element of the stack frame
+    pReturnAddress -= 2; // Adjust the return address to point to the SVC instruction
+
+    uint8_t svc_number = *(pReturnAddress); // Read the SVC number from the instruction
+
+    svc_number += 4;
+
+    stack_frame[0] = svc_number; // Modify the return value in the stack frame
+}
+
 void TIM2_IRQHandler(void) {
 }
 
@@ -159,8 +177,16 @@ void BusFault_Handler(void) {
     }
 }
 
-void UsageFault_Handler(void) {
+__attribute__((naked)) void UsageFault_Handler(void) {
+    __asm volatile("MRS r0, MSP"); // Move Main Stack Pointer to r0
+    __asm volatile("B UsageFault_Handler_c"); // Branch to the C handler function
+}
+
+void UsageFault_Handler_c(uint32_t *stack_frame) {
+    
+    
     while(1) {
         // Stay here to indicate a usage fault has occurred
     }
+
 }

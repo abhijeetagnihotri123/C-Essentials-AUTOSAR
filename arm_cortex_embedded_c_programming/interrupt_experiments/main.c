@@ -55,7 +55,7 @@ int main() {
     
 #endif
 
-#if 1 //Fault handling code using system handler control and state register (SHCSR) to enable the usage fault, bus fault and memory management fault
+#if 0 //Fault handling code using system handler control and state register (SHCSR) to enable the usage fault, bus fault and memory management fault
 
     //1. Enable all configurable exceptions like usage fault, etc
     
@@ -75,7 +75,14 @@ int main() {
     some_function(); // Call the function to execute the invalid opcode and generate a usage fault
 
     //3. Analyze the fault
+    
 
+#endif
+
+#if 1 //Testing SVC handler by triggering a software interrupt using the SVC instruction
+
+    __asm volatile("svc #8"); // Trigger SVC with immediate value 0
+    register uint32_t modified_svc_number __asm("r0"); // Read the modified SVC number from r0 register after returning from SVC handler
 
 #endif
 
