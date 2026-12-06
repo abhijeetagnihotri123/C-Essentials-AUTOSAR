@@ -57,8 +57,24 @@ int main() {
 
 #if 1 //Fault handling code using system handler control and state register (SHCSR) to enable the usage fault, bus fault and memory management fault
 
-    uint32_t *pSHCSR = (uint32_t *)0xE000ED24; // Address of the System Handler Control and State Register (SHCSR)
+    //1. Enable all configurable exceptions like usage fault, etc
     
+    uint32_t *pSHCSR = (uint32_t *)0xE000ED24; // Address of the System Handler Control and State Register (SHCSR)
+
+    *pSHCSR |= (1 << 16); // Enable Usage Fault
+    *pSHCSR |= (1 << 17); // Enable Bus Fault
+    *pSHCSR |= (1 << 18); // Enable Memory Management Fault
+
+    //2. Lets force the processor to execute some undefined instruction to generate a usage fault. We can use the "udf" instruction in assembly to generate an undefined instruction exception.
+
+    uint32_t *pSRAM = (uint32_t *)0x20000000; // Address of SRAM
+    *pSRAM = 0xFFFFFFFF; // invalid opcode to generate a usage fault
+
+    void (*some_function)(void);
+    some_function = (void *)((uint32_t)pSRAM + 1); // Point to the invalid opcode in SRAM also make sure T bit is set to 1 for Thumb mode execution
+    some_function(); // Call the function to execute the invalid opcode and generate a usage fault
+
+    //3. Analyze the fault
 
 
 #endif

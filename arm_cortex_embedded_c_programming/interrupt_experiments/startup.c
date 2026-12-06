@@ -25,10 +25,10 @@ void default_handler(void) __attribute__((section(".random")));
 
 void reset_handler(void) __attribute__((section(".random")));
 void NMI_Handler(void) __attribute__((weak , alias("default_handler")));
-void HardFault_Handler(void) __attribute__((weak , alias("default_handler")));
-void MemManage_Handler(void) __attribute__((weak , alias("default_handler")));
-void BusFault_Handler(void) __attribute__((weak , alias("default_handler")));
-void UsageFault_Handler(void) __attribute__((weak , alias("default_handler")));
+void HardFault_Handler(void); 
+void MemManage_Handler(void);
+void BusFault_Handler(void);
+void UsageFault_Handler(void);
 void SVC_Handler(void) __attribute__((weak , alias("default_handler")));
 void DebugMon_Handler(void) __attribute__((weak , alias("default_handler")));
 void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
@@ -139,5 +139,28 @@ void I2C_EV_IRQHandler(void) {
 }
 
 void USART3_IRQHandler(void) {
+}
 
+void HardFault_Handler(void) {
+    while(1) {
+        // Stay here to indicate a hard fault has occurred
+    }
+}
+
+void MemManage_Handler(void) {
+    while(1) {
+        // Stay here to indicate a memory management fault has occurred
+    }
+}
+
+void BusFault_Handler(void) {
+    while(1) {
+        // Stay here to indicate a bus fault has occurred
+    }
+}
+
+void UsageFault_Handler(void) {
+    while(1) {
+        // Stay here to indicate a usage fault has occurred
+    }
 }
