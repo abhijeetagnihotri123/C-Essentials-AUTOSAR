@@ -84,6 +84,12 @@ int main() {
     __asm volatile("svc #8"); // Trigger SVC with immediate value 0
     register uint32_t modified_svc_number __asm("r0"); // Read the modified SVC number from r0 register after returning from SVC handler
 
+    /*
+    or the above can also be done as below
+    uint32_t modified_svc_number;
+    __asm volatile("mov %0, r0" : "=r" (modified_s
+    */
+
 #endif
 
     return 0;
