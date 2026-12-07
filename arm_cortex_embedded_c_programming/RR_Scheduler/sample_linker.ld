@@ -15,9 +15,37 @@ MEMORY
 }
 
 /* Stack configuration */
-PROVIDE(__stack_size__ = 8K);
+/* Main Stack (MSP) - 2K */
+PROVIDE(__stack_size__ = 2K);
 PROVIDE(__stack_start__ = ORIGIN(RAM) + LENGTH(RAM));
 PROVIDE(__stack_end__ = __stack_start__ - __stack_size__);
+
+/* Task 1 Stack (PSP) - 1K */
+PROVIDE(__t1_stack_size__ = 1K);
+PROVIDE(__t1_stack_start__ = __stack_end__);
+PROVIDE(__t1_stack_end__ = __t1_stack_start__ - __t1_stack_size__);
+
+/* Task 2 Stack (PSP) - 1K */
+PROVIDE(__t2_stack_size__ = 1K);
+PROVIDE(__t2_stack_start__ = __t1_stack_end__);
+PROVIDE(__t2_stack_end__ = __t2_stack_start__ - __t2_stack_size__);
+
+/* Task 3 Stack (PSP) - 1K */
+PROVIDE(__t3_stack_size__ = 1K);
+PROVIDE(__t3_stack_start__ = __t2_stack_end__);
+PROVIDE(__t3_stack_end__ = __t3_stack_start__ - __t3_stack_size__);
+
+/* Task 4 Stack (PSP) - 1K */
+PROVIDE(__t4_stack_size__ = 1K);
+PROVIDE(__t4_stack_start__ = __t3_stack_end__);
+PROVIDE(__t4_stack_end__ = __t4_stack_start__ - __t4_stack_size__);
+
+/* Scheduler Stack - 1K */
+PROVIDE(__scheduler_stack_size__ = 1K);
+PROVIDE(__scheduler_stack_start__ = __t4_stack_end__);
+PROVIDE(__scheduler_stack_end__ = __scheduler_stack_start__ - __scheduler_stack_size__);
+
+
 
 SECTIONS
 {

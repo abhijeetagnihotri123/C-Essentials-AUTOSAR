@@ -32,7 +32,7 @@ void UsageFault_Handler(void);
 void SVC_Handler(void);
 void DebugMon_Handler(void) __attribute__((weak , alias("default_handler")));
 void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
-void SysTick_Handler(void) __attribute__((weak , alias("default_handler")));
+void SysTick_Handler(void);
 void TIM2_IRQHandler(void);
 void I2C_EV_IRQHandler(void);
 void USART3_IRQHandler(void);
@@ -189,4 +189,8 @@ void UsageFault_Handler_c(uint32_t *stack_frame) {
         // Stay here to indicate a usage fault has occurred
     }
 
+}
+
+void SysTick_Handler(void) {
+    
 }
