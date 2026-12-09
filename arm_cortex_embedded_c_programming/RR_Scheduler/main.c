@@ -20,6 +20,11 @@ __attribute__((naked)) void init_scheduler_stack(uint32_t *);
 
 void init_tasks_stack(void);
 
+
+void enable_processor_faults(void);
+
+void switch_sp_to_psp(void);
+
 extern uint32_t __scheduler_stack_start__;
 extern uint32_t __t1_stack_start__;
 extern uint32_t __t2_stack_start__;
@@ -27,13 +32,21 @@ extern uint32_t __t3_stack_start__;
 extern uint32_t __t4_stack_start__;
 
 uint32_t *psp_tasks[MAX_TASKS] = {&__t1_stack_start__, &__t2_stack_start__, &__t3_stack_start__, &__t4_stack_start__};
+uint32_t task_handlers[MAX_TASKS] = {(uint32_t)task1_handler, (uint32_t)task2_handler, (uint32_t)task3_handler, (uint32_t)task4_handler};
 
+uint32_t current_task = 0;
 
 int main() {
+
+    enable_processor_faults();
 
     init_scheduler_stack(&__scheduler_stack_start__);
     
     init_systick_timer(TICK_HZ);
+
+    init_tasks_stack();
+
+    switch_sp_to_psp();
 
     return 0;
 }
@@ -79,7 +92,21 @@ void init_tasks_stack(void){
 
         // Initialize the stack frame for each task
         pPSP--;
-        *pPSP-- = 0x01000000; // xPSR
+        *pPSP = 0x01000000; // xPSR to indicate Thumb state
+    
+        pPSP--;
+        *pPSP = task_handlers[i]; // PC (task entry point)
+        
+        pPSP--;
+        *pPSP = 0xFFFFFFFD; // LR (EXC_RETURN
+
+        for(int j = 0; j < 13; j++){
+            pPSP--;
+            *pPSP = 0; // R0-R12
+        }
+
+        psp_tasks[i] = pPSP; // Update the PSP for the task
+
     }
 }
 
@@ -122,5 +149,36 @@ void startup_handler(void) {
     // Startup code
 }
 
+void enable_processor_faults(void){
 
+    uint32_t *pSHCSR = (uint32_t *)0xE000ED24; // System Handler Control and State Register
 
+    *pSHCSR |= ((1 << 16) | (1 << 17) | (1 << 18));
+
+}
+
+uint32_t get_psp_value(void){
+
+    return (uint32_t)psp_tasks[current_task]; // Return the PSP value of the first task (task1)
+}
+
+__attribute__((naked)) void switch_sp_to_psp(void) {
+    
+    //1. Save LR to the main
+    __asm volatile("PUSH {LR}");
+    //2. Branch to get_psp_value function to retrieve the PSP value of the current task
+    // This code corrupts LR value
+    __asm volatile("BL get_psp_value"); // Call the function to get the PSP value
+    //3. Move the returned PSP value into the PSP register
+    __asm volatile("MSR PSP , R0");
+    //4. Retrieved the saved LR value
+    __asm volatile("POP {LR}");
+
+    //5. Chage state to PSP
+    __asm volatile("MOV R0, #0x02");
+    //6. Store the state to PSP
+    __asm volatile("MSR CONTROL , R0");
+    //7. 
+    __asm volatile("BX LR");
+
+}
