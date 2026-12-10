@@ -191,6 +191,3 @@ void UsageFault_Handler_c(uint32_t *stack_frame) {
 
 }
 
-void SysTick_Handler(void) {
-    
-}

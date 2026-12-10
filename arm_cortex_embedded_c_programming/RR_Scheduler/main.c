@@ -42,11 +42,13 @@ int main() {
 
     init_scheduler_stack(&__scheduler_stack_start__);
     
-    init_systick_timer(TICK_HZ);
-
     init_tasks_stack();
 
     switch_sp_to_psp();
+    
+    init_systick_timer(TICK_HZ);
+
+    task1_handler();
 
     return 0;
 }
@@ -158,27 +160,75 @@ void enable_processor_faults(void){
 }
 
 uint32_t get_psp_value(void){
-
     return (uint32_t)psp_tasks[current_task]; // Return the PSP value of the first task (task1)
 }
+
+void save_psp_value(uint32_t current_psp_value){
+    psp_tasks[current_task] = (uint32_t *)current_psp_value;
+}
+
+void update_next_task(void){
+    current_task = (current_task + 1) & ((0x3));
+}
+
 
 __attribute__((naked)) void switch_sp_to_psp(void) {
     
     //1. Save LR to the main
-    __asm volatile("PUSH {LR}");
+    __asm volatile("PUSH {LR}"); // Preserve the caller's R4 and LR while keeping MSP 8-byte aligned
     //2. Branch to get_psp_value function to retrieve the PSP value of the current task
     // This code corrupts LR value
     __asm volatile("BL get_psp_value"); // Call the function to get the PSP value
     //3. Move the returned PSP value into the PSP register
     __asm volatile("MSR PSP , R0");
     //4. Retrieved the saved LR value
-    __asm volatile("POP {LR}");
+    __asm volatile("POP {LR}"); // Restore the caller's R4 and LR without changing the returned value in R0
 
     //5. Chage state to PSP
     __asm volatile("MOV R0, #0x02");
     //6. Store the state to PSP
     __asm volatile("MSR CONTROL , R0");
+    __asm volatile("ISB"); // Synchronize execution after changing the active stack pointer
     //7. 
+    __asm volatile("BX LR");
+
+}
+
+__attribute__((naked)) void SysTick_Handler(void) { // context switching happens in systick handler
+    
+    //1. Get the current PSP value.
+
+    __asm volatile("MRS R0 , PSP"); // Move from special register to R0
+    //If it were the other way round then it would be MSR PSP, R0
+
+    //2. Save the SF2 using STMDA instruction.
+    __asm volatile("STMDB R0!, {R4-R11}");
+
+    //3. Save LR before branching to other functions
+
+    __asm volatile("PUSH {LR}");
+
+    //4. Save the current value 
+    __asm volatile("BL save_psp_value");
+
+    /*Retrieve the SF2 of other process to which you want to load the context */
+
+    //5. Decide next task to run.
+    __asm volatile("BL update_next_task");
+
+    //6. Using the PSP value to retrive SF2(R4 to R11)
+    __asm volatile("BL get_psp_value");
+    
+    //7. Load SF2 for other task
+    __asm volatile("LDM R0!, {R4-R11}");
+
+    //8. Update PSP and exit.
+    __asm volatile("MSR PSP , R0");
+
+    //9. Pop the LR value
+    __asm volatile("POP {LR}");
+
+    //10. Branch to the required LR value 
     __asm volatile("BX LR");
 
 }
