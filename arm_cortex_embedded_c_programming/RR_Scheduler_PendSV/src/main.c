@@ -109,7 +109,7 @@ void schedule(){
 
 }
 
-void task_delay(uint32_t tick_count){
+void task_delay(uint32_t tick_count){ //can use ENABLE and DISABLE interrupts macros
     
     if(current_task > 0){
         user_tasks[current_task].block_count = g_tick_count + tick_count;
