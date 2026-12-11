@@ -1,6 +1,5 @@
-#include <stdint.h>
-#include <stddef.h>
 
+#include "led.h"
 #include "main.h"
 
 int main() {
@@ -81,36 +80,45 @@ void init_tasks_stack(void){
 
 void task1_handler(void) {
 
-    volatile uint32_t counter = 0;
-    
     while (1) {
-        // Task 1 code
-        counter = (counter + 1) & (0xFFFF); // Example operation to prevent optimization
-    
+        // Task 1 code // Example operation to prevent optimization
+        led_on(LED_GREEN);
+        delay(DELAY_COUNT_1S);
+        led_off(LED_GREEN);
+        delay(DELAY_COUNT_1S);
     }
 }
 
 void task2_handler(void) {
-    volatile uint32_t counter = 0;
+
     while (1) {
         // Task 2 code
-        counter = (counter + 1) & (0xFFFF); // Example operation to prevent optimization
+        led_on(LED_ORANGE);
+        delay(DELAY_COUNT_500MS);
+        led_off(LED_ORANGE);
+        delay(DELAY_COUNT_500MS);
     }
 }
 
 void task3_handler(void) {
-    volatile uint32_t counter = 0;
+    
     while (1) {
         // Task 3 code
-        counter = (counter + 1) & (0xFFFF); // Example operation to prevent optimization
+        led_on(LED_BLUE);
+        delay(DELAY_COUNT_250MS);
+        led_off(LED_BLUE);
+        delay(DELAY_COUNT_250MS);
     }
 }
 
 void task4_handler(void) {
-    volatile uint32_t counter = 0;
+    
     while (1) {
         // Task 4 code
-        counter = (counter + 1) & (0xFFFF); // Example operation to prevent optimization
+        led_on(LED_RED);
+        delay(DELAY_COUNT_125MS);
+        led_off(LED_RED);
+        delay(DELAY_COUNT_125MS);
     }
 }
 

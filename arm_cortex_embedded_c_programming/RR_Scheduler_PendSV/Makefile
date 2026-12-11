@@ -10,7 +10,7 @@ LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
 
 all: executable.elf
 
-main.o: src/main.c include/main.h
+main.o: src/main.c include/main.h include/common_includes.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 display_mem.txt: main.o
@@ -22,10 +22,10 @@ display_mem_program.txt: main.o
 startup.o: startup.c
 	$(CC) $(CFLAGS) -c $^ -o $@
 
-led.o: src/led.c include/led.h
+led.o: src/led.c include/led.h include/common_includes.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-executable.elf: main.o startup.o led.o
+executable.elf: main.o startup.o led.o 
 	$(CC) $(LDFLAGS) $^ -o $@
 
 dump_executable.txt: executable.elf

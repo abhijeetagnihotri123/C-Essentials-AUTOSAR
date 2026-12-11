@@ -2,7 +2,7 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-
+#include "common_includes.h"
 #define TICK_HZ 1000U
 
 #define HSI_FREQ 16000000U
