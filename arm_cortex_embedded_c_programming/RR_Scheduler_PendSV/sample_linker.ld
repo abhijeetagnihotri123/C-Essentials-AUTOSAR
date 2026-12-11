@@ -40,9 +40,15 @@ PROVIDE(__t4_stack_size__ = 1K);
 PROVIDE(__t4_stack_start__ = __t3_stack_end__);
 PROVIDE(__t4_stack_end__ = __t4_stack_start__ - __t4_stack_size__);
 
-/* Scheduler Stack - 1K */
+/* Idle Stack (PSP) - 1K */
+PROVIDE(__idle_stack_size__ = 1K);
+PROVIDE(__idle_stack_start__ = __t4_stack_end__);
+PROVIDE(__idle_stack_end__ = __idle_stack_start__ - __idle_stack_size__);
+
+
+/* Scheduler task Stack - 1K */
 PROVIDE(__scheduler_stack_size__ = 1K);
-PROVIDE(__scheduler_stack_start__ = __t4_stack_end__);
+PROVIDE(__scheduler_stack_start__ = __idle_stack_end__);
 PROVIDE(__scheduler_stack_end__ = __scheduler_stack_start__ - __scheduler_stack_size__);
 
 

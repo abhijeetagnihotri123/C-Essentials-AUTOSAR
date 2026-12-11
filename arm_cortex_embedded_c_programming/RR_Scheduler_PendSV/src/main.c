@@ -2,13 +2,16 @@
 #include "led.h"
 #include "main.h"
 
+TCB_t user_tasks[MAX_TASKS];
+
+
 int main() {
 
     enable_processor_faults();
 
     init_scheduler_stack(&__scheduler_stack_start__);
     
-    init_tasks_stack();
+    init_tasks_parameters();
 
     switch_sp_to_psp();
     
@@ -51,19 +54,40 @@ __attribute__((naked)) void init_scheduler_stack(uint32_t *scheduler_stack_start
 }
 
 
-void init_tasks_stack(void){
+void init_tasks_parameters(void){
+
+    user_tasks[0].psp_value = &__idle_stack_start__;
+    user_tasks[1].psp_value = &__t1_stack_start__;
+    user_tasks[2].psp_value = &__t2_stack_start__;
+    user_tasks[3].psp_value = &__t3_stack_start__;
+    user_tasks[4].psp_value = &__t4_stack_start__;
+    
+    
+    user_tasks[0].task_handler = (uint32_t)idle_task;
+    user_tasks[1].task_handler = (uint32_t)task1_handler;
+    user_tasks[2].task_handler = (uint32_t)task2_handler;
+    user_tasks[3].task_handler = (uint32_t)task3_handler;
+    user_tasks[4].task_handler = (uint32_t)task4_handler;
+    
+
+    user_tasks[0].current_state = TASK_RUNNING_STATE;
+    user_tasks[1].current_state = TASK_RUNNING_STATE;
+    user_tasks[2].current_state = TASK_RUNNING_STATE;
+    user_tasks[3].current_state = TASK_RUNNING_STATE;
+    user_tasks[4].current_state = TASK_RUNNING_STATE;
+
 
     uint32_t *pPSP;
     for(int i = 0 ; i < MAX_TASKS ; i++){
 
-        pPSP = psp_tasks[i];
+        pPSP = user_tasks[i].psp_value;
 
         // Initialize the stack frame for each task
         pPSP--;
         *pPSP = 0x01000000; // xPSR to indicate Thumb state
     
         pPSP--;
-        *pPSP = task_handlers[i]; // PC (task entry point)
+        *pPSP = user_tasks[i].task_handler; // PC (task entry point)
         
         pPSP--;
         *pPSP = 0xFFFFFFFD; // LR (EXC_RETURN
@@ -73,9 +97,20 @@ void init_tasks_stack(void){
             *pPSP = 0; // R0-R12
         }
 
-        psp_tasks[i] = pPSP; // Update the PSP for the task
+        user_tasks[i].psp_value = pPSP; // Update the PSP for the task
 
     }
+}
+
+void task_delay(uint32_t tick_count){
+    user_tasks[current_task].block_count = g_tick_count + tick_count;
+    user_tasks[current_task].current_state = TASK_BLOCKED_STATE;
+}
+
+void idle_task(void){
+
+    while(1);
+
 }
 
 void task1_handler(void) {
@@ -135,11 +170,11 @@ void enable_processor_faults(void){
 }
 
 uint32_t get_psp_value(void){
-    return (uint32_t)psp_tasks[current_task]; // Return the PSP value of the first task (task1)
+    return (uint32_t)user_tasks[current_task].psp_value; // Return the PSP value of the first task (task1)
 }
 
 void save_psp_value(uint32_t current_psp_value){
-    psp_tasks[current_task] = (uint32_t *)current_psp_value;
+    user_tasks[current_task].psp_value = (uint32_t *)current_psp_value;
 }
 
 void update_next_task(void){
