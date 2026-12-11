@@ -1,6 +1,6 @@
 CC=arm-none-eabi-gcc
 MACH=cortex-m4
-CFLAGS=-mcpu=$(MACH) -mthumb -g -O0 -Wall 
+CFLAGS=-mcpu=$(MACH) -mthumb -g -O0 -Wall -Iinclude
 LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
 
 
@@ -10,8 +10,8 @@ LDFLAGS=-nostdlib -T sample_linker.ld -Wl,-Map=executable.map
 
 all: executable.elf
 
-main.o: main.c
-	$(CC) $(CFLAGS) -c $^ -o $@
+main.o: src/main.c include/main.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 display_mem.txt: main.o
 	arm-none-eabi-objdump -h $^ > $@
@@ -22,7 +22,10 @@ display_mem_program.txt: main.o
 startup.o: startup.c
 	$(CC) $(CFLAGS) -c $^ -o $@
 
-executable.elf: main.o startup.o
+led.o: src/led.c include/led.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+executable.elf: main.o startup.o led.o
 	$(CC) $(LDFLAGS) $^ -o $@
 
 dump_executable.txt: executable.elf
