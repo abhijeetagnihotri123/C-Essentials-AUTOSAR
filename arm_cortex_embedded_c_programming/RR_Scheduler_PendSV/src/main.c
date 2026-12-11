@@ -70,11 +70,11 @@ void init_tasks_parameters(void){
     user_tasks[4].task_handler = (uint32_t)task4_handler;
     
 
-    user_tasks[0].current_state = TASK_RUNNING_STATE;
-    user_tasks[1].current_state = TASK_RUNNING_STATE;
-    user_tasks[2].current_state = TASK_RUNNING_STATE;
-    user_tasks[3].current_state = TASK_RUNNING_STATE;
-    user_tasks[4].current_state = TASK_RUNNING_STATE;
+    user_tasks[0].current_state = TASK_READY_STATE;
+    user_tasks[1].current_state = TASK_READY_STATE;
+    user_tasks[2].current_state = TASK_READY_STATE;
+    user_tasks[3].current_state = TASK_READY_STATE;
+    user_tasks[4].current_state = TASK_READY_STATE;
 
 
     uint32_t *pPSP;
@@ -102,9 +102,20 @@ void init_tasks_parameters(void){
     }
 }
 
+void schedule(){
+
+    uint32_t *pICSR = (uint32_t *)0xE000ED04;
+    *pICSR |= (1 << 28);
+
+}
+
 void task_delay(uint32_t tick_count){
-    user_tasks[current_task].block_count = g_tick_count + tick_count;
-    user_tasks[current_task].current_state = TASK_BLOCKED_STATE;
+    
+    if(current_task > 0){
+        user_tasks[current_task].block_count = g_tick_count + tick_count;
+        user_tasks[current_task].current_state = TASK_BLOCKED_STATE;
+        schedule();
+    }
 }
 
 void idle_task(void){
@@ -118,9 +129,9 @@ void task1_handler(void) {
     while (1) {
         // Task 1 code // Example operation to prevent optimization
         led_on(LED_GREEN);
-        delay(DELAY_COUNT_1S);
+        task_delay(1000);
         led_off(LED_GREEN);
-        delay(DELAY_COUNT_1S);
+        task_delay(1000);
     }
 }
 
@@ -129,9 +140,9 @@ void task2_handler(void) {
     while (1) {
         // Task 2 code
         led_on(LED_ORANGE);
-        delay(DELAY_COUNT_500MS);
+        task_delay(500);
         led_off(LED_ORANGE);
-        delay(DELAY_COUNT_500MS);
+        task_delay(500);
     }
 }
 
@@ -140,9 +151,9 @@ void task3_handler(void) {
     while (1) {
         // Task 3 code
         led_on(LED_BLUE);
-        delay(DELAY_COUNT_250MS);
+        task_delay(250);
         led_off(LED_BLUE);
-        delay(DELAY_COUNT_250MS);
+        task_delay(250);
     }
 }
 
@@ -151,9 +162,9 @@ void task4_handler(void) {
     while (1) {
         // Task 4 code
         led_on(LED_RED);
-        delay(DELAY_COUNT_125MS);
+        task_delay(125);
         led_off(LED_RED);
-        delay(DELAY_COUNT_125MS);
+        task_delay(125);
     }
 }
 
@@ -178,7 +189,21 @@ void save_psp_value(uint32_t current_psp_value){
 }
 
 void update_next_task(void){
-    current_task = (current_task + 1) & ((0x3));
+
+    uint8_t state = TASK_BLOCKED_STATE;
+    
+    for(int i = 0 ; i < MAX_TASKS ; i++){
+        current_task = (current_task + 1) % MAX_TASKS;
+        state = user_tasks[current_task].current_state;
+        if((state == TASK_READY_STATE) && (current_task != 0)){
+            break;
+        }
+    }
+    
+    if(state != TASK_READY_STATE){
+        current_task = 0;
+    }
+
 }
 
 
@@ -203,6 +228,71 @@ __attribute__((naked)) void switch_sp_to_psp(void) {
     __asm volatile("BX LR");
 
 }
+
+void update_global_tick_count(void){
+    g_tick_count++;
+}
+
+void unblock_tasks(void){
+    
+    for(int i = 1 ; i < MAX_TASKS ; i++){
+
+        if(user_tasks[i].current_state != TASK_READY_STATE)
+            if(user_tasks[i].block_count == g_tick_count){
+                user_tasks[i].current_state = TASK_READY_STATE;
+            }
+    }
+
+}
+
+__attribute__((naked))void PendSV_Handler(void){
+
+    //1. Get the current PSP value.
+    __asm volatile("MRS R0 , PSP"); // Move from special register to R0
+    //If it were the other way round then it would be MSR PSP, R0
+
+    //2. Save the SF2 using STMDA instruction.
+    __asm volatile("STMDB R0!, {R4-R11}");
+
+    //3. Save LR before branching to other functions
+
+    __asm volatile("PUSH {LR}");
+
+    //4. Save the current value 
+    __asm volatile("BL save_psp_value");
+
+    /*Retrieve the SF2 of other process to which you want to load the context */
+
+    //5. Decide next task to run.
+    __asm volatile("BL update_next_task");
+
+    //6. Using the PSP value to retrive SF2(R4 to R11)
+    __asm volatile("BL get_psp_value");
+    
+    //7. Load SF2 for other task
+    __asm volatile("LDM R0!, {R4-R11}");
+
+    //8. Update PSP and exit.
+    __asm volatile("MSR PSP , R0");
+
+    //9. Pop the LR value
+    __asm volatile("POP {LR}");
+
+    //10. Branch to the required LR value 
+    __asm volatile("BX LR");
+
+}
+
+void SysTick_Handler(void){
+    update_global_tick_count();
+    unblock_tasks();
+
+    uint32_t *pICSR = (uint32_t *)0xE000ED04;
+    *pICSR |= (1 << 28);
+
+}
+
+#if 0 //Below is not needed now
 
 __attribute__((naked)) void SysTick_Handler(void) { // context switching happens in systick handler
     
@@ -242,3 +332,6 @@ __attribute__((naked)) void SysTick_Handler(void) { // context switching happens
     __asm volatile("BX LR");
 
 }
+
+#endif
+

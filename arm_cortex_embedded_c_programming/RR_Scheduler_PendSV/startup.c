@@ -31,7 +31,7 @@ void BusFault_Handler(void);
 void UsageFault_Handler(void);
 void SVC_Handler(void);
 void DebugMon_Handler(void) __attribute__((weak , alias("default_handler")));
-void PendSV_Handler(void) __attribute__((weak , alias("default_handler")));
+void PendSV_Handler(void);
 void SysTick_Handler(void);
 void TIM2_IRQHandler(void);
 void I2C_EV_IRQHandler(void);

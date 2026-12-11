@@ -10,7 +10,7 @@
 
 #define MAX_TASKS 5
 
-#define TASK_RUNNING_STATE 0x00
+#define TASK_READY_STATE 0x00
 #define TASK_BLOCKED_STATE 0xFF
 
 void init_systick_timer(uint32_t);
@@ -22,15 +22,17 @@ void task4_handler(void);
 void idle_task(void);
 
 void task_delay(uint32_t);
+void schedule(void);
+
 
 __attribute__((naked)) void init_scheduler_stack(uint32_t *);
 
 
 void init_tasks_parameters(void);
-
 void enable_processor_faults(void);
-
 void switch_sp_to_psp(void);
+void update_global_tick_count(void);
+void unblock_tasks(void);
 
 
 extern uint32_t __scheduler_stack_start__;
